@@ -69,6 +69,9 @@ interface SettingsSnapshot {
   privacy: {
     retentionDays?: number;
   };
+  uniform: {
+    color?: string;
+  };
 }
 
 type SaveSettings = (
@@ -180,6 +183,7 @@ function SettingsContent() {
       notifyMode: "any",
     },
     privacy: { retentionDays: 60 },
+    uniform: {},
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -191,7 +195,7 @@ function SettingsContent() {
     if (!response.ok) {
       throw new Error(data.error || data.detail || "Unable to load settings");
     }
-    setSnapshot({ ...data, thresholds: data.thresholds ?? {}, privacy: data.privacy ?? {} });
+    setSnapshot({ ...data, thresholds: data.thresholds ?? {}, privacy: data.privacy ?? {}, uniform: data.uniform ?? {} });
   }
 
   async function saveSettings(
@@ -208,7 +212,7 @@ function SettingsContent() {
     if (!response.ok) {
       throw new Error(data.error || data.detail || fallbackMessage);
     }
-    setSnapshot({ ...data, thresholds: data.thresholds ?? {}, privacy: data.privacy ?? {} });
+    setSnapshot({ ...data, thresholds: data.thresholds ?? {}, privacy: data.privacy ?? {}, uniform: data.uniform ?? {} });
     return data;
   }
 
@@ -257,6 +261,9 @@ function SettingsContent() {
 
       {/* ── Section 4: Alert & Threshold Configuration ── */}
       <AlertThresholds thresholds={snapshot.thresholds} saveSettings={saveSettings} />
+
+      {/* ── Section 4b: Employee uniform colour ── */}
+      <UniformColour uniform={snapshot.uniform} saveSettings={saveSettings} />
 
       {/* ── Section 5: User & Account Management ── */}
       <AccountManagement accounts={snapshot.accounts} saveSettings={saveSettings} />
@@ -890,6 +897,102 @@ function AlertThresholds({
             ✓ Thresholds saved
           </span>
         )}
+        {error && <span className="text-sm font-semibold text-danger">{error}</span>}
+      </div>
+    </ManagerPanel>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Section 4b - Employee uniform colour
+   ═══════════════════════════════════════════════════════════════ */
+
+const HEX_COLOUR = /^#[0-9a-fA-F]{6}$/;
+
+function UniformColour({
+  uniform,
+  saveSettings,
+}: {
+  uniform: SettingsSnapshot["uniform"];
+  saveSettings: SaveSettings;
+}) {
+  const saved = (uniform?.color ?? "").toUpperCase();
+  const [hex, setHex] = useState(saved);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    setHex(saved);
+  }, [saved]);
+
+  const valid = HEX_COLOUR.test(hex);
+
+  async function save(color: string) {
+    setError("");
+    try {
+      await saveSettings(
+        "settings/uniform",
+        { method: "PUT", body: JSON.stringify({ color }) },
+        "Uniform colour update failed"
+      );
+      setDone(true);
+      setTimeout(() => setDone(false), 2000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Uniform colour update failed");
+    }
+  }
+
+  return (
+    <ManagerPanel title="Employee Uniform Colour">
+      <p className="text-sm text-text-muted mb-5">
+        What colour do your employees wear? The camera analysis uses it to tell employees from customers.
+        Pick the colour or type its hex value. Leave it empty to keep the built-in default (yellow bib).
+      </p>
+
+      <ManagerCard label="Uniform / suit colour" className="mb-5">
+        <div className="pt-2 flex flex-wrap items-end gap-4">
+          <label className="flex flex-col gap-1 text-sm font-semibold text-text">
+            Colour picker
+            <input
+              type="color"
+              aria-label="Employee uniform colour picker"
+              value={valid ? hex : "#000000"}
+              onChange={(e) => setHex(e.target.value.toUpperCase())}
+              className="h-11 w-16 cursor-pointer border-2 border-border bg-surface p-1"
+            />
+          </label>
+          <div className="w-40">
+            <RetroInput
+              label="Hex value"
+              placeholder="#1E64C8"
+              maxLength={7}
+              value={hex}
+              onChange={(e) => setHex(e.target.value.toUpperCase())}
+            />
+          </div>
+          <div
+            aria-label={valid ? `Selected colour ${hex}` : "No colour selected"}
+            className="h-11 w-24 border-2 border-border"
+            style={{ background: valid ? hex : "transparent" }}
+          />
+        </div>
+        {hex !== "" && !valid && (
+          <p className="mt-2 text-xs font-semibold text-danger">Enter a hex colour like #1E64C8.</p>
+        )}
+        <p className="mt-2 text-xs text-text-muted">
+          Black, grey and white are matched by brightness, so dark suits can also match customers in dark clothes.
+          Check the role results after changing this.
+        </p>
+      </ManagerCard>
+
+      <div className="flex items-center gap-3">
+        <RetroButton variant="primary" disabled={!valid || hex === saved} onClick={() => save(hex)}>
+          Save Uniform Colour
+        </RetroButton>
+        <RetroButton variant="secondary" disabled={saved === ""} onClick={() => save("")}>
+          Clear
+        </RetroButton>
+        {done && <span className="text-sm font-semibold text-success">✓ Uniform colour saved</span>}
         {error && <span className="text-sm font-semibold text-danger">{error}</span>}
       </div>
     </ManagerPanel>

@@ -24,10 +24,12 @@ from .agents.ask_api import router as ask_router
 from .agents.advisory_api import router as advisory_router
 from .agents.dashboard_api import router as dashboard_router
 
+from .aisle_relay import build_router
 from .camera_service import REPO_ROOT, resolve_video
 from .camera_service import app as camera_app
 from .database import DatabaseNotConfigured
 from .dispatch import create_task_for_employee, handle_event, select_dispatch_employee
+from .interaction.uniform_colour import normalise_hex, uniform_config
 from .job_limits import MAX_KEPT_JOBS, MAX_RUNNING_JOBS, admit_job  # noqa: F401 (constants re-exported for tests)
 from .runtime_secrets import internal_secret, matches
 from .store_core import (
@@ -101,6 +103,10 @@ def store_context(conn) -> dict[str, Any]:
 OUTPUT_DIR = REPO_ROOT / "backend" / "output"
 _jobs: dict[str, dict[str, Any]] = {}
 
+# Aisle relay (two aisle cameras in one split-screen video -> one YOLO pass -> real dispatch); manager-only routes
+# under /aisle-relay. A live run takes a CV job slot while it analyses.
+app.include_router(build_router(require_manager, connect, _jobs, OUTPUT_DIR))
+
 
 def run_script(job_id: str, args: list[str], read_result) -> None:
     """Run one CV script to completion, streaming its output into the job log (polled by the page)."""
@@ -165,10 +171,21 @@ async def start_interaction_run(body: dict) -> dict[str, str]:
     output = OUTPUT_DIR / "interaction-runs" / uuid.uuid4().hex / f"{video.stem}.mp4"
     output.parent.mkdir(parents=True, exist_ok=True)
     args = ["-m", "backend.interaction.cli", str(video), "--output", str(output), "--judge", judge,
-            "--every", str(every), "--track-every", str(track_every), "--preview"] + event_args(body)
+            "--every", str(every), "--track-every", str(track_every), "--preview"] + event_args(body) + uniform_args(output)
     started = start_job(args, lambda: interaction_result(output, str(video.relative_to(REPO_ROOT))))
     _live_runs[started["id"]] = output  # so the page can watch it being processed and play it back afterwards
     return started
+
+
+def uniform_args(output) -> list[str]:
+    """--config for the CLI carrying the manager's uniform colour, if one is set; otherwise CV keeps its default colour."""
+    with connect() as conn:
+        color = (get_setting(conn, "uniform") or {}).get("color")
+    if not color:
+        return []
+    path = output.parent / "uniform_config.json"
+    path.write_text(json.dumps(uniform_config(color)), encoding="utf-8")
+    return ["--config", str(path)]
 
 
 def event_args(body: dict) -> list[str]:
@@ -258,7 +275,7 @@ async def start_live_run(body: dict) -> dict[str, str]:
     output.parent.mkdir(parents=True, exist_ok=True)
     source = f"http://{host}:{port}/video" + (f"?{resolution}" if resolution else "")
     args = ["-m", "backend.interaction.cli", "--live", "phone", "--phone-cam", source, "--output", str(output),
-            "--judge", judge, "--every", str(every), "--track-every", "1", "--stop-file", str(output.with_suffix(".stop"))] + (["--square"] if square else []) + event_args(body)
+            "--judge", judge, "--every", str(every), "--track-every", "1", "--stop-file", str(output.with_suffix(".stop"))] + (["--square"] if square else []) + event_args(body) + uniform_args(output)
     started = start_job(args, lambda: interaction_result(output, source))
     _live_runs[started["id"]] = output
     return started
@@ -508,6 +525,21 @@ def update_thresholds(body: dict) -> dict:
         return settings_snapshot(conn)
 
 
+@app.put("/settings/uniform", dependencies=[Depends(require_manager)])
+def update_uniform(body: dict) -> dict:
+    """The employee uniform colour, picked on the settings page as hex. An empty colour clears it (CV falls back to its default)."""
+    color = body.get("color")
+    with connect() as conn:
+        if color in (None, ""):
+            set_setting(conn, "uniform", {})
+        else:
+            try:
+                set_setting(conn, "uniform", {"color": normalise_hex(color)})
+            except ValueError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return settings_snapshot(conn)
+
+
 @app.put("/settings/privacy", dependencies=[Depends(require_manager)])
 def update_privacy(body: dict) -> dict:
     with connect() as conn:
@@ -724,12 +756,47 @@ def task_voice(task_id: str, current: Annotated[dict[str, str | None], Depends(a
     return {"script": script, "audio": synthesize_voice(script["script"])}
 
 
-@app.get("/tasks/events", dependencies=[Depends(require_employee_or_manager)])
-def task_events() -> StreamingResponse:
-    async def stream():
-        yield "event: ready\ndata: {\"ok\": true}\n\n"
+TASK_STREAM_POLL_S = 1.0
+TASK_STREAM_MAX_S = 300  # the browser's EventSource reconnects by itself; a bounded stream frees its connection
 
-    return StreamingResponse(stream(), media_type="text/event-stream")
+
+def task_fingerprint(conn, current: dict[str, str | None]) -> str:
+    """Changes whenever a task this user can see is created or changes state."""
+    where, params = ("", ()) if current.get("role") == "Manager" else ("WHERE employee_id = %s", (current.get("user_id"),))
+    row = conn.execute(f"SELECT count(*) AS n, max(updated_at) AS last FROM tasks {where}", params).fetchone()
+    return f"{row['n']}:{row['last']}"
+
+
+@app.get("/tasks/events", dependencies=[Depends(require_employee_or_manager)])
+def task_events(current: Annotated[dict[str, str | None], Depends(actor)]) -> StreamingResponse:
+    """Server-sent events: `ready` once, then a `message` each time this user's tasks change (the pages reload on it).
+    One database connection per open stream, polled once a second, closed after TASK_STREAM_MAX_S."""
+    async def stream():
+        yield "retry: 1000\nevent: ready\ndata: {\"ok\": true}\n\n"
+        try:
+            conn = await asyncio.to_thread(connect)
+        except (psycopg.Error, DatabaseNotConfigured):
+            return
+        try:
+            await asyncio.to_thread(conn.set_autocommit, True)
+            last = await asyncio.to_thread(task_fingerprint, conn, current)
+            started = idle = time.monotonic()
+            while time.monotonic() - started < TASK_STREAM_MAX_S:
+                await asyncio.sleep(TASK_STREAM_POLL_S)
+                now = await asyncio.to_thread(task_fingerprint, conn, current)
+                if now != last:
+                    last, idle = now, time.monotonic()
+                    yield f"data: {json.dumps({'changed': True})}\n\n"
+                elif time.monotonic() - idle > 15:
+                    idle = time.monotonic()
+                    yield ": keepalive\n\n"
+        except psycopg.Error:
+            return
+        finally:
+            await asyncio.to_thread(conn.close)
+
+    return StreamingResponse(stream(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
 
 
 WORKER_RECENT_S = 900  # a worker counts as active when it wrote something in the last 15 minutes
