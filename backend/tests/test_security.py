@@ -132,3 +132,20 @@ def test_health_reports_an_unreachable_database(monkeypatch):
 def test_health_reaches_the_database(db):
     response = TestClient(app_module.app).get("/health")
     assert response.status_code == 200 and response.json() == {"ok": True, "database": True}
+
+
+def test_uniform_colour_is_manager_only_validated_and_reaches_the_cv_config(db, tmp_path):
+    client = TestClient(app_module.app)
+    manager = INTERNAL | {"x-retailpulse-role": "Manager"}
+    employee = INTERNAL | {"x-retailpulse-role": "Employee"}
+    assert client.put("/settings/uniform", headers=employee, json={"color": "#1E64C8"}).status_code in {401, 403}
+    assert client.put("/settings/uniform", headers=manager, json={"color": "blue"}).status_code == 400
+    assert app_module.uniform_args(tmp_path / "run.mp4") == []  # nothing set: CV keeps its default colour
+
+    reply = client.put("/settings/uniform", headers=manager, json={"color": "#1e64c8"})
+    assert reply.status_code == 200 and reply.json()["uniform"] == {"color": "#1E64C8"}
+    [flag, path] = app_module.uniform_args(tmp_path / "run.mp4")
+    config = __import__("json").loads(open(path).read())
+    assert flag == "--config" and set(config) == {"bib_hsv_lower", "bib_hsv_upper"}
+
+    assert client.put("/settings/uniform", headers=manager, json={"color": ""}).json()["uniform"] == {}

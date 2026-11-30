@@ -29,6 +29,7 @@ from .camera_service import REPO_ROOT, resolve_video
 from .camera_service import app as camera_app
 from .database import DatabaseNotConfigured
 from .dispatch import create_task_for_employee, handle_event, select_dispatch_employee
+from .interaction.uniform_colour import normalise_hex, uniform_config
 from .job_limits import MAX_KEPT_JOBS, MAX_RUNNING_JOBS, admit_job  # noqa: F401 (constants re-exported for tests)
 from .runtime_secrets import internal_secret, matches
 from .store_core import (
@@ -170,10 +171,21 @@ async def start_interaction_run(body: dict) -> dict[str, str]:
     output = OUTPUT_DIR / "interaction-runs" / uuid.uuid4().hex / f"{video.stem}.mp4"
     output.parent.mkdir(parents=True, exist_ok=True)
     args = ["-m", "backend.interaction.cli", str(video), "--output", str(output), "--judge", judge,
-            "--every", str(every), "--track-every", str(track_every), "--preview"] + event_args(body)
+            "--every", str(every), "--track-every", str(track_every), "--preview"] + event_args(body) + uniform_args(output)
     started = start_job(args, lambda: interaction_result(output, str(video.relative_to(REPO_ROOT))))
     _live_runs[started["id"]] = output  # so the page can watch it being processed and play it back afterwards
     return started
+
+
+def uniform_args(output) -> list[str]:
+    """--config for the CLI carrying the manager's uniform colour, if one is set; otherwise CV keeps its default colour."""
+    with connect() as conn:
+        color = (get_setting(conn, "uniform") or {}).get("color")
+    if not color:
+        return []
+    path = output.parent / "uniform_config.json"
+    path.write_text(json.dumps(uniform_config(color)), encoding="utf-8")
+    return ["--config", str(path)]
 
 
 def event_args(body: dict) -> list[str]:
@@ -263,7 +275,7 @@ async def start_live_run(body: dict) -> dict[str, str]:
     output.parent.mkdir(parents=True, exist_ok=True)
     source = f"http://{host}:{port}/video" + (f"?{resolution}" if resolution else "")
     args = ["-m", "backend.interaction.cli", "--live", "phone", "--phone-cam", source, "--output", str(output),
-            "--judge", judge, "--every", str(every), "--track-every", "1", "--stop-file", str(output.with_suffix(".stop"))] + (["--square"] if square else []) + event_args(body)
+            "--judge", judge, "--every", str(every), "--track-every", "1", "--stop-file", str(output.with_suffix(".stop"))] + (["--square"] if square else []) + event_args(body) + uniform_args(output)
     started = start_job(args, lambda: interaction_result(output, source))
     _live_runs[started["id"]] = output
     return started
@@ -510,6 +522,21 @@ def update_thresholds(body: dict) -> dict:
         current = get_setting(conn, "thresholds") or {}
         current.update(body)
         set_setting(conn, "thresholds", current)
+        return settings_snapshot(conn)
+
+
+@app.put("/settings/uniform", dependencies=[Depends(require_manager)])
+def update_uniform(body: dict) -> dict:
+    """The employee uniform colour, picked on the settings page as hex. An empty colour clears it (CV falls back to its default)."""
+    color = body.get("color")
+    with connect() as conn:
+        if color in (None, ""):
+            set_setting(conn, "uniform", {})
+        else:
+            try:
+                set_setting(conn, "uniform", {"color": normalise_hex(color)})
+            except ValueError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
         return settings_snapshot(conn)
 
 
