@@ -65,7 +65,6 @@ Two rules protect the data. Every event row must pass the contract check \texttt
   ml/.style={font=\tiny, above, inner sep=1pt, align=center},
 }
 \subsection{Staffing Dispatch}
-Figure~\ref{fig:seq-dispatch} shows how a closed observation window becomes a task (UC-12). The operations cycle runs after each window for every configured zone. The policy reads three tool results; only if a customer waited past the threshold and the camera could see enough of the window does it emit an event. The dispatch handler then works inside one transaction: it records the event, which fails harmlessly for a duplicate, selects an eligible employee, and writes the alert, task, task event and decision together.
 Figure~\ref{fig:seq-dispatch} shows how a closed observation window becomes a task (UC-11). The operations cycle runs after each window for every configured zone. The policy reads three tool results; only if a customer waited past the threshold and the camera could see enough of the window does it emit an event. The dispatch handler then works inside one transaction: it records the event, which fails harmlessly for a duplicate, selects an eligible employee, and writes the alert, task, task event and decision together.
 
 \begin{figure}[htbp]
@@ -105,7 +104,6 @@ Figure~\ref{fig:seq-dispatch} shows how a closed observation window becomes a ta
 \end{figure}
 
 \subsection{Manager Question}
-Figure~\ref{fig:seq-ask} shows UC-04. The web tier never forwards a question without a valid manager session, and the Ask route rejects the question if the manager has already asked ten in the current minute. The orchestrator works only through the scoped registry, which is bound to the manager's store.
 Figure~\ref{fig:seq-ask} shows UC-03. The web tier never forwards a question without a valid manager session, and the Ask route rejects the question if the manager has already asked ten in the current minute. The orchestrator works only through the scoped registry, which is bound to the manager's store.
 
 \begin{figure}[htbp]

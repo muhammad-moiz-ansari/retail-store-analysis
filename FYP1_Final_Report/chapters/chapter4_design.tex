@@ -133,7 +133,7 @@ For every processed frame the pipeline runs the steps in Figure~\ref{fig:pipelin
 \label{fig:pipeline}
 \end{figure}
 
-Distance is measured in body heights rather than metres: the allowed gap is 1.0 body height between feet, 0.8 between hips and 0.6 between heads, because higher body parts carry less depth information. A pair must stay within that gap for two seconds and must not drift apart faster than walking pace, which removes most pass-bys. If the pose model finds no face or fails, the verdict stays \emph{unverified} rather than being guessed.
+Distance is measured in body heights rather than metres: the allowed gap is 1.0 body height between feet, 0.8 between hips and 0.6 between heads, because higher body parts carry less depth information. A pair must stay within that gap for two seconds and must not drift apart faster than walking pace, which removes most pass-bys. If the pose model finds no face or fails, the verdict stays \emph{unverified}.
 
 \section{Question Answering and Grounding}
 A manager's question passes through the orchestration graph in Figure~\ref{fig:graph}. The router either selects one business agent or ends the run as unsupported; questions that mention dispatching, ranking or identifying people are refused before routing. The agent may call only its allowed tools. Every number the agent returns is a \emph{claim} that names a tool call and the path of one metric in its result; the grounding step compares each claim with that metric. A failed claim triggers one repair attempt, and anything that still fails is dropped. The graph never writes to the database.
