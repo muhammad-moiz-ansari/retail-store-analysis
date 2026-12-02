@@ -4,6 +4,20 @@
 
 The [combined team plan](RetailPulse_FYP2_Implementation_Plan.md) governs current work and ownership. Implement camera/CV first, then register the supplied map, then render live role occupancy and confirmed-interaction layers. Exactly four dynamic occupancy categories are allowed: **Customer, Employee, Customer–employee both, No one**. They are not fixed permitted-role polygons. Invalid/missing/unknown observation is separate quality metadata, never a fifth category or a false No one. Historical z1–z6, staff zones, queue/counter geometries and hot/gray terminology below are legacy technical references, not additional category requirements. No existing runtime/schema/fixture has been migrated by this documentation update.
 
+## 2 December 2026 (Saqib): test and CI counts
+
+Current counts, run on `fyp2-moiz` at `4396039` against a local PostgreSQL test database (`TEST_DATABASE_URL=postgresql:///retailpulse_test`, each test in its own schema). These supersede the counts in the 15 to 17 November entries below (276 backend and 40 frontend on 17 Nov, 254 backend on 16 Nov), which are kept as history.
+
+| Suite | Result | Command |
+|---|---|---|
+| Backend fast job (agents, events, PostgreSQL, dispatch, security) | **282 passed** | `python -m pytest backend/agents backend/events/test_events.py backend/events/test_spatial.py backend/events/test_live_zones.py backend/test_postgres_migration.py backend/test_handoff_eval.py backend/tests/test_dispatch.py backend/tests/test_operations.py backend/tests/test_ack_time.py backend/tests/test_security.py backend/tests/test_live_view.py -q` |
+| Frontend dashboard provider | **41 of 41 passed** | `npm run test:dashboard-provider` |
+| Frontend lint and typecheck | clean | `npm run lint`, `npx tsc --noEmit` |
+| CV interaction suite | **131 tests, all passed** (exit code 0; the count is from `--collect-only`, the run's summary line was cut off) | `python -m pytest backend/interaction backend/agents/business/test_clip_render.py backend/tests -q` |
+| Security (`backend/tests/test_security.py`) | **12 passed** (included in the fast job) | `python -m pytest backend/tests/test_security.py -q` |
+
+Not run for this entry: `next build` (the CI frontend job runs it) and the GitHub Actions workflows. The job definitions are in `.github/workflows/ci.yml` (fast job lines 45-48, CV job lines 81-83). All of this is fixture and synthetic data on a local database; none of it is real-footage acceptance. NFRs are not measured.
+
 ## 25 November 2026 (Saqib)
 
 | Commit | Change | Evidence |
