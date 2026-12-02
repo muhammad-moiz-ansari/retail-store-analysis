@@ -69,7 +69,7 @@ Employee & Works on the floor; uses a phone or shared screen. & Own shift, own t
 
 \section{Use Case Model}
 \label{sec:uc-model}
-Figure~\ref{fig:uc-diagram} shows the twelve use cases. The manager is the primary actor for most of them. The employee is primary for viewing and updating their tasks, and secondary for dispatch, where they receive the task. The camera system is the primary actor of the dispatch use case because a closed observation window, not a person, triggers it. Signing in is shared by both human actors. \emph{Generate store digest} always runs analytics questions, so it includes UC-04; updating a task's status is an optional extension of viewing one's tasks.
+Figure~\ref{fig:uc-diagram} shows the eleven use cases. The manager is the primary actor for most of them. The employee is primary for viewing and updating their tasks, and secondary for dispatch, where they receive the task. The camera system is the primary actor of the dispatch use case because a closed observation window, not a person, triggers it. Authentication and role enforcement (FR-01--FR-03) act as a system-wide precondition rather than a standalone user-goal use case. \emph{Generate store digest} always runs analytics questions, so it includes UC-03; updating a task's status is an optional extension of viewing one's tasks.
 
 \begin{figure}[p]
 \centering
@@ -78,24 +78,23 @@ Figure~\ref{fig:uc-diagram} shows the twelve use cases. The manager is the prima
   assoc/.style={thin},
   dep/.style={->, dashed, thin}]
 % system boundary
-\draw[rounded corners=3pt, thick] (2.9,0.95) rectangle (15.0,-13.2);
+\draw[rounded corners=3pt, thick] (2.9,0.95) rectangle (15.0,-11.85);
 \node[font=\bfseries] at (8.95,0.6) {RetailPulse};
 % manager use cases (left column)
-\node[uc] (u01) at (5.9,-0.20) {UC-01\\Sign in};
-\node[uc] (u03) at (5.9,-1.55) {UC-03\\View dashboard analytics};
-\node[uc] (u04) at (5.9,-2.90) {UC-04\\Ask an analytics question};
-\node[uc] (u08) at (5.9,-4.25) {UC-08\\Generate store digest};
-\node[uc] (u09) at (5.9,-5.60) {UC-09\\View live occupancy};
-\node[uc] (u05) at (5.9,-6.95) {UC-05\\Review and resolve alerts};
-\node[uc] (u06) at (5.9,-8.30) {UC-06\\Configure store};
-\node[uc] (u07) at (5.9,-9.65) {UC-07\\View system status};
-\node[uc] (u02) at (5.9,-11.00) {UC-02\\Process store video};
-\node[uc] (u12) at (5.9,-12.35) {UC-12\\Dispatch staffing task};
+\node[uc] (u02) at (5.9,-0.20) {UC-02\\View dashboard analytics};
+\node[uc] (u03) at (5.9,-1.55) {UC-03\\Ask an analytics question};
+\node[uc] (u07) at (5.9,-2.90) {UC-07\\Generate store digest};
+\node[uc] (u08) at (5.9,-4.25) {UC-08\\View live occupancy};
+\node[uc] (u04) at (5.9,-5.60) {UC-04\\Review and resolve alerts};
+\node[uc] (u05) at (5.9,-6.95) {UC-05\\Configure store};
+\node[uc] (u06) at (5.9,-8.30) {UC-06\\View system status};
+\node[uc] (u01) at (5.9,-9.65) {UC-01\\Process store video};
+\node[uc] (u11) at (5.9,-11.00) {UC-11\\Dispatch staffing task};
 % employee use cases (right column)
-\node[uc] (u10) at (12.0,-5.30) {UC-10\\View own tasks and shift};
-\node[uc] (u11) at (12.0,-7.15) {UC-11\\Update task status};
+\node[uc] (u09) at (12.0,-4.45) {UC-09\\View own tasks and shift};
+\node[uc] (u10) at (12.0,-6.30) {UC-10\\Update task status};
 % actors
-\foreach \name/\x/\y/\txt in {mgr/0.5/-6.1/Manager, cam/0.5/-12.4/{Camera system\\\scriptsize\guillemotleft system\guillemotright}, emp/17.0/-6.8/Employee} {
+\foreach \name/\x/\y/\txt in {mgr/0.5/-5.0/Manager, cam/0.5/-10.6/{Camera system\\\scriptsize\guillemotleft system\guillemotright}, emp/17.0/-5.8/Employee} {
   \begin{scope}[shift={(\x,\y)}]
     \draw (0,0.95) circle (0.17);
     \draw (0,0.78) -- (0,0.25) (-0.3,0.6) -- (0.3,0.6) (0,0.25) -- (-0.25,-0.15) (0,0.25) -- (0.25,-0.15);
@@ -104,18 +103,17 @@ Figure~\ref{fig:uc-diagram} shows the twelve use cases. The manager is the prima
   \end{scope}
 }
 % manager associations
-\foreach \u in {u01,u03,u04,u08,u09,u05,u06,u07,u02} { \draw[assoc] (mgr) -- (\u.west); }
+\foreach \u in {u02,u03,u07,u08,u04,u05,u06,u01} { \draw[assoc] (mgr) -- (\u.west); }
 % camera associations
-\draw[assoc] (cam) -- (u02.west);
-\draw[assoc] (cam) -- (u12.west);
+\draw[assoc] (cam) -- (u01.west);
+\draw[assoc] (cam) -- (u11.west);
 % employee associations
-\draw[assoc] (emp) -- (u01.east);
+\draw[assoc] (emp) -- (u09.east);
 \draw[assoc] (emp) -- (u10.east);
 \draw[assoc] (emp) -- (u11.east);
-\draw[assoc] (emp) -- (u12.east);
 % include / extend
-\draw[dep] (u08.east) to[out=0, in=0, looseness=1.7] node[right, font=\scriptsize] {\guillemotleft include\guillemotright} (u04.east);
-\draw[dep] (u11) -- node[right, font=\scriptsize] {\guillemotleft extend\guillemotright} (u10);
+\draw[dep] (u07.east) to[out=0, in=0, looseness=1.7] node[right, font=\scriptsize] {\guillemotleft include\guillemotright} (u03.east);
+\draw[dep] (u10) -- node[right, font=\scriptsize] {\guillemotleft extend\guillemotright} (u09);
 \end{tikzpicture}
 \caption{Use case diagram}
 \label{fig:uc-diagram}
@@ -135,16 +133,7 @@ Each description lists the functional requirements it realises. Steps are number
   \bottomrule
   \endfoot}{\end{longtable}}
 
-\begin{ucspec}{UC-01 Sign in}{tab:uc01}
-\ucrow{Actors}{Manager or Employee (primary)}
-\ucrow{Realises}{FR-01, FR-02, FR-03}
-\ucrow{Precondition}{The user has an active account.}
-\ucrow{Main flow}{1. The user enters email and password and selects Manager or Employee. 2. The system verifies the password and that the selected role matches the stored role. 3. The system issues a signed session. 4. The system opens the manager dashboard or the employee home page.}
-\ucrow{Alternatives}{2a. Wrong password: the system shows an error and counts the failure. 2b. Five failures for the account within 15 minutes: the system locks the account for 15 minutes. 2c. The selected role does not match the stored role: the system refuses the sign-in.}
-\ucrow{Postcondition}{The user can reach only the workspace of their role until they sign out or the session expires.}
-\end{ucspec}
-
-\begin{ucspec}{UC-02 Process store video}{tab:uc02}
+\begin{ucspec}{UC-01 Process store video}{tab:uc01}
 \ucrow{Actors}{Manager (primary); camera system (secondary)}
 \ucrow{Realises}{FR-05 to FR-10}
 \ucrow{Precondition}{The manager is signed in; the camera or recording is registered.}
@@ -153,7 +142,7 @@ Each description lists the functional requirements it realises. Steps are number
 \ucrow{Postcondition}{The run's events and camera-health records are in the event store.}
 \end{ucspec}
 
-\begin{ucspec}{UC-03 View dashboard analytics}{tab:uc03}
+\begin{ucspec}{UC-02 View dashboard analytics}{tab:uc02}
 \ucrow{Actors}{Manager (primary)}
 \ucrow{Realises}{FR-17}
 \ucrow{Precondition}{The manager is signed in and is a member of the store.}
@@ -162,7 +151,7 @@ Each description lists the functional requirements it realises. Steps are number
 \ucrow{Postcondition}{No data is changed.}
 \end{ucspec}
 
-\begin{ucspec}{UC-04 Ask an analytics question}{tab:uc04}
+\begin{ucspec}{UC-03 Ask an analytics question}{tab:uc03}
 \ucrow{Actors}{Manager (primary)}
 \ucrow{Realises}{FR-18, FR-19, FR-20}
 \ucrow{Precondition}{The manager is signed in and has asked fewer than ten questions in the current minute.}
@@ -171,16 +160,16 @@ Each description lists the functional requirements it realises. Steps are number
 \ucrow{Postcondition}{No store data is changed.}
 \end{ucspec}
 
-\begin{ucspec}{UC-05 Review and resolve alerts}{tab:uc05}
+\begin{ucspec}{UC-04 Review and resolve alerts}{tab:uc04}
 \ucrow{Actors}{Manager (primary)}
 \ucrow{Realises}{FR-30}
 \ucrow{Precondition}{The manager is signed in.}
 \ucrow{Main flow}{1. The manager opens Alerts and filters by status, category or severity. 2. The system lists the alerts with their evidence and any related task. 3. The manager resolves an alert. 4. The system records who resolved it and when.}
-\ucrow{Alternatives}{3a. The manager assigns a task from the alert: the system applies the dispatch rules of UC-12 to the alert's zone.}
+\ucrow{Alternatives}{3a. The manager assigns a task from the alert: the system applies the dispatch rules of UC-11 to the alert's zone.}
 \ucrow{Postcondition}{Resolved alerts move to the resolved list; resolving an alert never cancels a task.}
 \end{ucspec}
 
-\begin{ucspec}{UC-06 Configure store}{tab:uc06}
+\begin{ucspec}{UC-05 Configure store}{tab:uc05}
 \ucrow{Actors}{Manager (primary)}
 \ucrow{Realises}{FR-31, FR-32}
 \ucrow{Precondition}{The manager is signed in.}
@@ -189,22 +178,22 @@ Each description lists the functional requirements it realises. Steps are number
 \ucrow{Postcondition}{The new configuration is used for every decision made after saving.}
 \end{ucspec}
 
-\begin{ucspec}{UC-07 View system status}{tab:uc07}
+\begin{ucspec}{UC-06 View system status}{tab:uc06}
 \ucrow{Actors}{Manager (primary)}
 \ucrow{Realises}{FR-33}
 \ucrow{Main flow}{1. The manager opens System Status. 2. The system shows database and component health, recent dispatch outcomes, and task acknowledgement counts with mean and median times.}
 \ucrow{Alternatives}{2a. A component reports no telemetry: it is shown as unknown, not healthy.}
 \end{ucspec}
 
-\begin{ucspec}{UC-08 Generate store digest}{tab:uc08}
+\begin{ucspec}{UC-07 Generate store digest}{tab:uc07}
 \ucrow{Actors}{Manager (primary)}
 \ucrow{Realises}{FR-21}
-\ucrow{Main flow}{1. The manager selects an interval and requests a digest. 2. The system runs the customer and staffing questions of UC-04 for that interval. 3. The system writes the digest sections (traffic, assistance, waiting customers, staff coverage, events raised) from the verified figures. 4. The system lists caveats, including any interval in which a camera was blind.}
+\ucrow{Main flow}{1. The manager selects an interval and requests a digest. 2. The system runs the customer and staffing questions of UC-03 for that interval. 3. The system writes the digest sections (traffic, assistance, waiting customers, staff coverage, events raised) from the verified figures. 4. The system lists caveats, including any interval in which a camera was blind.}
 \ucrow{Alternatives}{3a. The data is synthetic: the digest says so on its first line.}
 \ucrow{Postcondition}{Every number in the digest equals a verified figure.}
 \end{ucspec}
 
-\begin{ucspec}{UC-09 View live occupancy}{tab:uc09}
+\begin{ucspec}{UC-08 View live occupancy}{tab:uc08}
 \ucrow{Actors}{Manager (primary)}
 \ucrow{Realises}{FR-15, FR-16}
 \ucrow{Precondition}{A store map is registered for at least one camera.}
@@ -212,7 +201,7 @@ Each description lists the functional requirements it realises. Steps are number
 \ucrow{Alternatives}{2a. A cell lacks coverage or has unknown roles: it is masked with the reason, never shown as \emph{no one}.}
 \end{ucspec}
 
-\begin{ucspec}{UC-10 View own tasks and shift}{tab:uc10}
+\begin{ucspec}{UC-09 View own tasks and shift}{tab:uc09}
 \ucrow{Actors}{Employee (primary)}
 \ucrow{Realises}{FR-28}
 \ucrow{Precondition}{The employee is signed in.}
@@ -221,19 +210,19 @@ Each description lists the functional requirements it realises. Steps are number
 \ucrow{Postcondition}{The employee sees only their own tasks.}
 \end{ucspec}
 
-\begin{ucspec}{UC-11 Update task status}{tab:uc11}
+\begin{ucspec}{UC-10 Update task status}{tab:uc10}
 \ucrow{Actors}{Employee (primary)}
 \ucrow{Realises}{FR-29}
-\ucrow{Extends}{UC-10, at the point where the employee selects a task.}
+\ucrow{Extends}{UC-09, at the point where the employee selects a task.}
 \ucrow{Main flow}{1. The employee acknowledges, starts or completes a task. 2. The system records the new state and its time. 3. The manager sees the change in Alerts and System Status.}
 \ucrow{Alternatives}{1a. The employee taps the button twice: the page ignores the second tap until the first update completes. 2a. The task belongs to another employee: the system refuses the update.}
 \end{ucspec}
 
-\begin{ucspec}{UC-12 Dispatch staffing task}{tab:uc12}
+\begin{ucspec}{UC-11 Dispatch staffing task}{tab:uc11}
 \ucrow{Actors}{Camera system (primary); Employee (secondary)}
 \ucrow{Realises}{FR-11, FR-22 to FR-27, FR-34}
 \ucrow{Trigger}{An observation window for a zone closes.}
-\ucrow{Main flow}{1. The system reads the zone's unattended episodes, dwell and camera coverage for the window. 2. A customer waited at least the store's threshold without help, so the system raises an unattended-customer event. 3. The system selects an eligible employee. 4. The system creates the task with an instruction and a one-line reason, records the decision and an alert, and delivers the task to the employee. 5. The employee sees the task (UC-10).}
+\ucrow{Main flow}{1. The system reads the zone's unattended episodes, dwell and camera coverage for the window. 2. A customer waited at least the store's threshold without help, so the system raises an unattended-customer event. 3. The system selects an eligible employee. 4. The system creates the task with an instruction and a one-line reason, records the decision and an alert, and delivers the task to the employee. 5. The employee sees the task (UC-09).}
 \ucrow{Alternatives}{2a. The camera was blind for more than the allowed share of the window: the event is suppressed and the reason recorded. 3a. No eligible employee: no task is created and the manager is alerted. 3b. The event was already handled: the system reports a duplicate and creates no task. 3c. A task for the zone is still open: the existing task stands. 3d. Dispatch is paused: an alert is raised without a task.}
 \ucrow{Postcondition}{At most one task exists per event, and every decision is recorded with its reason.}
 \end{ucspec}
@@ -254,46 +243,46 @@ ID & Requirement & Pr. & UC\\
 \bottomrule
 \endfoot
 \multicolumn{4}{l}{\textit{Accounts and access}}\\
-FR-01 & The system shall authenticate users by email and password and issue a signed session that browser scripts cannot read. & H & UC-01\\
-FR-02 & The system shall give each user access only to the workspace and data of their stored role, and refuse a sign-in whose selected role differs from the stored role. & H & UC-01\\
-FR-03 & The system shall lock an account for 15 minutes after five failed sign-in attempts within 15 minutes. & H & UC-01\\
-FR-04 & The system shall let a manager invite an employee through a single-use link that expires after seven days. & M & UC-06\\
+FR-01 & The system shall authenticate users by email and password and issue a signed session that browser scripts cannot read. & H & --\\
+FR-02 & The system shall give each user access only to the workspace and data of their stored role, and refuse a sign-in whose selected role differs from the stored role. & H & --\\
+FR-03 & The system shall lock an account for 15 minutes after five failed sign-in attempts within 15 minutes. & H & --\\
+FR-04 & The system shall let a manager invite an employee through a single-use link that expires after seven days. & M & UC-05\\
 \multicolumn{4}{l}{\textit{Video analysis}}\\
-FR-05 & The system shall detect people in sampled frames of a recorded video or a live camera stream. & H & UC-02\\
-FR-06 & The system shall give each detected person a track identifier that stays the same while the person remains visible to the same camera. & H & UC-02\\
-FR-07 & The system shall classify each track as customer or employee and record the classification score. & H & UC-02\\
-FR-08 & The system shall nominate an interaction when an employee and a customer stay within the configured body-height-normalised distance for at least the configured duration. & H & UC-02\\
-FR-09 & The system shall confirm a nominated interaction only when the pose check finds the two people facing each other, and otherwise mark it rejected or unverified. & H & UC-02\\
-FR-10 & The system shall write, for each run, an annotated video and structured files of detections, people and interactions. & M & UC-02\\
+FR-05 & The system shall detect people in sampled frames of a recorded video or a live camera stream. & H & UC-01\\
+FR-06 & The system shall give each detected person a track identifier that stays the same while the person remains visible to the same camera. & H & UC-01\\
+FR-07 & The system shall classify each track as customer or employee and record the classification score. & H & UC-01\\
+FR-08 & The system shall nominate an interaction when an employee and a customer stay within the configured body-height-normalised distance for at least the configured duration. & H & UC-01\\
+FR-09 & The system shall confirm a nominated interaction only when the pose check finds the two people facing each other, and otherwise mark it rejected or unverified. & H & UC-01\\
+FR-10 & The system shall write, for each run, an annotated video and structured files of detections, people and interactions. & M & UC-01\\
 \multicolumn{4}{l}{\textit{Event store}}\\
-FR-11 & The system shall store each run's tracks, role decisions, interactions, zone dwell, footfall, queue samples, unattended episodes, camera health and heatmaps, each with run, store, camera and zone identifiers and UTC start and end times. & H & UC-02, UC-12\\
-FR-12 & The system shall record an unattended episode when a customer waits at least the store's unattended threshold without a confirmed interaction. & H & UC-12\\
-FR-13 & The system shall count entries and exits across a configured entrance line, counting each track's crossing once. & M & UC-03\\
-FR-14 & The system shall record each camera's health every minute: frame rate, mean confidence, unknown-role share, identity churn and frozen or dark frames. & H & UC-07\\
+FR-11 & The system shall store each run's tracks, role decisions, interactions, zone dwell, footfall, queue samples, unattended episodes, camera health and heatmaps, each with run, store, camera and zone identifiers and UTC start and end times. & H & UC-01, UC-11\\
+FR-12 & The system shall record an unattended episode when a customer waits at least the store's unattended threshold without a confirmed interaction. & H & UC-11\\
+FR-13 & The system shall count entries and exits across a configured entrance line, counting each track's crossing once. & M & UC-02\\
+FR-14 & The system shall record each camera's health every minute: frame rate, mean confidence, unknown-role share, identity churn and frozen or dark frames. & H & UC-06\\
 \multicolumn{4}{l}{\textit{Live occupancy}}\\
-FR-15 & The system shall place each observed map cell in each window in exactly one of four categories (customer, employee, customer and employee, no one), or mask it with a quality reason when coverage or role evidence is insufficient. & M & UC-09\\
-FR-16 & The system shall change a cell's displayed category only after the new category holds for the configured number of consecutive windows. & M & UC-09\\
+FR-15 & The system shall place each observed map cell in each window in exactly one of four categories (customer, employee, customer and employee, no one), or mask it with a quality reason when coverage or role evidence is insufficient. & M & UC-08\\
+FR-16 & The system shall change a cell's displayed category only after the new category holds for the configured number of consecutive windows. & M & UC-08\\
 \multicolumn{4}{l}{\textit{Analytics and questions}}\\
-FR-17 & The system shall show the manager, for a selected interval and zone, footfall, interactions, unattended episodes, staff coverage and dwell, each with its evidence and limitations. & H & UC-03\\
-FR-18 & The system shall answer a manager's question about customers or staff using only the five read-only analytics tools. & M & UC-04\\
-FR-19 & The system shall check every figure in an answer against the tool metric it cites and remove any figure that does not match. & H & UC-04\\
-FR-20 & The system shall refuse questions that ask it to rank or identify individuals or to perform an operational action. & H & UC-04\\
-FR-21 & The system shall produce a store digest for a selected interval in which every number is a verified figure and synthetic data is labelled. & M & UC-08\\
+FR-17 & The system shall show the manager, for a selected interval and zone, footfall, interactions, unattended episodes, staff coverage and dwell, each with its evidence and limitations. & H & UC-02\\
+FR-18 & The system shall answer a manager's question about customers or staff using only the five read-only analytics tools. & M & UC-03\\
+FR-19 & The system shall check every figure in an answer against the tool metric it cites and remove any figure that does not match. & H & UC-03\\
+FR-20 & The system shall refuse questions that ask it to rank or identify individuals or to perform an operational action. & H & UC-03\\
+FR-21 & The system shall produce a store digest for a selected interval in which every number is a verified figure and synthetic data is labelled. & M & UC-07\\
 \multicolumn{4}{l}{\textit{Operational events and dispatch}}\\
-FR-22 & The system shall raise an unattended-customer event for a zone when at least one unhelped wait in the window reaches the store's minimum wait. & H & UC-12\\
-FR-23 & The system shall raise an unstaffed-zone event when a zone's staffed share of open time falls below the store's minimum while customers are present. & M & UC-12\\
-FR-24 & The system shall suppress both events, recording the reason, when the camera's unknown-observation share in the window exceeds the store's maximum. & H & UC-12\\
-FR-25 & The system shall select only an employee who is active, rostered, available, without an open task and not in an interaction, and whose departure keeps their own zone at or above its minimum staff. & H & UC-12\\
-FR-26 & The system shall rank eligible employees by: staff of the target zone, then floaters, then the zone with the most spare staff. & M & UC-12\\
-FR-27 & The system shall deliver the task to the selected employee with an instruction and a one-line reason, without manager approval. & H & UC-12\\
-FR-28 & The system shall show each employee their open tasks, shift and zone, and add newly assigned tasks without a page reload. & H & UC-10\\
-FR-29 & The system shall record each task status change (acknowledged, in progress, completed or declined) with its time. & H & UC-11\\
+FR-22 & The system shall raise an unattended-customer event for a zone when at least one unhelped wait in the window reaches the store's minimum wait. & H & UC-11\\
+FR-23 & The system shall raise an unstaffed-zone event when a zone's staffed share of open time falls below the store's minimum while customers are present. & M & UC-11\\
+FR-24 & The system shall suppress both events, recording the reason, when the camera's unknown-observation share in the window exceeds the store's maximum. & H & UC-11\\
+FR-25 & The system shall select only an employee who is active, rostered, available, without an open task and not in an interaction, and whose departure keeps their own zone at or above its minimum staff. & H & UC-11\\
+FR-26 & The system shall rank eligible employees by: staff of the target zone, then floaters, then the zone with the most spare staff. & M & UC-11\\
+FR-27 & The system shall deliver the task to the selected employee with an instruction and a one-line reason, without manager approval. & H & UC-11\\
+FR-28 & The system shall show each employee their open tasks, shift and zone, and add newly assigned tasks without a page reload. & H & UC-09\\
+FR-29 & The system shall record each task status change (acknowledged, in progress, completed or declined) with its time. & H & UC-10\\
 \multicolumn{4}{l}{\textit{Alerts, configuration and status}}\\
-FR-30 & The system shall let a manager filter alerts and resolve them, recording who resolved each alert and when. & M & UC-05\\
-FR-31 & The system shall let a manager configure zones with minimum staff, cameras, rosters and service thresholds, rejecting invalid values. & H & UC-06\\
-FR-32 & The system shall let a manager pause automatic dispatch, after which staffing events raise alerts only. & M & UC-06\\
-FR-33 & The system shall show component health, recent dispatch outcomes and task acknowledgement times. & L & UC-07\\
-FR-34 & The system shall create at most one task per staffing event, returning the earlier decision when the same event is received again. & H & UC-12\\
+FR-30 & The system shall let a manager filter alerts and resolve them, recording who resolved each alert and when. & M & UC-04\\
+FR-31 & The system shall let a manager configure zones with minimum staff, cameras, rosters and service thresholds, rejecting invalid values. & H & UC-05\\
+FR-32 & The system shall let a manager pause automatic dispatch, after which staffing events raise alerts only. & M & UC-05\\
+FR-33 & The system shall show component health, recent dispatch outcomes and task acknowledgement times. & L & UC-06\\
+FR-34 & The system shall create at most one task per staffing event, returning the earlier decision when the same event is received again. & H & UC-11\\
 \end{longtable}
 
 \section{Non-Functional Requirements}
@@ -350,16 +339,16 @@ FR & UC & Design element & Test evidence\\
 \endhead
 \bottomrule
 \endfoot
-FR-01--03 & UC-01 & Session routes, \texttt{store\_core} accounts & \texttt{test\_security.py}; frontend session tests\\
-FR-04 & UC-06 & Invitation tokens (hashed) & \texttt{test\_security.py}\\
-FR-05--10 & UC-02 & \texttt{InteractionPipeline}, \texttt{CustEmpClassifier}, pose judge & CV suite; benchmark (Chapter~\ref{ch:cveval})\\
-FR-11--14 & UC-02, UC-12 & Event store, \texttt{ingest}, \texttt{footfall} & \texttt{test\_events.py}; acceptance A1\\
-FR-15--16 & UC-09 & \texttt{OccupancyTracker}, \texttt{spatial} registration & \texttt{test\_occupancy.py}; acceptance A3\\
-FR-17 & UC-03 & Dashboard provider and routes & Dashboard tests; QA\\
-FR-18--20 & UC-04 & \texttt{AnalyticsService}, router, specialists & \texttt{test\_graph.py}; golden questions; acceptance A4\\
-FR-21 & UC-08 & \texttt{build\_digest}, \texttt{verify\_narrative} & \texttt{test\_narration.py}; acceptance A9\\
-FR-22--24 & UC-12 & \texttt{SignalPolicy}, \texttt{evaluate\_zone} & \texttt{test\_signal\_policy.py}; acceptance A5, A8\\
-FR-25--27, 34 & UC-12 & \texttt{dispatch.handle\_event} & \texttt{test\_dispatch.py}; 20 dispatch scenarios; acceptance A5--A7\\
-FR-28--29 & UC-10, UC-11 & Task routes, event stream & Employee-home tests\\
-FR-30--33 & UC-05--07 & Alerts, settings, status routes & Backend route tests; QA\\
+FR-01--03 & -- & Session routes, \texttt{store\_core} accounts & \texttt{test\_security.py}; frontend session tests\\
+FR-04 & UC-05 & Invitation tokens (hashed) & \texttt{test\_security.py}\\
+FR-05--10 & UC-01 & \texttt{InteractionPipeline}, \texttt{CustEmpClassifier}, pose judge & CV suite; benchmark (Chapter~\ref{ch:cveval})\\
+FR-11--14 & UC-01, UC-11 & Event store, \texttt{ingest}, \texttt{footfall} & \texttt{test\_events.py}; acceptance A1\\
+FR-15--16 & UC-08 & \texttt{OccupancyTracker}, \texttt{spatial} registration & \texttt{test\_occupancy.py}; acceptance A3\\
+FR-17 & UC-02 & Dashboard provider and routes & Dashboard tests; QA\\
+FR-18--20 & UC-03 & \texttt{AnalyticsService}, router, specialists & \texttt{test\_graph.py}; golden questions; acceptance A4\\
+FR-21 & UC-07 & \texttt{build\_digest}, \texttt{verify\_narrative} & \texttt{test\_narration.py}; acceptance A9\\
+FR-22--24 & UC-11 & \texttt{SignalPolicy}, \texttt{evaluate\_zone} & \texttt{test\_signal\_policy.py}; acceptance A5, A8\\
+FR-25--27, 34 & UC-11 & \texttt{dispatch.handle\_event} & \texttt{test\_dispatch.py}; 20 dispatch scenarios; acceptance A5--A7\\
+FR-28--29 & UC-09, UC-10 & Task routes, event stream & Employee-home tests\\
+FR-30--33 & UC-04--06 & Alerts, settings, status routes & Backend route tests; QA\\
 \end{longtable}
