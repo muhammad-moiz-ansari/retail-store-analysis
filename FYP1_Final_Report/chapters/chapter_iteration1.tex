@@ -1,0 +1,43 @@
+\chapter{Iteration 1: Design and Implementation}
+\label{ch:iter1}
+
+Iteration~1 ran from the start of the project to the mid evaluation on 21 October 2026. It produced the vision prototype and the first web application. All code is in the repository \path{muhammad-moiz-ansari/retail-store-analysis}.
+
+\section{Iteration Objectives}
+Build the web application and its secure access, and demonstrate person detection, customer/employee classification and interaction detection on the team's own footage (Chapter~\ref{ch:plan}).
+
+\section{Selected Use Cases / Features}
+UC-01 \emph{Process store video} as a command-line tool; sign-in and role access (FR-01 to FR-03); and the pages of UC-02 \emph{View dashboard analytics} and UC-09 \emph{View own tasks and shift}, which at this stage showed prototype data.
+
+\section{Design}
+The Iteration~1 design had a Next.js frontend with a server-side proxy, a FastAPI backend for accounts and camera jobs, SQLite for application records, and the vision pipeline as a separate command-line program writing video and JSON files. Chapter~\ref{ch:design} describes the design as it is now; Table~\ref{tab:evolution} lists what changed in Iteration~2.
+
+\section{Implementation}
+\begin{itemize}
+\item \textbf{Dataset.} The team recorded its own footage because retailers would not share theirs; the supervisor accepted the resulting 70-video dataset on 12 October 2026. A role detector (\path{best.pt}) was trained on customer and employee classes.
+\item \textbf{Interaction pipeline.} Body-height-normalised proximity nominated employee--customer pairs, a pass-by filter rejected people walking past, and a YOLO pose judge checked whether heads faced each other. On the one labelled clip available then, the judge removed the only false positive.
+\item \textbf{Web application.} A Next.js application with manager and employee pages, accounts with PBKDF2 password hashes, signed HTTP-only session cookies and an internal secret on backend calls.
+\item \textbf{Descoped floor prototype.} A calibrated floor-distance prototype projected foot points into metres. The moving-camera footage produced almost no valid projections, so it was descoped in favour of body-height distance.
+\end{itemize}
+
+\section{Completed Features}
+\begin{table}[H]
+\centering
+\caption{Features completed in Iteration~1}\label{tab:iter1-features}
+\begin{tabular}{P{0.25\textwidth}P{0.45\textwidth}P{0.2\textwidth}}
+\toprule
+Feature & Detail & Status at mid evaluation\\
+\midrule
+Manager pages & Dashboard, customer and employee analytics, spatial view, alerts, system status, settings & Done with prototype data\\
+Employee workspace & Home and own performance pages & Done with prototype data\\
+Secure access & Stored accounts, signed session cookie, internal secret & Done\\
+Interaction pipeline & Role detector, BoT-SORT tracking, body-height proximity, pass-by filter, pose judge; annotated video and JSON & Done as a command-line tool\\
+Benchmark & Detector, interaction (with and without the judge) and speed & Done\\
+Floor-distance prototype & Foot points, calibration and metric export & Built, then descoped\\
+Report export & PDF report builder & Withdrawn (old FR-17)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Iteration Outcome}
+Iteration~1 delivered the web application, secure access and a working interaction pipeline, but the two were not connected: the dashboard showed prototype data and the pipeline wrote files that nothing read. The mid evaluation also found the report's figures and requirements incorrect. Iteration~2 (Chapter~\ref{ch:impl}) therefore set out to connect the parts through one database and to rebuild the figures and the specification.

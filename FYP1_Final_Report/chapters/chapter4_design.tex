@@ -165,4 +165,50 @@ A manager's question passes through the orchestration graph in Figure~\ref{fig:g
 \label{fig:graph}
 \end{figure}
 
+\section{Architecture Decisions and Rationale}
+\begin{longtable}{P{0.3\textwidth}P{0.62\textwidth}}
+\caption{Main design decisions and their reasons}\label{tab:decisions}\\
+\toprule
+Decision & Reason\\
+\midrule
+\endfirsthead
+\toprule
+Decision & Reason\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Layered architecture with three write paths & Only the backend API, dispatch and ingestion write to the database, so the agents can be tested as pure readers and cannot change store data.\\
+One PostgreSQL database (11 November 2026) & Accounts, events and camera identities had been in three SQLite files; one database lets dispatch read events and write tasks in one transaction and can be hosted (Neon).\\
+Agents read only through five typed tools & A fixed, scoped set of readers keeps a question inside the manager's store and makes every figure traceable to one tool result (constraint C4).\\
+Language model used only for routing & Figures always come from tool results and are checked, so a model error can at worst send a question to the wrong agent, which grounding then catches.\\
+Deterministic rules for dispatch and events & Eligibility and staffing minimums are fixed store policy; rules are easier to test and explain than a model decision.\\
+COCO detector for everyone, store role detector only for labels & The store-trained detector missed visible people (53--56 of 140 found by the COCO model) because it had seen only one store.\\
+Distance in body heights, not metres & The cameras move slightly, which made floor calibration fail; body height needs no calibration.\\
+BoT-SORT tracker & Its camera-motion compensation keeps track identifiers on slightly moving cameras.\\
+No manager approval before dispatch & A waiting customer needs help within minutes; approval would add delay (constraint C5). The manager can pause dispatch instead.\\
+Server-side session proxy & Secrets stay on the server and the browser cannot forge the actor identity sent to the backend.\\
+\end{longtable}
+
+\section{Design Evolution}
+Table~\ref{tab:evolution} summarises how the design changed between the mid report and this report. The figure-by-figure corrections are in Appendix~\ref{app:feedback}.
+
+\begin{table}[H]
+\centering
+\caption{Design at the mid evaluation and now}\label{tab:evolution}
+\begin{tabular}{P{0.18\textwidth}P{0.36\textwidth}P{0.38\textwidth}}
+\toprule
+Aspect & Mid evaluation (Iteration~1) & Now (Iteration~2)\\
+\midrule
+Data & SQLite for accounts; run outputs as files & One PostgreSQL database with application and event tables\\
+Agents & Seven agent names drawn as one chain & Two business agents behind an orchestrator; the other responsibilities are deterministic components (Table~\ref{tab:agent-map})\\
+Vision & Store role detector for detection and roles & COCO detector for everyone; role detector labels new tracks\\
+Distance & Calibrated floor prototype (descoped) & Body-height distance only\\
+Occupancy & Hot and gray zones & Four categories per map cell, with masked cells for missing coverage\\
+Dispatch & Backend task route, no trigger from vision & Signal policy raises events from stored episodes; dispatch assigns directly\\
+Dashboard & Prototype data & Backend data with evidence and limitations; synthetic data labelled\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \input{chapters/design_models}

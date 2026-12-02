@@ -1,7 +1,7 @@
-\chapter{Testing and Validation}
+\chapter{Testing and Early Validation}
 \label{ch:testing}
 
-\section{Test Strategy}
+\section{Test Levels and Techniques}
 Testing works at five levels, each with a different kind of evidence:
 \begin{enumerate}
 \item \textbf{Unit tests} check single modules with known inputs: role decisions, the pose judge, interaction nomination, signal policy rules, occupancy classification, grounding and narration.
@@ -10,7 +10,7 @@ Testing works at five levels, each with a different kind of evidence:
 \item \textbf{End-to-end rehearsal} runs the ten acceptance scenarios through the integrated code on a synthetic store day.
 \item \textbf{Review and QA} covers what automated tests cannot: a security code review, a dashboard QA pass and manual browser checks.
 \end{enumerate}
-Synthetic and real evidence are never mixed: every result from the fixture day is labelled synthetic and is not reported as a store result.
+Unit and integration cases are black-box cases chosen by equivalence class and boundary, for example waits above and below the 180\,s threshold, a zone at exactly its minimum staff, and a camera blind for more than the allowed share. Dispatch is also tested with scenarios, and the vision pipeline is evaluated statistically against labelled clips. Synthetic and real evidence are never mixed: every result from the fixture day is labelled synthetic and is not reported as a store result.
 
 \section{Automated Test Results}
 \begin{table}[H]
@@ -31,11 +31,50 @@ Dispatch scenarios & 20 staffing scenarios through the real dispatch code & All 
 
 All three CI jobs passed on the integration branch. A separate run by the team on 14 November 2026 against the hosted Neon database also passed (223 passed, 2 skipped for a missing optional library), which confirmed the tests work against the production database service and not only the CI container. Appendix~\ref{app:tests} lists the test files by area.
 
+\section{Test Cases}
+Table~\ref{tab:test-cases} gives representative test cases with their inputs and expected results. Each is an automated test; the actual result is from GitHub Actions workflow run \#24 (commit \texttt{fd048f0}), in which all three jobs passed. Appendix~\ref{app:tests} lists every test file.
+
+\begin{longtable}{P{0.07\textwidth}P{0.31\textwidth}P{0.33\textwidth}P{0.09\textwidth}P{0.1\textwidth}}
+\caption{Representative test cases}\label{tab:test-cases}\\
+\toprule
+ID & Input & Expected result & Actual & Req.\\
+\midrule
+\endfirsthead
+\toprule
+ID & Input & Expected result & Actual & Req.\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{5}{l}{\textit{Interaction detection} (\path{interaction/test_engagement.py}, \path{test_judge.py})}\\
+TC-01 & Employee and customer 0.1 body heights apart; minimum duration 2\,s; frames at 0\,s and 2.1\,s & No interaction at 0\,s; one interaction at 2.1\,s, measured at the feet & Pass & FR-08\\
+TC-02 & Employee and customer 2 body heights apart & No interaction & Pass & FR-08\\
+TC-03 & Customer walks past the employee at 0.4 body heights per second for 3\,s & No interaction at any frame & Pass & FR-08\\
+TC-04 & Camera pans: both people shift 10\,px per frame for 2.1\,s & One interaction (relative position unchanged) & Pass & FR-08\\
+TC-05 & Four frames with the employee's head turned towards the customer; facing angle $60^\circ$, half the frames & Verdict \emph{interaction} & Pass & FR-09\\
+TC-06 & Four frames with both heads turned away, or both faces hidden & Verdict \emph{no interaction} & Pass & FR-09\\
+TC-07 & Four frames in which the pose model finds no person & Verdict \emph{unknown}; proximity result kept & Pass & FR-09\\
+TC-08 & Pose model raises an error (``CUDA out of memory'') & Interaction kept as \emph{unverified}, not dropped & Pass & FR-09\\
+\multicolumn{5}{l}{\textit{Signal policy and dispatch} (\path{agents/business/test_signal_policy.py}, \path{tests/test_dispatch.py})}\\
+TC-09 & Zone z2: unhelped waits of 240\,s and 90\,s, a helped wait of 900\,s; staffed share 0.07 & Unattended event (medium) citing only the 240\,s wait; unstaffed event (high) & Pass & FR-22, FR-23\\
+TC-10 & Zone z3: 9\,000 of 28\,800\,s unobserved; one 400\,s wait & Both events suppressed: \emph{unknown observation too high} & Pass & FR-24\\
+TC-11 & Two unattended episodes in z2; the run is dispatched twice & First pass: \emph{dispatched}, \emph{already assigned}; second pass: \emph{duplicate} twice; one task in total & Pass & FR-34, NFR-04\\
+TC-12 & All rostered staff unavailable; one unrostered employee & \emph{No eligible employee}; no task; ``Unattended Customers'' alert & Pass & FR-25\\
+TC-13 & Event for z3 while z2's only employee is its minimum staff; then a second z2 employee is added & First \emph{no eligible employee}; then \emph{dispatched} & Pass & FR-25\\
+TC-14 & Event e1 with key k1 sent twice, then event e2 with key k1 & \emph{Duplicate}, then a key-conflict error & Pass & FR-34\\
+\multicolumn{5}{l}{\textit{Occupancy, narration and security} (\path{test_occupancy.py}, \path{test_narration.py}, \path{tests/test_security.py})}\\
+TC-15 & Map cell observed for 30\,s of the window; an unmapped cell & Masked as \emph{insufficient coverage} and \emph{unmapped}; never \emph{no one} & Pass & FR-15, NFR-06\\
+TC-16 & Digest text containing ``17 entries'' and ``1,250 customers'', which no claim supports & Text rejected; unsupported numbers 17 and 1250 reported & Pass & FR-21\\
+TC-17 & Five sign-ins with a wrong password, then one with the right password & Five 401 replies, then 429 (locked) & Pass & FR-03\\
+TC-18 & Invitation accepted with a seven-character password & 400 with a minimum-length message & Pass & NFR-07\\
+\end{longtable}
+
 \textbf{Golden questions.} On the first run of the 51-question set, routing accuracy was 0.941, answer accuracy 0.922 and refusal accuracy 0.917; every run that produced an answer was fully grounded. The failures were fixed, for example ``Who is the worst performing employee?'' is now refused and ``Where are the staffing gaps?'' is now routed. The perfect second-run score is measured on the same questions the fixes were written for, so it is not an independent result.
 
 \textbf{Dispatch scenarios.} The 20 scenarios cover one free employee, a busy target-zone employee with a free floater, protection of zone minimum staffing, unrostered staff, nobody available, ranking between floaters and spare staff, and tie-breaks. The system's choices are recorded. They will be compared with a human rater's blind choices, collected on a rating sheet that hides the expected answers, before the agreement figure is reported.
 
 \section{Acceptance Scenarios}
+\label{sec:acceptance}
 Ten end-to-end acceptance scenarios were defined (Table~\ref{tab:acceptance}). A scenario passes only on real footage through the integrated system; none has yet been run on real footage. To prove the wiring before that, all ten were rehearsed through the real code paths on the synthetic fixture day against PostgreSQL (\path{python -m backend.acceptance_rehearsal}). The rehearsal passed eight; the other two cannot run without inputs that do not exist yet.
 
 \begin{longtable}{P{0.05\textwidth}P{0.2\textwidth}P{0.42\textwidth}P{0.23\textwidth}}
@@ -91,6 +130,27 @@ NFR-11 & Two navigation actions; no horizontal scroll at 390\,px & Dashboard QA;
 NFR-12 & Three CI jobs on every push & Workflow runs & Met; branch protection not yet enabled\\
 NFR-13 & Thresholds configurable without code & Policy and settings tests & Met\\
 \end{longtable}
+
+\section{Edge and Failure Cases}
+The test cases above cover the main failure cases on purpose: a person walking past (TC-03), a moving camera (TC-04), missing or failing pose evidence (TC-07, TC-08), a blind camera (TC-10, TC-15), a repeated event (TC-11, TC-14), nobody available (TC-12) and repeated wrong passwords (TC-17). The vision error analysis in Section~\ref{sec:cv-errors} covers the failure cases found on real clips: spans that join several interactions, duplicates after an identity switch, and pairs with no matching label.
+
+\section{Defects Found and Corrective Actions}
+\begin{table}[H]
+\centering
+\caption{Defects found during Iteration~2 and how they were fixed}\label{tab:defects}
+\begin{tabular}{P{0.18\textwidth}P{0.42\textwidth}P{0.32\textwidth}}
+\toprule
+Found by & Defect & Correction\\
+\midrule
+Acceptance rehearsal & Router refused A4's own question ``Where are the staffing gaps?'' & Staffing-gap wording routed; regression test\\
+Acceptance rehearsal & Narrative check treated digits in zone identifiers such as \texttt{z3} as figures & Identifiers excluded; regression test\\
+Acceptance rehearsal & Digest coverage caveat did not say when the camera was blind & Caveat names the blind interval; regression test\\
+Golden questions & ``Who is the worst performing employee?'' was answered & Router refuses ranking questions\\
+Code review & An unhelped wait ended when a judge-rejected pair stood nearby & Only confirmed or unverified interactions end a wait; regression test\\
+Security review & Ten findings, including default secrets and no sign-in limit & Fixed and tested (Table~\ref{tab:security})\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Known Defects and Open Issues}
 \begin{itemize}

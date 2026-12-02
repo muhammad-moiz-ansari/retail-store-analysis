@@ -1,7 +1,13 @@
-\chapter{Implementation}
+\chapter{Iteration 2: Design and Implementation}
 \label{ch:impl}
 
-The system was built in two iterations. Iteration~1 ran from the start of the project to the mid evaluation on 21 October 2026 and produced the vision prototype and the first web application. Iteration~2 ran from the mid evaluation to the submission of this report and turned the prototype into a connected system: a shared database, the event store, the agents, dispatch, the dashboard binding and security hardening. All code is in the repository \path{muhammad-moiz-ansari/retail-store-analysis}; this report describes the \path{fyp2-moiz} branch at commit \texttt{c8ff409} (26 November 2026).
+Iteration~2 ran from the mid evaluation to the submission of this report and turned the Iteration~1 prototype into a connected system: a shared database, the event store, the agents, dispatch, the dashboard binding and security hardening. This report describes the \path{fyp2-moiz} branch at commit \texttt{c8ff409} (26 November 2026).
+
+\section{Iteration Objectives}
+Connect the vision pipeline, the agents and the web application through one database; dispatch staffing tasks directly; evaluate the vision pipeline on labelled clips; and rebuild the report's figures and requirements (Chapter~\ref{ch:plan}).
+
+\section{Selected Use Cases / Features}
+All eleven use cases of Chapter~\ref{ch:srs}. UC-01 moved from a standalone tool to a backend job whose output is stored as events; UC-02, UC-03, UC-07 and UC-11 were built on the event store; UC-08 was built and tested on synthetic data because the store map is not yet available.
 
 \section{Technology Stack}
 \begin{table}[H]
@@ -22,30 +28,23 @@ Optional services & Hugging Face inference router, ElevenLabs & Question routing
 \end{tabular}
 \end{table}
 
-\section{Iteration 1: Vision Prototype and Web Application}
-Iteration~1 produced four parts that Iteration~2 built on.
-\begin{itemize}
-\item \textbf{Dataset.} The team recorded its own footage because retailers would not share theirs; the supervisor accepted the resulting 70-video dataset on 12 October 2026. A role detector (\path{best.pt}) was trained on customer and employee classes.
-\item \textbf{Interaction pipeline.} Body-height-normalised proximity nominated employee--customer pairs, a pass-by filter rejected people walking past, and a YOLO pose judge checked whether heads faced each other. On the one labelled clip available then, the judge removed the only false positive.
-\item \textbf{Web application.} A Next.js application with manager and employee pages, signed session cookies and an internal secret on backend calls.
-\item \textbf{Descoped floor prototype.} A calibrated floor-distance prototype projected foot points into metres. The moving-camera footage produced almost no valid projections, so it was descoped in favour of body-height distance.
-\end{itemize}
-The mid evaluation found the report's figures and requirements incorrect. Iteration~2 therefore included rebuilding both, which this report presents.
-
-\section{Iteration 2: From Prototype to Connected System}
+\section{Implementation}
 
 \subsection{Model Consolidation}
+\label{sec:model-consolidation}
 Tests on corridor footage showed that the store-trained role detector missed clearly visible people (it found 53--56 of the 140 people that the COCO model found), because it had only seen the team's store. The pipeline now uses the COCO YOLOv8n model to find and track everyone, and runs the role detector only to label each new track during its first second, rechecking every two seconds. When every visible track already has a fresh label, the role detector does not run at all, which saves CPU time.
 
 \subsection{Labelling and Evaluation Tooling}
 Twenty-five clips were labelled in CVAT with interaction intervals, pass-bys and reviewed person roles, and imported with \path{cvat_import.py}. A benchmark command scores detector, interaction, role, tracking and speed results; a confidence command adds bootstrap intervals; and a refit command fits role weights with leave-one-clip-out validation. Chapter~\ref{ch:cveval} reports the results.
 
 \subsection{Event Store and PostgreSQL}
+\label{sec:event-store}
 Every run is converted by \path{backend/events/ingest.py} into the ten event tables of Table~\ref{tab:event-tables}. Ingestion derives unattended episodes (a customer who waits past the store's threshold without a \emph{confirmed} interaction), per-minute camera health, hourly heatmaps and, for an entrance camera, directional footfall with hysteresis so that a person hovering on the line is counted once. A synthetic fixture day\label{sec:fixture} with planted patterns (an evening rush, an understaffed aisle and a blocked camera) lets every later layer be tested before real footage is stored.
 
 On 11 November 2026 the application moved from SQLite to PostgreSQL, so that accounts, events and camera identities share one database. Analytics reads run in read-only, repeatable-read transactions, and legacy SQLite data can be imported in one transaction with identifiers and password hashes preserved. Ingestion is currently a command run after a job; triggering it automatically when a web-started job finishes is FYP-2 work.
 
 \subsection{Agent Layer}
+\label{sec:agent-layer}
 The agent layer was built in four steps:
 \begin{enumerate}
 \item \textbf{Typed contracts and five read-only tools} (footfall, zone dwell, interactions, unattended episodes, coverage). Each result carries its time window, filters, evidence references and limitations, and returns \emph{unavailable} rather than zero when its source is missing.
@@ -59,6 +58,7 @@ On top of these, the \emph{Insight Narration} digest assembles traffic, assistan
 Following the team's decision of 11 November 2026, live occupancy uses exactly four categories for an observed map cell: \emph{customer}, \emph{employee}, \emph{customer and employee}, and \emph{no one}. A cell whose camera coverage or role evidence is insufficient is masked with a quality reason instead of being given a category, so a blocked camera is never shown as an empty area. A tracker applies hysteresis so a category changes only after it holds for two consecutive windows. Map registration (\path{backend/events/spatial.py}) projects foot points onto a supplied floor map and writes per-cell dwell; it has been tested on synthetic geometry only, because the store's floor plan and camera calibration points have not yet been supplied. Separately, the Interactions page shows a per-camera attention state (hot, gray, green or inactive) from the customer-to-employee ratio; it is an indicator on the live video, not a fifth category.
 
 \subsection{Signal Policy and Dispatch}
+\label{sec:dispatch-impl}
 The signal policy turns a closed window into at most one unattended-customer and one unstaffed-zone decision per zone, each with a reason code. Its thresholds are store configuration: by default a customer must wait 180\,s, a wait of 360\,s or three waiting customers makes the event high priority, a zone is short of staff below a 25\,\% staffed share, and both events are suppressed when more than 20\,\% of the window was unobserved. Synthetic evidence never dispatches a real task unless a demo flag is set.
 
 The dispatch handler selects an eligible employee: active, rostered, available, without an open task and not currently in an interaction, and only if taking them keeps their own zone at its minimum staff. It ranks staff of the target zone first, then floaters, then the zone with the most spare staff, and writes the event, alert, task, task event and decision in one transaction. A unique key on the event makes repeats return the earlier decision. The employee page receives new tasks through a server-sent event stream, and a spoken version of the instruction is generated on demand, falling back to the browser's own speech when no provider key is configured.
@@ -147,3 +147,9 @@ The screenshots in this section were captured on 26 November 2026 from the syste
 \caption[Store settings]{Store settings for cameras and zones, saved by the backend (FR-31).}
 \label{fig:ui-settings}
 \end{figure}
+
+\section{Reproducible Execution}
+Appendix~\ref{app:manual} gives the setup steps, the environment variables, the commands that initialise the database, start the system, process a video, store its events and run the benchmarks, and a short user manual for managers and employees.
+
+\section{Iteration Outcome}
+Iteration~2 connected the parts that Iteration~1 left separate. A processed video now becomes validated events in PostgreSQL; the two business agents answer manager questions from those events with checked figures; an unattended customer becomes a task for an eligible employee without a manager step; and the dashboard shows backend data with its evidence and limitations. The figures and the specification were rebuilt. What Iteration~2 did not deliver is evidence on real store footage, a deployed backend and the store map, which are the first items of the FYP-2 plan (Chapter~\ref{ch:fyp2plan}).

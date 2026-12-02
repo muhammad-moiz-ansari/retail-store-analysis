@@ -1,0 +1,108 @@
+\chapter{Setup and User Manual}
+\label{app:manual}
+
+This appendix lets a reader set up and run the system from the repository \path{muhammad-moiz-ansari/retail-store-analysis}. All commands run from the repository root.
+
+\section{Requirements}
+\begin{itemize}
+\item Python 3.11 with a virtual environment; Node.js 20 or later with npm; PostgreSQL 17 (local or hosted).
+\item A CPU-only computer is enough. On a machine without a GPU, install the CPU builds of PyTorch first, as the CI workflow does: \texttt{pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu}.
+\end{itemize}
+
+\section{Installation}
+\begin{enumerate}
+\item Install the web dependencies: \texttt{npm install}.
+\item Install the backend dependencies: \texttt{pip install -r backend/requirements.txt}.
+\item Copy \path{.env.example} to \path{.env.local} and set the variables of Table~\ref{tab:env}. Secrets are set in the environment only and are never committed.
+\end{enumerate}
+
+\begin{longtable}{P{0.38\textwidth}P{0.54\textwidth}}
+\caption{Environment variables}\label{tab:env}\\
+\toprule
+Variable & Purpose\\
+\midrule
+\endfirsthead
+\toprule
+Variable & Purpose\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\path{DATABASE_URL} & PostgreSQL connection used by the Python backend\\
+\path{RETAILPULSE_SERVICE_URL} & Address of the FastAPI backend, used by the Next.js proxy\\
+\path{RETAILPULSE_INTERNAL_SECRET} & Shared secret between the Next.js proxy and the backend; the backend refuses to start without it outside development\\
+\path{RETAILPULSE_SESSION_SECRET} & Secret that signs the browser session cookie\\
+\path{RETAILPULSE_BOOTSTRAP_MANAGER_NAME}, \path{_EMAIL}, \path{_PASSWORD} & First manager account, read once when the database is initialised\\
+\path{PYTHON_BIN} & Python interpreter that \texttt{npm run dev} uses for the backend and CV jobs\\
+\path{RETAILPULSE_DEV_DEFAULTS} & Local development only: allows the built-in development secrets\\
+\path{HF_TOKEN} and \path{HF_*} (optional) & Hugging Face inference router used only to route questions\\
+\path{ELEVENLABS_*} (optional) & Text-to-speech for spoken task instructions\\
+\path{TEST_DATABASE_URL} & Disposable PostgreSQL database for the automated tests\\
+\end{longtable}
+
+\section{Database Initialisation}
+\begin{itemize}
+\item Create the tables: \texttt{python -m backend.database}.
+\item Create the first manager from the bootstrap variables: \texttt{python -m backend.database --bootstrap-manager}.
+\item For a disposable local demonstration only, \path{--seed-demo} creates the demo manager and employee accounts and settings.
+\item Generate the synthetic fixture day (Section~\ref{sec:fixture}) in a dedicated test database: \texttt{python -m backend.events.fixtures}.
+\end{itemize}
+
+\section{Running the System}
+\begin{itemize}
+\item Development: \texttt{npm run dev} starts the FastAPI backend on \path{http://127.0.0.1:8011} and the web application on \path{http://localhost:3000}; Ctrl+C stops both.
+\item Production build of the web tier: \texttt{npm run build}, then \texttt{npm start}.
+\end{itemize}
+
+\section{Processing Video and Storing Events}
+\begin{enumerate}
+\item Process a recording (or \path{--live} for a camera):\\
+\texttt{python -m backend.interaction.cli <video> --output backend/output/<run>/interaction.mp4}\\
+Useful options: \texttt{--every N} and \texttt{--track-every N} (frame sampling), \texttt{--judge pose|off}, \texttt{--config <camera.json>} (camera configuration with role weights and zones).
+\item Store the run as events:\\
+\texttt{python -m backend.events.ingest backend/output/<run>/interaction --run-id <run> --camera c2 --zone z2 --start <UTC time of first frame>}
+\item Run one operations cycle, which applies the signal policy and dispatches tasks (\path{--dry-run} prints decisions without dispatching):\\
+\texttt{python -m backend.operations --config <analytics configuration JSON>}
+\end{enumerate}
+
+\section{Evaluation and Test Commands}
+\begin{longtable}{P{0.5\textwidth}P{0.42\textwidth}}
+\caption{Commands that reproduce the reported results}\label{tab:commands}\\
+\toprule
+Command & Produces\\
+\midrule
+\endfirsthead
+\toprule
+Command & Produces\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{python -m backend.interaction.benchmark <spec> --output <report>} & Detector, interaction, role, tracking and speed results (Chapter~\ref{ch:cveval})\\
+\texttt{python -m backend.interaction.confidence <report>} & Bootstrap confidence intervals\\
+\texttt{python -m backend.interaction.refit <spec>} & Fitted role weights with leave-one-clip-out validation\\
+\texttt{python -m backend.agents.business.golden} & Golden-question scores\\
+\texttt{python -m backend.dispatch\_eval} & Dispatch scenario choices and rater agreement\\
+\texttt{python -m backend.acceptance\_rehearsal} & Synthetic rehearsal of A1--A10\\
+\texttt{python -m pytest backend/agents backend/events/test\_events.py backend/tests -q} & Backend tests (needs \path{TEST_DATABASE_URL})\\
+\texttt{npm run lint}; \texttt{npm run test:dashboard-provider}; \texttt{npm run build} & Frontend checks\\
+\end{longtable}
+
+\section{User Manual}
+\subsection{Manager}
+\begin{enumerate}
+\item \textbf{Sign in.} Open the sign-in page, choose \emph{Manager} and enter your email and password (Figure~\ref{fig:ui-login}). Five wrong passwords lock the account for 15 minutes.
+\item \textbf{Dashboard.} Select an interval and, optionally, a zone (Figure~\ref{fig:ui-dashboard}). Each figure shows its unit, evidence and limitations; a figure without enough evidence is shown as unavailable with the reason.
+\item \textbf{Ask a question.} Type a question about customers or staff in the Ask panel (Figure~\ref{fig:ui-ask}). Each line of the answer names the tool and metric it came from. Questions that rank or identify people are refused. The limit is ten questions per minute.
+\item \textbf{Alerts.} Filter by category and status, resolve an alert, or dispatch a task from it (Figure~\ref{fig:ui-alerts}).
+\item \textbf{Analyse video.} On the Interactions page, choose a recording or a live camera, set the sampling rates and whether to use the pose check, and start the run (Figure~\ref{fig:ui-interactions}).
+\item \textbf{Settings.} Edit cameras, zones and their minimum staff, rosters and service thresholds, invite employees, or pause automatic dispatch (Figure~\ref{fig:ui-settings}).
+\item \textbf{System Status.} Check component health, recent dispatch outcomes and task acknowledgement times.
+\end{enumerate}
+
+\subsection{Employee}
+\begin{enumerate}
+\item \textbf{Join.} Open the invitation link from the manager (valid for seven days) and set a password of at least eight characters.
+\item \textbf{Sign in.} Choose \emph{Employee} on the sign-in page. Your home page shows open tasks first, then your shift and zone (Figure~\ref{fig:ui-employee}).
+\item \textbf{Handle a task.} A new task appears without reloading the page. Press \emph{Play} to hear the instruction, \emph{Acknowledge} to accept it, then mark it in progress and completed, or \emph{Decline} it.
+\end{enumerate}

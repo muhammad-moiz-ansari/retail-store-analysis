@@ -1,0 +1,105 @@
+\chapter{Evaluation Feedback and Iteration Plan}
+\label{ch:plan}
+
+\section{Feedback Summary}
+\textbf{Proposal defence (11 September 2026).} The evaluators found the features and requirements unclear, the team's technical understanding and preparation weak, and the presentation distracting because the presenters kept pacing. They asked how one system could suit every kind of store, since a luxury brand may not want staff to approach every customer, and judged the project worthwhile if it was properly focused.
+
+\textbf{Mid evaluation (21 October 2026).} The report comment was: ``Reports need improvement. Figures were incorrect, and the SRS is incorrect.''
+
+Appendix~\ref{app:feedback} reproduces both sets of comments in full and lists, figure by figure, what was wrong in the mid report and how it was replaced.
+
+\section{Action Register}
+\begin{longtable}{P{0.05\textwidth}P{0.24\textwidth}P{0.33\textwidth}P{0.13\textwidth}P{0.15\textwidth}}
+\caption{Actions arising from the proposal defence and the mid evaluation}\label{tab:actions}\\
+\toprule
+No. & Feedback & Response & Status & Evidence\\
+\midrule
+\endfirsthead
+\toprule
+No. & Feedback & Response & Status & Evidence\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{5}{l}{\textit{Proposal defence}}\\
+1 & Unclear features and requirements & Eleven use cases and 34 numbered, testable requirements, each traced to design and tests & Done & Chapter~\ref{ch:srs}\\
+2 & Weak technical understanding & Each member owns named components and their tests; every result is reproducible from a named file or command & Done; checked at the final demo & Table~\ref{tab:ownership}, Appendix~\ref{app:manual}\\
+3 & Generalisability across stores & Every waiting, staffing and coverage threshold is per-store configuration; dispatch can be paused & Done in design; real-store validation in FYP-2 & C3, NFR-13, Appendix~\ref{app:feedback}\\
+4 & Focus the project & One complete loop from camera to task; out-of-scope features stated & Done & Section~\ref{sec:scope}\\
+5 & Presentation and pacing & Structured demonstration with assigned speakers & Planned for the final evaluation & Demo script\\
+\multicolumn{5}{l}{\textit{Mid evaluation}}\\
+6 & Figures incorrect & Every design figure redrawn from the current code; new behaviour figures added & Done & Chapter~\ref{ch:design}, Table~\ref{tab:fig-fixes}\\
+7 & SRS incorrect & Specification rewritten to ISO/IEC/IEEE 29148 structure with measurable NFRs & Done & Chapter~\ref{ch:srs}, Appendix~\ref{app:req-changes}\\
+\end{longtable}
+
+\section{Iteration Strategy}
+Development is iterative. Each iteration selects a set of use cases, designs and implements them, and ends with a working increment that is tested and demonstrated. FYP-1 contained two iterations, as the handbook recommends: Iteration~1 up to the mid evaluation and Iteration~2 from the mid evaluation to this report. Work items are developed on feature branches and merged into the shared integration branch after review and continuous integration (Chapter~\ref{ch:mgmt}).
+
+\begin{table}[H]
+\centering
+\caption{Evaluation milestones}\label{tab:eval-milestones}
+\begin{tabular}{P{0.45\textwidth}P{0.4\textwidth}}
+\toprule
+Milestone & Date\\
+\midrule
+Proposal defence & 11 September 2026\\
+Mid evaluation (end of Iteration~1) & 21 October 2026\\
+Final evaluation window (end of Iteration~2) & 23 November -- 4 December 2026\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Iteration 1 Plan}
+\textbf{Objective.} Build the web application and its secure access, and demonstrate person detection, customer/employee classification and interaction detection on the team's own footage.
+
+\textbf{Selected use cases.} UC-01 (process store video, as a command-line tool), sign-in and role access (FR-01 to FR-03), and the manager and employee pages of UC-02 and UC-09 with prototype data.
+
+\textbf{Outcome.} Delivered as planned, except that the calibrated floor-distance prototype was descoped (Chapter~\ref{ch:iter1}).
+
+\section{Iteration 2 Plan}
+\textbf{Objective.} Turn the prototype into a connected system: one shared database, an event store, agents that answer from it, direct dispatch of staffing tasks, and a dashboard that shows real backend output. Fix the report's figures and requirements as required by the mid evaluation.
+
+\textbf{Selected use cases.} All eleven use cases of Chapter~\ref{ch:srs}, with the evaluation of the vision pipeline on labelled clips.
+
+\textbf{Schedule.} From 3 November 2026 the team followed a 16-week plan that spans the end of FYP-1 and FYP-2. Its first checkpoints were the event-store schema and tool signatures in week~2 and labelled clips with benchmarks by week~6.
+
+\section{Work Breakdown and Responsibilities}
+Work was split into owned work items, for example B1 (labels), C3 (dispatch) and M-UI-P3 (dashboard connection). Each member owns a set of components and their tests; Table~\ref{tab:ownership} lists the ownership and Section~\ref{sec:vc-evidence} the commit evidence.
+
+\section{Progress Against Plan}
+\begin{longtable}{P{0.36\textwidth}P{0.2\textwidth}P{0.36\textwidth}}
+\caption{Iteration~2 plan against delivery}\label{tab:progress}\\
+\toprule
+Planned item & Status & Evidence or remaining step\\
+\midrule
+\endfirsthead
+\toprule
+Planned item & Status & Evidence or remaining step\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Model consolidation & Done & Section~\ref{sec:model-consolidation}\\
+Labelled clips and benchmarks & Done & 25 clips; Chapter~\ref{ch:cveval}\\
+Event store and PostgreSQL & Done & Section~\ref{sec:event-store}\\
+Read-only tools, orchestrator and business agents & Done & Section~\ref{sec:agent-layer}; 51 golden questions\\
+Signal policy and direct dispatch & Done & Section~\ref{sec:dispatch-impl}; 20 dispatch scenarios\\
+Four occupancy categories & Done & Tested on synthetic data\\
+Map registration & Partial & Tested on synthetic geometry; store floor plan not yet supplied\\
+Dashboard connected to the backend & Done & Section~\ref{sec:ui}\\
+Security review and fixes & Done & Table~\ref{tab:security}\\
+Continuous integration & Done & Branch protection not yet enabled\\
+Corrected figures and SRS & Done & Chapters~\ref{ch:srs} and~\ref{ch:design}\\
+Acceptance scenarios A1--A10 & Partial & Synthetic rehearsal passes 8 of 10; real footage in FYP-2\\
+Backend deployment & Not started & Moved to FYP-2\\
+Automatic ingestion after a web-started run & Not started & Moved to FYP-2\\
+\end{longtable}
+
+\section{Delays, Deviations and Recovery Plan}
+\begin{itemize}
+\item \textbf{Floor-distance prototype descoped (Iteration~1).} Moving-camera footage gave almost no valid floor projections, so distance is measured in body heights instead.
+\item \textbf{Rework of the report.} Rebuilding the figures and the specification after the mid evaluation took part of Iteration~2.
+\item \textbf{Store map not supplied.} Map-cell occupancy and acceptance scenario A2 wait for the floor plan and camera calibration points.
+\item \textbf{Deployment and real-footage acceptance moved to FYP-2.} The backend has only run on team laptops, and acceptance was rehearsed on synthetic data.
+\end{itemize}
+Each deviation has an owner and a completion condition in the FYP-2 plan (Chapter~\ref{ch:fyp2plan}).

@@ -1,0 +1,93 @@
+\chapter{Remaining FYP Plan}
+\label{ch:fyp2plan}
+
+\section{Remaining Scope}
+The FYP-1 system works end to end on recorded and synthetic data. FYP-2 must show that it works in a store: on real footage, with the store's map, on a deployed backend, and with results checked by people rather than only by the team's tests. No new features are added to the scope; the items listed as out of scope in Section~\ref{sec:scope} remain future work.
+
+\section{Remaining Modules and Features}
+\begin{longtable}{P{0.27\textwidth}P{0.45\textwidth}P{0.2\textwidth}}
+\caption{FYP-2 work plan}\label{tab:fyp2}\\
+\toprule
+Work & Done when & Owner\\
+\midrule
+\endfirsthead
+\toprule
+Work & Done when & Owner\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Real-footage acceptance & A1--A10 pass on recorded store footage through the integrated system & Ruhab (lead), all\\
+Store map and calibration & Floor plan and camera points supplied and registered; A2 runs; map view shows real cells & Saqib, Moiz\\
+Backend deployment & Backend reachable from the deployed web tier with production secrets; S1 checked in the deployment & Saqib\\
+Automatic ingestion & A run started from the web page is stored without a manual command & Saqib\\
+Second annotator and blind re-check & Tuning labels second-reviewed; IMG\_8838 part~2 and IMG\_8830 re-checked & Labeller, Ruhab\\
+Dispatch agreement & Human rater's blind choices compared with the system on all 20 scenarios & Ruhab\\
+Clip review on real events & Two reviewers; precision and Cohen's kappa reported (A10) & Ruhab, Saqib\\
+Task transitions & Backend rejects out-of-order task states & Saqib\\
+Camera handoff & Labelled crossings collected and the handoff evaluator scored & Saqib\\
+Branch protection & CI required before merging to the main branch & Moiz\\
+Model and agent freeze & Weights and configuration frozen and recorded before the final demonstration & All\\
+\end{longtable}
+
+\section{Remaining Iterations}
+The team's 16-week plan began on 3 November 2026 and continues into FYP-2. Its checkpoints divide the remaining work into three iterations. The dates are the plan's tentative dates and have not been confirmed as supervisor deadlines.
+
+\begin{table}[H]
+\centering
+\caption{Planned FYP-2 iterations}\label{tab:fyp2-iterations}
+\begin{tabular}{P{0.13\textwidth}P{0.2\textwidth}P{0.57\textwidth}}
+\toprule
+Iteration & Ends (plan week) & Focus and exit condition\\
+\midrule
+3 & Week 10 (5--11 Jan 2027) & Real camera, map and agent flow with direct assignment of an eligible employee; backend deployed; automatic ingestion\\
+4 & Week 13 (26 Jan -- 1 Feb 2027) & Measured results on real footage: vision benchmarks, golden questions, dispatch agreement, clip review; real-data dashboard pages\\
+5 & Week 15 (9--15 Feb 2027) & Model freeze by week~14 and agent freeze by week~15; rehearsed demonstration; no open high-priority defects\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Implementation Plan}
+Work starts with the inputs that block everything else: real camera runs stored as events and the store's floor plan with calibration points. With those in place, the map view, automatic ingestion and the deployed backend can be verified on real data, and only then are the evaluation runs below performed, so that every reported figure comes from the integrated system. The open defects of Chapter~\ref{ch:testing} (task transitions, per-process Ask limit, branch protection) are fixed alongside.
+
+\section{Testing and Evaluation Plan}
+\label{sec:fyp2-eval}
+Table~\ref{tab:fyp2-eval} lists how FYP-2 will judge whether the system solves the problem. Each row names its baseline or comparison, so a result can be read as better, worse or unchanged.
+
+\begin{longtable}{P{0.2\textwidth}P{0.24\textwidth}P{0.26\textwidth}P{0.22\textwidth}}
+\caption{FYP-2 evaluation plan}\label{tab:fyp2-eval}\\
+\toprule
+Question & Metric & Baseline or comparison & Data\\
+\midrule
+\endfirsthead
+\toprule
+Question & Metric & Baseline or comparison & Data\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Are interactions found? & Precision, recall and F1 with 95\,\% interval; pass-by rejection rate & Proximity only (no pose check); FYP-1 set-B F1 of 0.450 & Labelled clips, second annotator\\
+Are roles right? & Per-track accuracy & FYP-1: 56 of 56 set-B tracks; hand-set weights & Reviewed person labels\\
+Is footfall right? & Counted against labelled entries and exits & Labelled counts & Entrance clips\\
+Are waiting customers found? & Unattended-event precision and recall & Labelled waits & Labelled clips\\
+Is tracking stable? & Identity switches per minute & FYP-1: 1.68 on set B & Labelled clips\\
+Is it fast enough? & Real-time factor on an idle CPU & NFR-01 target 0.5; FYP-1: 0.60 & Real clips\\
+Are answers right? & Routing, answer and refusal accuracy; grounded share & FYP-1 first run before fixes (0.941, 0.922, 0.917) & Golden question set; A4 on real footage\\
+Is dispatch sensible? & Agreement with a human rater's blind choices & Rater's choices & 20 dispatch scenarios\\
+Do people agree with flagged events? & Precision of reviewed events; Cohen's kappa between two reviewers & Two human reviewers & Review clips of real events (A10)\\
+Does the system work in a store? & A1--A10 pass or fail & Pass conditions in Table~\ref{tab:acceptance} & Real store footage\\
+\end{longtable}
+
+\section{Deployment Plan}
+The web tier is already deployed on Vercel and the database is a hosted PostgreSQL service (Neon). In FYP-2 the Python backend and vision pipeline will run on one CPU computer near the cameras, as in Figure~\ref{fig:deployment}, so that video does not leave the store, with production secrets and the startup checks of Table~\ref{tab:security}. Appendix~\ref{app:manual} gives the current setup steps.
+
+\section{Expected Final Deliverables}
+\begin{itemize}
+\item The integrated system, deployed, with A1--A10 passed on real store footage.
+\item The evaluation results of Table~\ref{tab:fyp2-eval}, with intervals and error analysis.
+\item Frozen model weights and configuration, recorded with their commit.
+\item The final report, poster and demonstration.
+\end{itemize}
+
+\section{Future Work Beyond FYP-2}
+Cross-camera re-identification without biometric identity, metric floor distances with calibrated static cameras, GPU deployment for real-time processing, shelf-level product interaction, and operation across several stores remain outside the project scope. They are recorded so a later project can start from the same event store and agent contracts.

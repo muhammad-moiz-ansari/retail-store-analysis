@@ -1,4 +1,4 @@
-\chapter{Introduction}
+\chapter{Introduction and Project Vision}
 \label{ch:intro}
 
 \section{Project Overview}
@@ -12,10 +12,16 @@ The system has four parts that build on each other:
 \item a \textbf{web application} with a manager dashboard and an employee task workspace, to which staffing tasks are dispatched directly.
 \end{enumerate}
 
-This report is the FYP-1 final report. It covers the whole project to date: the work shown at the mid evaluation on 21 October 2026 and everything completed since.
+This report is the FYP-1 final report. It keeps the structure of the mid report and updates it with Iteration~2: the work shown at the mid evaluation on 21 October 2026 is Iteration~1 (Chapter~\ref{ch:iter1}), and everything completed since is Iteration~2 (Chapter~\ref{ch:impl}).
 
 \section{Problem Statement}
 Store managers have no low-cost way to know, during a shift, whether customers on the floor are being attended to and which aisles lack staff. The footage that would answer these questions is already recorded, but nobody watches it in real time, and commercial analytics products require dedicated sensors, subscriptions or analysts that smaller retailers cannot afford.
+
+\section{Project Vision}
+RetailPulse aims to give a small or mid-sized store the service and staffing information that larger retailers buy as a product, using the cameras and the computer the store already has. A manager should be able to ask a plain question about the shift and get an answer whose every figure can be traced to what the cameras recorded, and a customer who is left waiting should become a task for a nearby employee without anyone having to watch the footage.
+
+\section{Business Opportunity}
+Most small and mid-sized stores already record CCTV but use it only after an incident. The commercial products reviewed in Chapter~\ref{ch:lit} offer traffic, conversion and staffing analytics, but they rely on vendor sensors and are sold as closed products. RetailPulse targets the stores those products leave out: it needs no new hardware or GPU, its service thresholds are set by each store, and its output is a staffing action as well as a report. The project has not measured market size or pricing; a pilot with a retail partner is future work.
 
 \section{Motivation}
 \begin{itemize}
@@ -38,6 +44,7 @@ Each objective names how it is measured; the measurements are reported in Chapte
 \end{enumerate}
 
 \section{Scope}
+\label{sec:scope}
 \textbf{In scope.}
 \begin{itemize}
 \item Person detection, tracking and customer/employee classification on recorded or live single-camera video.
@@ -56,6 +63,27 @@ Each objective names how it is measured; the measurements are reported in Chapte
 \item Shelf and product interaction, loss prevention, multi-store operation and automated employee performance rating.
 \end{itemize}
 
+\section{Project Modules}
+Table~\ref{tab:modules} lists the modules and the iteration in which each was built. The proposal's seven agent names and where each is realised are given in Table~\ref{tab:agent-map}.
+
+\begin{table}[H]
+\centering
+\caption{Project modules and their status at the end of FYP-1}\label{tab:modules}
+\begin{tabular}{P{0.24\textwidth}P{0.46\textwidth}P{0.22\textwidth}}
+\toprule
+Module & Responsibility & Status\\
+\midrule
+Vision pipeline & Detect and track people, classify customer or employee, nominate and confirm interactions & Iteration~1; consolidated in Iteration~2\\
+Event store & Store each run as typed events with camera health in PostgreSQL & Iteration~2\\
+Analytics tools and orchestrator & Five read-only tools; route, ground and repair answers to manager questions & Iteration~2\\
+Business agents & Customer Behavior and Employee Activity specialists; store digest & Iteration~2\\
+Signal policy and dispatch & Raise unattended-customer and unstaffed-zone events; assign an eligible employee & Iteration~2\\
+Live occupancy & Four categories per map cell, map registration & Iteration~2; real map pending\\
+Web application & Manager and employee workspaces, session proxy & Iteration~1; connected to the backend in Iteration~2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Stakeholders and User Classes}
 \begin{table}[H]
 \centering
@@ -73,17 +101,32 @@ Project team and supervisor & Develop, evaluate and supervise the system.\\
 \end{tabular}
 \end{table}
 
+\textbf{Key goals and problems of stakeholders.} The manager's goal is to know during a shift whether customers are being served and where staff are short; the problem is that nobody watches the footage. The employee's goal is to know where they are needed without being monitored as an individual; the problem is instructions that arrive late or by word of mouth. The owner's goal is better service without new hardware; the problem is the cost of commercial analytics. For customers, the concern is privacy, which the system addresses by storing no biometric identity.
+
+\section{Success Criteria}
+Each criterion has a measurable target from the specification (Chapter~\ref{ch:srs}); results are in Chapters~\ref{ch:cveval} and~\ref{ch:testing}.
+\begin{itemize}
+\item Interaction detection reaches F1 of at least 0.40 on held-out clips, reported with a confidence interval (NFR-02).
+\item Customer/employee classification is correct for at least 95\,\% of matched held-out tracks (NFR-03).
+\item The vision pipeline runs at no less than 0.5 times real time on a CPU (NFR-01).
+\item Every figure in a manager answer matches the tool metric it cites, and out-of-scope questions are refused (FR-19, FR-20).
+\item A staffing event never creates more than one task, and missing camera coverage is never reported as an empty area (NFR-04, NFR-06).
+\item The ten acceptance scenarios A1--A10 pass on real store footage; this is the FYP-2 acceptance gate (Section~\ref{sec:acceptance}).
+\end{itemize}
+
 \section{Constraints and Assumptions}
 \textbf{Constraints.} No dedicated GPU is available; processing must run on a CPU. The project spans two semesters. The labelled dataset is the team's own recordings from one store with two cameras, because retailers were unwilling to share footage.
 
 \textbf{Assumptions.} Cameras are fixed or move only slightly; staff can be told apart from customers by appearance (for example, uniforms or bibs); each store supplies its roster and its own service thresholds.
 
-\section{Ethical and Legal Considerations}
+\section{Ethical, Legal and DEI Considerations}
 \textbf{Privacy.} RetailPulse stores no face templates or other biometric identifiers. Track numbers are temporary and per camera, and a tracked employee is never linked to an employee account automatically. Results describe areas and events, not named individuals: the orchestrator refuses questions that ask it to rank or identify people.
 
 \textbf{Fair use.} Staff activity results are decision support, not employee evaluation. An employee standing still while helping a customer is not idle, and an area the camera cannot see is reported as unobserved, never as empty.
 
 \textbf{Law and consent.} Deployment needs a review of local law, store policy and customer notice. Pakistan's personal-data-protection law is listed as draft legislation by the Ministry of IT and Telecommunication~\cite{pakistanMoittLegislation}; the design follows the data-minimisation principle of the GDPR~\cite{gdpr2016}, which does not by itself establish legal compliance.
 
+\textbf{Diversity, equity and inclusion.} Roles are recognised from what staff wear, such as a uniform or bib, never from a person's face, skin colour or gender. Appearance-based classification can still work less well for some clothing styles or body shapes, and the evaluation covers only one store, so classification errors across different groups of people have not been measured; this is part of the FYP-2 evaluation. The web interface shows chart values as text, states the unit of every figure, and is required to work on a 390\,px phone screen (NFR-11) so that employees without a desktop can use it.
+
 \section{Report Organisation}
-Chapter~\ref{ch:lit} reviews existing products and techniques. Chapter~\ref{ch:srs} is the software requirements specification. Chapter~\ref{ch:design} presents the architecture and design models. Chapter~\ref{ch:impl} describes the implementation in two iterations, Chapter~\ref{ch:cveval} evaluates the vision pipeline, Chapter~\ref{ch:testing} reports testing and acceptance, Chapter~\ref{ch:mgmt} covers project management, and Chapter~\ref{ch:conclusion} concludes and sets out the FYP-2 plan. Appendix~\ref{app:feedback} records how the evaluation feedback was addressed.
+The report follows the structure of the mid report. Chapter~\ref{ch:lit} reviews existing products and techniques. Chapter~\ref{ch:plan} summarises the evaluation feedback and the iteration plan. Chapter~\ref{ch:srs} is the software requirements specification, and Chapter~\ref{ch:design} presents the architecture and design models. Chapters~\ref{ch:iter1} and~\ref{ch:impl} describe Iterations~1 and~2. Chapter~\ref{ch:cveval} evaluates the vision pipeline, Chapter~\ref{ch:testing} reports testing and acceptance, and Chapter~\ref{ch:mgmt} covers project management and development evidence. Chapter~\ref{ch:fyp2plan} sets out the remaining FYP-2 plan and Chapter~\ref{ch:conclusion} concludes. The appendices give the evaluation feedback and responses (Appendix~\ref{app:feedback}), the changes to the requirements (Appendix~\ref{app:req-changes}), the test inventory (Appendix~\ref{app:tests}), the setup and user manual (Appendix~\ref{app:manual}) and the meeting record (Appendix~\ref{app:meetings}).
