@@ -67,9 +67,30 @@ Employee & Works on the floor; uses a phone or shared screen. & Own shift, own t
 
 \textbf{Assumptions and dependencies.} Staff can be told apart from customers by appearance, such as a uniform or bib. Each store supplies its zones, minimum staffing per zone and a staff roster. A store map with camera calibration points must be supplied before map-cell occupancy can be shown.
 
-\section{Use Case Model}
+\section{Use Case Diagram}
 \label{sec:uc-model}
-Figure~\ref{fig:uc-diagram} shows the eleven use cases. The manager is the primary actor for most of them. The employee is primary for viewing and updating their tasks, and secondary for dispatch, where they receive the task. The camera system is the primary actor of the dispatch use case because a closed observation window, not a person, triggers it. Authentication and role enforcement (FR-01--FR-03) act as a system-wide precondition rather than a standalone user-goal use case. \emph{Generate store digest} always runs analytics questions, so it includes UC-03; updating a task's status is an optional extension of viewing one's tasks.
+Figure~\ref{fig:uc-diagram} shows the thirteen use cases. The manager is the primary actor for most of them. The employee is primary for viewing and updating their tasks, and secondary for dispatch, where they receive the task. The camera system is the primary actor of the dispatch use case because a closed observation window, not a person, triggers it. Authentication and role enforcement (FR-01--FR-03) act as a system-wide precondition rather than a standalone user-goal use case. \emph{Generate store digest} always runs analytics questions, so it includes UC-03; updating a task's status is an optional extension of viewing one's tasks, and investigating an alert is an optional extension of reviewing alerts.
+
+The agents are parts of the system, not actors, so they do not appear as actors in the diagram. Table~\ref{tab:uc-agents} lists the agent or component that carries out each use case, as implemented in \path{backend/agents/}. Every agent reads store data only through the scoped read-only tools (constraint C4). The only agent output written to the database is the manager's approve or reject decision on a staffing proposal.
+
+\begin{table}[H]
+\centering
+\caption{Agents used by each use case}\label{tab:uc-agents}
+\begin{tabular}{P{0.25\textwidth}P{0.42\textwidth}P{0.25\textwidth}}
+\toprule
+Use case & Agent or component & Source\\
+\midrule
+UC-01 Process store video & Interaction Agent (proximity nomination plus pose judge) & \path{backend/interaction/}\\
+UC-02 View dashboard analytics & No agent: dashboard adapter over the five analytics tools & \path{dashboard.py}\\
+UC-03 Ask an analytics question & Orchestrator (route, specialist, ground, repair) with the Customer Behavior or Employee Activity Agent & \path{graph.py}, \path{business/}\\
+UC-07 Generate store digest & Insight Narration Agent over two orchestrated questions, plus the signal policy evaluated per zone without dispatch & \path{narration.py}, \path{advisory_api.py}\\
+UC-08 View live occupancy & No agent: deterministic occupancy rules & \path{business/occupancy.py}\\
+UC-11 Dispatch staffing task & Employee Task Assignment Agent: signal policy plus dispatch service & \path{signal_policy.py}, \path{dispatch.py}\\
+UC-12 Investigate an alert & Anomaly Investigation Agent & \path{anomaly.py}\\
+UC-13 Review next-day staffing & Staffing Planning Agent (advisory) & \path{staffing_plan.py}\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[p]
 \centering
@@ -78,7 +99,7 @@ Figure~\ref{fig:uc-diagram} shows the eleven use cases. The manager is the prima
   assoc/.style={thin},
   dep/.style={->, dashed, thin}]
 % system boundary
-\draw[rounded corners=3pt, thick] (2.9,0.95) rectangle (15.0,-11.85);
+\draw[rounded corners=3pt, thick] (2.9,0.95) rectangle (15.0,-13.2);
 \node[font=\bfseries] at (8.95,0.6) {RetailPulse};
 % manager use cases (left column)
 \node[uc] (u02) at (5.9,-0.20) {UC-02\\View dashboard analytics};
@@ -88,13 +109,16 @@ Figure~\ref{fig:uc-diagram} shows the eleven use cases. The manager is the prima
 \node[uc] (u04) at (5.9,-5.60) {UC-04\\Review and resolve alerts};
 \node[uc] (u05) at (5.9,-6.95) {UC-05\\Configure store};
 \node[uc] (u06) at (5.9,-8.30) {UC-06\\View system status};
-\node[uc] (u01) at (5.9,-9.65) {UC-01\\Process store video};
-\node[uc] (u11) at (5.9,-11.00) {UC-11\\Dispatch staffing task};
+\node[uc] (u13) at (5.9,-9.65) {UC-13\\Review next-day staffing};
+\node[uc] (u01) at (5.9,-11.00) {UC-01\\Process store video};
+\node[uc] (u11) at (5.9,-12.35) {UC-11\\Dispatch staffing task};
+% extension of alerts (middle)
+\node[uc] (u12) at (11.6,-4.25) {UC-12\\Investigate an alert};
 % employee use cases (right column)
-\node[uc] (u09) at (12.0,-4.45) {UC-09\\View own tasks and shift};
-\node[uc] (u10) at (12.0,-6.30) {UC-10\\Update task status};
+\node[uc] (u09) at (12.0,-7.60) {UC-09\\View own tasks and shift};
+\node[uc] (u10) at (12.0,-9.45) {UC-10\\Update task status};
 % actors
-\foreach \name/\x/\y/\txt in {mgr/0.5/-5.0/Manager, cam/0.5/-10.6/{Camera system\\\scriptsize\guillemotleft system\guillemotright}, emp/17.0/-5.8/Employee} {
+\foreach \name/\x/\y/\txt in {mgr/0.5/-5.6/Manager, cam/0.5/-12.0/{Camera system\\\scriptsize\guillemotleft system\guillemotright}, emp/17.0/-9.0/Employee} {
   \begin{scope}[shift={(\x,\y)}]
     \draw (0,0.95) circle (0.17);
     \draw (0,0.78) -- (0,0.25) (-0.3,0.6) -- (0.3,0.6) (0,0.25) -- (-0.25,-0.15) (0,0.25) -- (0.25,-0.15);
@@ -103,7 +127,7 @@ Figure~\ref{fig:uc-diagram} shows the eleven use cases. The manager is the prima
   \end{scope}
 }
 % manager associations
-\foreach \u in {u02,u03,u07,u08,u04,u05,u06,u01} { \draw[assoc] (mgr) -- (\u.west); }
+\foreach \u in {u02,u03,u07,u08,u04,u05,u06,u13,u01} { \draw[assoc] (mgr) -- (\u.west); }
 % camera associations
 \draw[assoc] (cam) -- (u01.west);
 \draw[assoc] (cam) -- (u11.west);
@@ -114,8 +138,9 @@ Figure~\ref{fig:uc-diagram} shows the eleven use cases. The manager is the prima
 % include / extend
 \draw[dep] (u07.east) to[out=0, in=0, looseness=1.7] node[right, font=\scriptsize] {\guillemotleft include\guillemotright} (u03.east);
 \draw[dep] (u10) -- node[right, font=\scriptsize] {\guillemotleft extend\guillemotright} (u09);
+\draw[dep] (u12.south west) -- node[below right, font=\scriptsize] {\guillemotleft extend\guillemotright} (u04.east);
 \end{tikzpicture}
-\caption{Use case diagram}
+\caption{Use case diagram of RetailPulse}
 \label{fig:uc-diagram}
 \end{figure}
 
@@ -155,7 +180,7 @@ Each description lists the functional requirements it realises. Steps are number
 \ucrow{Actors}{Manager (primary)}
 \ucrow{Realises}{FR-18, FR-19, FR-20}
 \ucrow{Precondition}{The manager is signed in and has asked fewer than ten questions in the current minute.}
-\ucrow{Main flow}{1. The manager types a question about customers or staff. 2. The system routes it to the Customer Behavior or Employee Activity agent. 3. The agent calls the analytics tools for the dashboard's interval and filters. 4. The system checks every figure against the tool result it cites. 5. The system shows the answer with its figures, citations and limitations.}
+\ucrow{Main flow}{1. The manager types a question about customers or staff. 2. The orchestrator routes it, by fixed rules or the optional language-model router, to the Customer Behavior or Employee Activity agent. 3. The agent calls the analytics tools for the dashboard's interval and filters. 4. The system checks every figure against the tool result it cites. 5. The system shows the answer with its figures, citations and limitations.}
 \ucrow{Alternatives}{2a. The question asks to rank or identify people, or to take an action: the system refuses. 4a. A figure does not match its source: the agent is asked to repair it once; if it still fails, the claim is dropped. 4b. No supporting evidence: the system says so instead of answering.}
 \ucrow{Postcondition}{No store data is changed.}
 \end{ucspec}
@@ -165,7 +190,7 @@ Each description lists the functional requirements it realises. Steps are number
 \ucrow{Realises}{FR-30}
 \ucrow{Precondition}{The manager is signed in.}
 \ucrow{Main flow}{1. The manager opens Alerts and filters by status, category or severity. 2. The system lists the alerts with their evidence and any related task. 3. The manager resolves an alert. 4. The system records who resolved it and when.}
-\ucrow{Alternatives}{3a. The manager assigns a task from the alert: the system applies the dispatch rules of UC-11 to the alert's zone.}
+\ucrow{Alternatives}{2a. The manager investigates an alert: UC-12. 3a. The manager assigns a task from the alert: the system applies the dispatch rules of UC-11 to the alert's zone.}
 \ucrow{Postcondition}{Resolved alerts move to the resolved list; resolving an alert never cancels a task.}
 \end{ucspec}
 
@@ -188,7 +213,7 @@ Each description lists the functional requirements it realises. Steps are number
 \begin{ucspec}{UC-07 Generate store digest}{tab:uc07}
 \ucrow{Actors}{Manager (primary)}
 \ucrow{Realises}{FR-21}
-\ucrow{Main flow}{1. The manager selects an interval and requests a digest. 2. The system runs the customer and staffing questions of UC-03 for that interval. 3. The system writes the digest sections (traffic, assistance, waiting customers, staff coverage, events raised) from the verified figures. 4. The system lists caveats, including any interval in which a camera was blind.}
+\ucrow{Main flow}{1. The manager selects an interval and requests a digest. 2. The system runs the customer and staffing questions of UC-03 for that interval through the orchestrator and the two business agents. 3. The system evaluates the signal policy for each zone, without dispatching any task. 4. The Insight Narration agent writes the digest sections (traffic, assistance, waiting customers, staff coverage, events raised) from the verified figures and the policy decisions. 5. The system lists caveats, including any interval in which a camera was blind.}
 \ucrow{Alternatives}{3a. The data is synthetic: the digest says so on its first line.}
 \ucrow{Postcondition}{Every number in the digest equals a verified figure.}
 \end{ucspec}
@@ -222,9 +247,28 @@ Each description lists the functional requirements it realises. Steps are number
 \ucrow{Actors}{Camera system (primary); Employee (secondary)}
 \ucrow{Realises}{FR-11, FR-22 to FR-27, FR-34}
 \ucrow{Trigger}{An observation window for a zone closes.}
-\ucrow{Main flow}{1. The system reads the zone's unattended episodes, dwell and camera coverage for the window. 2. A customer waited at least the store's threshold without help, so the system raises an unattended-customer event. 3. The system selects an eligible employee. 4. The system creates the task with an instruction and a one-line reason, records the decision and an alert, and delivers the task to the employee. 5. The employee sees the task (UC-09).}
+\ucrow{Main flow}{1. The Employee Task Assignment agent (signal policy) reads the zone's unattended episodes, dwell and camera coverage for the window. 2. A customer waited at least the store's threshold without help, so the system raises an unattended-customer event. 3. The dispatch service selects an eligible employee. 4. The system creates the task with an instruction and a one-line reason, records the decision and an alert, and delivers the task to the employee. 5. The employee sees the task (UC-09).}
 \ucrow{Alternatives}{2a. The camera was blind for more than the allowed share of the window: the event is suppressed and the reason recorded. 3a. No eligible employee: no task is created and the manager is alerted. 3b. The event was already handled: the system reports a duplicate and creates no task. 3c. A task for the zone is still open: the existing task stands. 3d. Dispatch is paused: an alert is raised without a task.}
 \ucrow{Postcondition}{At most one task exists per event, and every decision is recorded with its reason.}
+\end{ucspec}
+
+\begin{ucspec}{UC-12 Investigate an alert}{tab:uc12}
+\ucrow{Actors}{Manager (primary)}
+\ucrow{Realises}{FR-35}
+\ucrow{Extends}{UC-04, at the point where the alerts are listed.}
+\ucrow{Precondition}{The alert came from a staffing event in a zone of the manager's store.}
+\ucrow{Main flow}{1. The manager selects \emph{Investigate} on an alert. 2. The Anomaly Investigation agent reads the zone's staff coverage, queue samples and camera health through the read-only tools. 3. The system lists the candidate explanations (camera problem, low staffed coverage, long queue), each with its cited evidence, the thresholds used and the limitations.}
+\ucrow{Alternatives}{1a. The alert has no zone in the manager's store: the system reports it as not found and guesses nothing. 2a. A source has no data: the system names it as missing instead of ruling it out.}
+\ucrow{Postcondition}{No data is changed; no candidate is presented as a confirmed cause.}
+\end{ucspec}
+
+\begin{ucspec}{UC-13 Review next-day staffing}{tab:uc13}
+\ucrow{Actors}{Manager (primary)}
+\ucrow{Realises}{FR-36}
+\ucrow{Precondition}{The manager is signed in; zones have a minimum staff and a roster.}
+\ucrow{Main flow}{1. The manager opens the staffing proposal on the Alerts page. 2. The Staffing Planning agent proposes tomorrow's staff count per zone from the observed footfall, the staffed coverage, the zone minimum and the rostered staff, with the evidence and limitations. 3. The manager approves or rejects the proposal. 4. The system records the decision, who made it and when.}
+\ucrow{Alternatives}{2a. An input is missing: the proposal names it instead of filling it in.}
+\ucrow{Postcondition}{Only the decision is stored; no roster is changed and no task is created.}
 \end{ucspec}
 
 \section{Functional Requirements}
@@ -283,6 +327,9 @@ FR-31 & The system shall let a manager configure zones with minimum staff, camer
 FR-32 & The system shall let a manager pause automatic dispatch, after which staffing events raise alerts only. & M & UC-05\\
 FR-33 & The system shall show component health, recent dispatch outcomes and task acknowledgement times. & L & UC-06\\
 FR-34 & The system shall create at most one task per staffing event, returning the earlier decision when the same event is received again. & H & UC-11\\
+\multicolumn{4}{l}{\textit{Advisory agents}}\\
+FR-35 & The system shall list candidate explanations for an alert in the manager's store (camera problem, low staffed coverage, long queue), each with cited evidence, without presenting any as a confirmed cause. & L & UC-12\\
+FR-36 & The system shall propose next-day staff per zone with its evidence and limitations, and record the manager's approval or rejection without changing rosters or tasks. & L & UC-13\\
 \end{longtable}
 
 \section{Non-Functional Requirements}
@@ -351,4 +398,6 @@ FR-22--24 & UC-11 & \texttt{SignalPolicy}, \texttt{evaluate\_zone} & \texttt{tes
 FR-25--27, 34 & UC-11 & \texttt{dispatch.handle\_event} & \texttt{test\_dispatch.py}; 20 dispatch scenarios; acceptance A5--A7\\
 FR-28--29 & UC-09, UC-10 & Task routes, event stream & Employee-home tests\\
 FR-30--33 & UC-04--06 & Alerts, settings, status routes & Backend route tests; QA\\
+FR-35 & UC-12 & \texttt{anomaly.investigate}, advisory routes & \texttt{test\_advisory\_api.py}\\
+FR-36 & UC-13 & \texttt{propose\_next\_day}, advisory routes & \texttt{test\_advisory\_api.py}\\
 \end{longtable}

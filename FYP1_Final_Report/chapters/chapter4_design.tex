@@ -22,9 +22,9 @@ RetailPulse uses a layered architecture (Figure~\ref{fig:architecture}). Each la
 \node[comp=3.9cm] (api) at (7.0,-3.75) {Backend API\\\scriptsize accounts, alerts, settings, tasks};
 \node[comp=3.9cm] (jobs) at (11.8,-3.75) {Camera and CV-job routes\\\scriptsize at most 2 jobs at once};
 % agents and operations
-\node[comp=3.0cm] (orch) at (1.9,-6.1) {Orchestrator and business agents};
+\node[comp=3.0cm] (orch) at (1.9,-6.1) {Orchestrator, business and advisory agents};
 \node[comp=3.0cm] (signal) at (5.6,-6.1) {Signal policy and dispatch};
-\node[comp=6.6cm] (tools) at (3.75,-7.75) {Five read-only tools\\\scriptsize footfall, dwell, interactions, unattended, coverage};
+\node[comp=6.6cm] (tools) at (3.75,-7.75) {Read-only tools\\\scriptsize footfall, dwell, interactions, unattended, coverage; queue and camera health for investigation};
 % vision
 \node[comp=3.9cm] (det) at (11.8,-6.05) {Detection and tracking\\\scriptsize YOLOv8n, BoT-SORT};
 \node[comp=3.9cm] (role) at (11.8,-7.45) {Role and interaction\\\scriptsize classifier, proximity, pose};
@@ -37,7 +37,7 @@ RetailPulse uses a layered architecture (Figure~\ref{fig:architecture}). Each la
 \node[lay=green!6, fit=(dash)(api)(jobs), label={[font=\scriptsize\bfseries, anchor=south west, inner sep=1pt]north west:Application (FastAPI)}] {};
 \node[lay=orange!8, fit=(orch)(signal)(tools), label={[font=\scriptsize\bfseries, anchor=south west, inner sep=1pt]north west:Agents and operations}] {};
 \node[lay=violet!6, fit=(det)(role)(ing), label={[font=\scriptsize\bfseries, anchor=south west, inner sep=1pt]north west:Vision pipeline}] {};
-\node[lay=gray!10, fit=(db), label={[font=\scriptsize\bfseries, anchor=south west, inner sep=1pt]north west:Data}] {};
+\node[lay=gray!10, fit=(db), label={[font=\scriptsize\bfseries, anchor=south west, inner sep=1pt]north west:Data (PostgreSQL 17)}] {};
 \end{scope}
 % flows
 \draw[flow] (mgrui) -- (mgrui |- proxy.north);
@@ -54,7 +54,7 @@ RetailPulse uses a layered architecture (Figure~\ref{fig:architecture}). Each la
 \draw[flow] ([xshift=15mm]api.south) coordinate (aw) -- (aw |- db.north);
 \draw[flow] (ing) -- node[dl, right] {writes events} (ing |- db.north);
 \end{tikzpicture}
-\caption[Layered architecture of RetailPulse]{Layered architecture of RetailPulse. Arrows point from caller to callee. Only the backend API (accounts, alerts, tasks), dispatch (tasks, decisions, alerts) and ingestion (events) write to PostgreSQL; the agents only read.}
+\caption[Layered architecture of RetailPulse]{Layered architecture of RetailPulse. Arrows point from caller to callee. Only the backend API (accounts, alerts, tasks, the manager's staffing decision), dispatch (tasks, decisions, alerts) and ingestion (events) write to PostgreSQL; the agents only read.}
 \label{fig:architecture}
 \end{figure}
 
@@ -72,6 +72,7 @@ Ingestion & Converts a run's outputs into event rows, camera health and heatmaps
 Read-only tools & Five typed, scoped analytics readers over the event store & \path{backend/agents/tools/}\\
 Orchestrator & Routes a question, runs one business agent, checks every claim & \path{backend/agents/graph.py}\\
 Business agents & Customer Behavior and Employee Activity specialists; digest; occupancy & \path{backend/agents/business/}\\
+Advisory agents & Alert investigation and next-day staffing proposal; read only, except the manager's decision & \path{anomaly.py}, \path{staffing_plan.py}, \path{advisory_api.py}\\
 Signal policy & Decides when a window becomes an unattended or unstaffed event & \path{signal_policy.py}\\
 Dispatch & Selects an eligible employee, creates the task, prevents duplicates & \path{backend/dispatch.py}\\
 \bottomrule
@@ -79,7 +80,7 @@ Dispatch & Selects an eligible employee, creates the task, prevents duplicates &
 \end{table}
 
 \subsection{Agents in the Architecture}
-The proposal named seven agent responsibilities. Table~\ref{tab:agent-map} shows where each one is realised. Two are full business agents; the others are realised as deterministic components, because rules are easier to test and explain than a language model wherever the decision is a fixed policy.
+The proposal named seven agent responsibilities, and Iteration~2 added two advisory agents. Table~\ref{tab:agent-map} shows where each one is realised, and Table~\ref{tab:uc-agents} shows which use case uses it. Two are full business agents; the others are realised as deterministic components, because rules are easier to test and explain than a language model wherever the decision is a fixed policy.
 
 \begin{table}[H]
 \centering
@@ -95,6 +96,8 @@ Employee Task Assignment Agent & Signal policy plus dispatch service (determinis
 Insight Narration Agent & Digest builder over verified claims, with a narrative number check\\
 Query Agent & The orchestrator's question path over the two specialists\\
 Orchestrator & LangGraph state graph: route, specialist, ground, repair, finish\\
+Anomaly Investigation Agent (added) & Candidate explanations for one alert from coverage, queue and camera health, each with cited evidence\\
+Staffing Planning Agent (added) & Advisory next-day staff per zone; the manager approves or rejects it, and nothing is scheduled\\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -25,7 +25,7 @@ Architecture & Drew the agents as one straight chain, each feeding the next, whi
 Domain model & Mixed software agents (``\guillemotleft agent\guillemotright'', ``\guillemotleft LLM'' with an unclosed stereotype) with problem concepts; association names cut off; overlapping multiplicities such as ``0..10..11..*''; dense line crossings & Problem concepts only, named associations with readable multiplicities (Figure~\ref{fig:domain})\\
 Class diagram & Attributes shown only as types (``+String'') with no names; operations with no return types; planned agents and database tables mixed in one diagram & Two class diagrams of real classes with named, typed attributes and typed operations (Figures~\ref{fig:class-vision} and~\ref{fig:class-agents})\\
 Deployment & Showed SQLite, which the system no longer uses; no event store, agents or hosted deployment; labels over boxes & Current deployment: Vercel, CPU application host, hosted PostgreSQL, optional services (Figure~\ref{fig:deployment})\\
-Use cases & Four separate diagrams, no include or extend relations, an internal evaluation tool shown as a user goal & One diagram with eleven user-goal use cases and correct relations (Figure~\ref{fig:uc-diagram})\\
+Use cases & Four separate diagrams, no include or extend relations, an internal evaluation tool shown as a user goal & One diagram with thirteen user-goal use cases and correct relations (Figure~\ref{fig:uc-diagram})\\
 Dashboard screenshot & Old interface with demo data showing 38 entries, 42 exits and ``net inside $-4$'', an impossible negative occupancy & New screenshots of the current interface, taken from the running system with every figure coming from the backend and synthetic data labelled on screen (Section~\ref{sec:ui})\\
 \end{longtable}
 
@@ -47,7 +47,7 @@ Students have no clue what they are doing. Technical knowledge is lacking. The s
 \toprule
 Point & Response\\
 \midrule
-Unclear features and requirements & Eleven use cases and 34 numbered, testable requirements (Chapter~\ref{ch:srs}); each requirement traced to design and tests\\
+Unclear features and requirements & Thirteen use cases and 36 numbered, testable requirements (Chapter~\ref{ch:srs}); each requirement traced to design and tests\\
 Technical understanding & Each member owns named components (Table~\ref{tab:ownership}) and their tests; results are reproducible from named files and commands\\
 Generalisability across stores & Every waiting, staffing and coverage threshold is per-store configuration (constraint C3, NFR-13); a luxury store can raise the waiting threshold or pause dispatch without code changes\\
 Focus & Out-of-scope features (re-identification, metric distance, shelf interaction) are stated explicitly; effort went to one complete loop from camera to task\\
