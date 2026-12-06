@@ -92,3 +92,6 @@ dummydataset/creds.txt
 
 # Windows download metadata created when copying files into WSL
 *:Zone.Identifier
+
+# Report
+/FYP1_Final_Report/signatures/

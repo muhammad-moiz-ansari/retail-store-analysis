@@ -1,0 +1,110 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="sequence-ask" name="Sequence diagram - analytics question">
+    <mxGraphModel dx="1150" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1212" pageHeight="764" background="#FFFFFF" math="0" shadow="0" adaptiveColors="none">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c_sa_mgr" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;arcSize=10;size=48;fillColor=#EEF4FF;strokeColor=#2B54A7;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&lt;b&gt;Manager&lt;/b&gt;" vertex="1">
+          <mxGeometry x="16" y="16" width="124" height="728" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sa_web" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;arcSize=10;size=48;fillColor=#EEF4FF;strokeColor=#2B54A7;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&lt;b&gt;Web Tier &amp;amp; Proxy&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;Next.js 15&lt;/font&gt;" vertex="1">
+          <mxGeometry x="164" y="16" width="148" height="728" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sa_ask" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;arcSize=10;size=48;fillColor=#EBF8FB;strokeColor=#007F9E;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&lt;b&gt;Ask Route&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;ask_api /agents/ask&lt;/font&gt;" vertex="1">
+          <mxGeometry x="336" y="16" width="148" height="728" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sa_svc" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;arcSize=10;size=48;fillColor=#F3EEFF;strokeColor=#6335D4;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&lt;font style=&quot;font-size:10px;color:#475569&quot;&gt;&amp;laquo;facade&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;AnalyticsService&lt;/b&gt;" vertex="1">
+          <mxGeometry x="508" y="16" width="154" height="728" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sa_sp" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;arcSize=10;size=48;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&lt;font style=&quot;font-size:10px;color:#475569&quot;&gt;&amp;laquo;plugin&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;SpecialistRegistration&lt;/b&gt;" vertex="1">
+          <mxGeometry x="688" y="16" width="162" height="728" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sa_reg" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;arcSize=10;size=48;fillColor=#EBF8FB;strokeColor=#007F9E;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&lt;font style=&quot;font-size:10px;color:#475569&quot;&gt;&amp;laquo;proxy&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;ScopedToolRegistry&lt;/b&gt;" vertex="1">
+          <mxGeometry x="876" y="16" width="154" height="728" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sa_db" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;arcSize=10;size=48;fillColor=#EEF4FF;strokeColor=#2B54A7;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&lt;font style=&quot;font-size:10px;color:#475569&quot;&gt;&amp;laquo;database&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;PostgreSQL&lt;/b&gt;" vertex="1">
+          <mxGeometry x="1056" y="16" width="138" height="728" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sa_note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=10;fillColor=#FFFBEB;strokeColor=#B45309;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontSize=10.5;fontColor=#101B46;" value="Manager &amp;amp; store selection valid?&lt;br&gt;&amp;lt; 10 req/min? Wrap PostgresAnalyticsTools&lt;br&gt;in ScopedToolRegistry(tools, scope)" vertex="1">
+          <mxGeometry x="294" y="162" width="234" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c_a1" edge="1" parent="1" source="c_sa_mgr" target="c_sa_web" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" value="question">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="158.0" y="98" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_a2" edge="1" parent="1" source="c_sa_web" target="c_sa_ask" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" value="question, selection,&lt;br&gt;actor + internal secret">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="324.0" y="144" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_a3" edge="1" parent="1" source="c_sa_ask" target="c_sa_svc" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" value="ask(req, scope)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="497.5" y="248" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_a4" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;align=left;labelBackgroundColor=#FFFFFF;" value="route (OfflineRouter&lt;br&gt;or JsonRouter)">
+          <mxGeometry x="0.0" relative="1" as="geometry">
+            <mxPoint x="585.0" y="266" as="sourcePoint" />
+            <mxPoint x="585.0" y="304" as="targetPoint" />
+            <Array as="points"><mxPoint x="619.0" y="266" /><mxPoint x="619.0" y="304" /></Array>
+            <mxPoint x="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_a5" edge="1" parent="1" source="c_sa_svc" target="c_sa_sp" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" value="handler(ctx, ReadToolFacade)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="677.0" y="344" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_a6" edge="1" parent="1" source="c_sa_sp" target="c_sa_reg" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" value="invoke(name, args)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="861.0" y="384" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_a7" edge="1" parent="1" source="c_sa_reg" target="c_sa_db" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" value="read-only SELECT&lt;br&gt;(PostgresAnalyticsTools)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1039.0" y="426" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_a8" edge="1" parent="1" source="c_sa_db" target="c_sa_reg" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=6 4;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" value="rows">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1039.0" y="462" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_a9" edge="1" parent="1" source="c_sa_reg" target="c_sa_sp" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=6 4;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" value="ToolResult (metrics + evidence)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="861.0" y="500" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_a10" edge="1" parent="1" source="c_sa_sp" target="c_sa_svc" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=6 4;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" value="SpecialistDraft (claims)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="677.0" y="538" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_a11" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;align=left;labelBackgroundColor=#FFFFFF;" value="ground (claim = metric?)&lt;br&gt;+ repair once if issues">
+          <mxGeometry x="0.0" relative="1" as="geometry">
+            <mxPoint x="585.0" y="556" as="sourcePoint" />
+            <mxPoint x="585.0" y="594" as="targetPoint" />
+            <Array as="points"><mxPoint x="619.0" y="556" /><mxPoint x="619.0" y="594" /></Array>
+            <mxPoint x="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_a12" edge="1" parent="1" source="c_sa_svc" target="c_sa_ask" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=6 4;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" value="GraphRun (answer,&lt;br&gt;citations, limits)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="497.5" y="636" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_a13" edge="1" parent="1" source="c_sa_ask" target="c_sa_web" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=6 4;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" value="200 GraphRun (no-store)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="324.0" y="676" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_a14" edge="1" parent="1" source="c_sa_web" target="c_sa_mgr" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=6 4;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" value="verified answer shown&lt;br&gt;on dashboard">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="158.0" y="720" /></Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

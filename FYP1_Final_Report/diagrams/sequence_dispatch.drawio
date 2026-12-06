@@ -1,0 +1,165 @@
+<mxfile host="65bd71144e">
+    <diagram id="sequence-dispatch" name="Sequence diagram - staffing dispatch">
+        <mxGraphModel dx="681" dy="784" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1230" pageHeight="922" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="c_sd_cyc" value="&lt;b&gt;operations&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;run_cycle&lt;/font&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;arcSize=10;size=48;fillColor=#F3EEFF;strokeColor=#6335D4;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" parent="1" vertex="1">
+                    <mxGeometry x="16" y="16" width="134" height="886" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_sd_pol" value="&lt;b&gt;signal_policy&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;SignalPolicy&lt;/font&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;arcSize=10;size=48;fillColor=#F3EEFF;strokeColor=#6335D4;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" parent="1" vertex="1">
+                    <mxGeometry x="176" y="16" width="142" height="886" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_sd_reg" value="&lt;font style=&quot;font-size:10px;color:#475569&quot;&gt;&amp;laquo;proxy&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;ScopedToolRegistry&lt;/b&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;arcSize=10;size=48;fillColor=#EBF8FB;strokeColor=#007F9E;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" parent="1" vertex="1">
+                    <mxGeometry x="346" y="16" width="152" height="886" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_sd_ad" value="&lt;font style=&quot;font-size:10px;color:#475569&quot;&gt;&amp;laquo;adapter&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;OperationalDispatchAdapter&lt;/b&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;arcSize=10;size=48;fillColor=#FFF6F3;strokeColor=#C54F3D;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" parent="1" vertex="1">
+                    <mxGeometry x="522" y="16" width="174" height="886" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_sd_hd" value="&lt;b&gt;dispatch&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;DispatchHandler&lt;/font&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;arcSize=10;size=48;fillColor=#FFF6F3;strokeColor=#C54F3D;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="16" width="144" height="886" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_sd_db" value="&lt;font style=&quot;font-size:10px;color:#475569&quot;&gt;&amp;laquo;database&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;PostgreSQL&lt;/b&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;arcSize=10;size=48;fillColor=#EEF4FF;strokeColor=#2B54A7;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" parent="1" vertex="1">
+                    <mxGeometry x="904" y="16" width="140" height="886" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_sd_emp" value="&lt;b&gt;Employee Page&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;SSE stream&lt;/font&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;arcSize=10;size=48;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" parent="1" vertex="1">
+                    <mxGeometry x="1072" y="16" width="138" height="886" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_alt_box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#475569;strokeWidth=1.3;" parent="1" vertex="1">
+                    <mxGeometry x="746" y="514" width="276" height="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_alt_lbl" value="&lt;b&gt;alt&lt;/b&gt;" style="shape=card;size=7;flipH=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.2;fontSize=11;fontColor=#101B46;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="746" y="514" width="38" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_alt_g1" value="[key already stored]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;html=1;fontSize=10.5;fontColor=#101B46;" parent="1" vertex="1">
+                    <mxGeometry x="790" y="514" width="150" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_alt_div" value="" style="line;strokeWidth=1.1;dashed=1;dashPattern=5 4;strokeColor=#475569;fillColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="746" y="578" width="276" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_alt_g2" value="[new event]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;html=1;fontSize=10.5;fontColor=#101B46;" parent="1" vertex="1">
+                    <mxGeometry x="752" y="582" width="120" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_sd_note1" value="SignalPolicy rules:&lt;br&gt;wait &amp;ge; min_wait_s,&lt;br&gt;unknown_share &amp;le; max" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=10;fillColor=#FFFBEB;strokeColor=#B45309;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontSize=10.5;fontColor=#101B46;" parent="1" vertex="1">
+                    <mxGeometry x="160" y="290" width="174" height="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_sd_note2" value="no eligible employee:&lt;br&gt;alert + decision only, no task" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=10;fillColor=#FFFBEB;strokeColor=#B45309;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontSize=10.5;fontColor=#101B46;" parent="1" vertex="1">
+                    <mxGeometry x="806" y="708" width="202" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_m1" value="evaluate_zone(reg, zone, win, &lt;br&gt;now)" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_cyc" target="c_sd_pol" edge="1">
+                    <mxGeometry x="0.0035" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="165" y="110"/>
+                        </Array>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_m2" value="get_unattended,&lt;br&gt;get_zone_dwell, get_coverage" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_pol" target="c_sd_reg" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="334.5" y="148"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_m3" value="read-only SELECT (PostgresAnalyticsTools)" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_reg" target="c_sd_db" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="698" y="192"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_m4" value="rows" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=6 4;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_db" target="c_sd_reg" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="698" y="228"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_m5" value="typed results + evidence" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=6 4;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_reg" target="c_sd_pol" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="334.5" y="266"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_m6" value="SignalDecision(event)" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=6 4;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_pol" target="c_sd_cyc" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="165" y="366"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_m7" value="handle(event, scope)" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_cyc" target="c_sd_ad" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="346" y="406"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_m8" value="__call__(event, scope) [DispatchHandler]" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_ad" target="c_sd_hd" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="700.5" y="446"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_m9" value="INSERT event ON CONFLICT&lt;br&gt;(dedupe_key) DO NOTHING" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_hd" target="c_sd_db" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="883" y="494"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_m10" value="earlier decision (duplicate)" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=6 4;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_db" target="c_sd_hd" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="883" y="560"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_m11" value="select_dispatch_employee(conn, zone)" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_hd" target="c_sd_db" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="883" y="622"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_m12" value="employee row or none" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=6 4;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_db" target="c_sd_hd" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="883" y="658"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_m13" value="INSERT alert, task,&lt;br&gt;task_event, decision; COMMIT" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_hd" target="c_sd_db" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="883" y="698"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_m14" value="DispatchOutcome" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=6 4;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_hd" target="c_sd_ad" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="700.5" y="782"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_m15" value="DispatchReceipt" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=6 4;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_ad" target="c_sd_cyc" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="346" y="822"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_m16" value="task stream event&lt;br&gt;(/tasks/events)" style="html=1;verticalAlign=bottom;rounded=0;strokeWidth=1.4;strokeColor=#334155;endArrow=block;endFill=1;endSize=7;fontSize=11;fontColor=#101B46;labelBackgroundColor=#FFFFFF;spacingBottom=2;" parent="1" source="c_sd_db" target="c_sd_emp" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1057.5" y="868"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

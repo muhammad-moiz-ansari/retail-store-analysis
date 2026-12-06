@@ -1,65 +1,204 @@
-<mxfile host="app.diagrams.net" type="device">
-  <diagram id="class-diagram---vision-pipeline" name="Class diagram - vision pipeline">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1151" math="0" shadow="0">
+<mxfile host="app.diagrams.net">
+  <diagram id="class-vision" name="Class diagram - vision pipeline">
+    <mxGraphModel dx="1126" dy="521" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1010" pageHeight="635" background="#FFFFFF" math="0" shadow="0" adaptiveColors="none">
       <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="c3" value="InteractionConfig" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#36393d;fontSize=12;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="330" height="271" as="geometry"/></mxCell>
-        <mxCell id="c4" value="+ person_model: Path&lt;br&gt;+ imgsz: int = 320&lt;br&gt;+ role_mode: str = &amp;quot;model&amp;quot;&lt;br&gt;+ role_weights: dict[str, float]&lt;br&gt;+ employee_score_threshold: float = 0.45&lt;br&gt;+ min_interaction_seconds: float = 2.0&lt;br&gt;+ pose_model: Path&lt;br&gt;+ facing_angle_degrees: float = 60.0&lt;br&gt;+ min_facing_fraction: float = 0.5&lt;br&gt;+ judge_frames: int = 4&lt;br&gt;+ floor_zones: dict[str, list]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c3"><mxGeometry x="0" y="26" width="330" height="195" as="geometry"/></mxCell>
-        <mxCell id="c5" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="c3"><mxGeometry x="0" y="221" width="330" height="8" as="geometry"/></mxCell>
-        <mxCell id="c6" value="+ from_json(path: Path | None, **overrides): InteractionConfig" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c3"><mxGeometry x="0" y="229" width="330" height="42" as="geometry"/></mxCell>
-        <mxCell id="c7" value="InteractionPipeline" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#36393d;fontSize=12;" vertex="1" parent="1"><mxGeometry x="40" y="400" width="330" height="203" as="geometry"/></mxCell>
-        <mxCell id="c8" value="+ config: InteractionConfig&lt;br&gt;+ tracker: ByteTrackPersonTracker&lt;br&gt;+ classifier: RoleClassifier&lt;br&gt;+ engagement: EngagementDetector&lt;br&gt;+ judge: PoseJudge | None" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c7"><mxGeometry x="0" y="26" width="330" height="93" as="geometry"/></mxCell>
-        <mxCell id="c9" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="c7"><mxGeometry x="0" y="119" width="330" height="8" as="geometry"/></mxCell>
-        <mxCell id="c10" value="+ process_frame(frame: ndarray, timestamp: float | None): dict&lt;br&gt;+ verdict(event: InteractionEvent): str&lt;br&gt;- _judge(event, timestamp: float): None" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c7"><mxGeometry x="0" y="127" width="330" height="76" as="geometry"/></mxCell>
-        <mxCell id="c11" value="ByteTrackPersonTracker" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#36393d;fontSize=12;" vertex="1" parent="1"><mxGeometry x="520" y="40" width="360" height="152" as="geometry"/></mxCell>
-        <mxCell id="c12" value="- config: InteractionConfig&lt;br&gt;- model: YOLO" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c11"><mxGeometry x="0" y="26" width="360" height="42" as="geometry"/></mxCell>
-        <mxCell id="c13" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="c11"><mxGeometry x="0" y="68" width="360" height="8" as="geometry"/></mxCell>
-        <mxCell id="c14" value="+ detect_and_track(frame: ndarray, timestamp: float): list[dict]&lt;br&gt;- _relink(frame, people: list[dict], timestamp: float): list[dict]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c11"><mxGeometry x="0" y="76" width="360" height="76" as="geometry"/></mxCell>
-        <mxCell id="c15" value="RoleClassifier" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#36393d;fontSize=12;" vertex="1" parent="1"><mxGeometry x="520" y="237" width="360" height="135" as="geometry"/></mxCell>
-        <mxCell id="c16" value="- config: InteractionConfig&lt;br&gt;+ agent: CustEmpClassifier" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c15"><mxGeometry x="0" y="26" width="360" height="42" as="geometry"/></mxCell>
-        <mxCell id="c17" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="c15"><mxGeometry x="0" y="68" width="360" height="8" as="geometry"/></mxCell>
-        <mxCell id="c18" value="+ classify(frame: ndarray, bbox: tuple, track_id: int, timestamp: float): tuple[str, float, dict]&lt;br&gt;+ appearance(track_id: int): list[float] | None" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c15"><mxGeometry x="0" y="76" width="360" height="59" as="geometry"/></mxCell>
-        <mxCell id="c19" value="EngagementDetector" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#36393d;fontSize=12;" vertex="1" parent="1"><mxGeometry x="520" y="420" width="360" height="101" as="geometry"/></mxCell>
-        <mxCell id="c20" value="- config: InteractionConfig" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c19"><mxGeometry x="0" y="26" width="360" height="25" as="geometry"/></mxCell>
-        <mxCell id="c21" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="c19"><mxGeometry x="0" y="51" width="360" height="8" as="geometry"/></mxCell>
-        <mxCell id="c22" value="+ update(people: list[TrackedPerson], timestamp: float, frame_height: int): list[InteractionEvent]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c19"><mxGeometry x="0" y="59" width="360" height="42" as="geometry"/></mxCell>
-        <mxCell id="c23" value="PoseJudge" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#36393d;fontSize=12;" vertex="1" parent="1"><mxGeometry x="520" y="590" width="360" height="152" as="geometry"/></mxCell>
-        <mxCell id="c24" value="- model: Path | str&lt;br&gt;- device: str = &amp;quot;cpu&amp;quot;&lt;br&gt;- max_angle_degrees: float = 60&lt;br&gt;- min_facing_fraction: float = 0.5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c23"><mxGeometry x="0" y="26" width="360" height="76" as="geometry"/></mxCell>
-        <mxCell id="c25" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="c23"><mxGeometry x="0" y="102" width="360" height="8" as="geometry"/></mxCell>
-        <mxCell id="c26" value="+ classify_interaction(frames_bgr: list, boxes: list | None): JudgeResult" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c23"><mxGeometry x="0" y="110" width="360" height="42" as="geometry"/></mxCell>
-        <mxCell id="c27" value="CustEmpClassifier" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#36393d;fontSize=12;" vertex="1" parent="1"><mxGeometry x="1000" y="230" width="300" height="169" as="geometry"/></mxCell>
-        <mxCell id="c28" value="+ weights: dict[str, float]&lt;br&gt;+ threshold: float = 0.45" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c27"><mxGeometry x="0" y="26" width="300" height="42" as="geometry"/></mxCell>
-        <mxCell id="c29" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="c27"><mxGeometry x="0" y="68" width="300" height="8" as="geometry"/></mxCell>
-        <mxCell id="c30" value="+ role_for(score: float): str&lt;br&gt;+ decide(factors: dict): tuple[str, float, dict]&lt;br&gt;+ classify_person(frame_factors: list[dict]): dict" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c27"><mxGeometry x="0" y="76" width="300" height="93" as="geometry"/></mxCell>
-        <mxCell id="c31" value="&amp;laquo;dataclass&amp;raquo;&lt;br&gt;&lt;b&gt;TrackedPerson&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#36393d;fontSize=12;" vertex="1" parent="1"><mxGeometry x="1000" y="444" width="300" height="183" as="geometry"/></mxCell>
-        <mxCell id="c32" value="+ track_id: int&lt;br&gt;+ bbox: tuple[int, int, int, int]&lt;br&gt;+ confidence: float&lt;br&gt;+ role: Role&lt;br&gt;+ role_confidence: float" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c31"><mxGeometry x="0" y="40" width="300" height="93" as="geometry"/></mxCell>
-        <mxCell id="c33" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="c31"><mxGeometry x="0" y="133" width="300" height="8" as="geometry"/></mxCell>
-        <mxCell id="c34" value="+ center(): tuple[float, float]&lt;br&gt;+ to_dict(): dict" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c31"><mxGeometry x="0" y="141" width="300" height="42" as="geometry"/></mxCell>
-        <mxCell id="c35" value="&amp;laquo;dataclass&amp;raquo;&lt;br&gt;&lt;b&gt;InteractionEvent&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#36393d;fontSize=12;" vertex="1" parent="1"><mxGeometry x="1000" y="672" width="300" height="217" as="geometry"/></mxCell>
-        <mxCell id="c36" value="+ employee_track_id: int&lt;br&gt;+ customer_track_id: int&lt;br&gt;+ started_at: float&lt;br&gt;+ last_seen_at: float&lt;br&gt;+ distance_body_heights: float&lt;br&gt;+ measured_by: str&lt;br&gt;+ active: bool = True" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c35"><mxGeometry x="0" y="40" width="300" height="127" as="geometry"/></mxCell>
-        <mxCell id="c37" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="c35"><mxGeometry x="0" y="167" width="300" height="8" as="geometry"/></mxCell>
-        <mxCell id="c38" value="+ duration_seconds(): float&lt;br&gt;+ to_dict(): dict" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c35"><mxGeometry x="0" y="175" width="300" height="42" as="geometry"/></mxCell>
-        <mxCell id="c39" value="&amp;laquo;dataclass&amp;raquo;&lt;br&gt;&lt;b&gt;JudgeResult&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#36393d;fontSize=12;" vertex="1" parent="1"><mxGeometry x="1000" y="934" width="300" height="132" as="geometry"/></mxCell>
-        <mxCell id="c40" value="+ label: str&lt;br&gt;+ confidence: float&lt;br&gt;+ evidence: dict" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c39"><mxGeometry x="0" y="40" width="300" height="59" as="geometry"/></mxCell>
-        <mxCell id="c41" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="c39"><mxGeometry x="0" y="99" width="300" height="8" as="geometry"/></mxCell>
-        <mxCell id="c42" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="c39"><mxGeometry x="0" y="107" width="300" height="25" as="geometry"/></mxCell>
-        <mxCell id="c43" value="configured by" style="endArrow=open;endFill=0;endSize=10;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" parent="1" source="c7" target="c3"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="c44" value="1" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;fontSize=10;" vertex="1" connectable="0" parent="c43"><mxGeometry x="0.75" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry></mxCell>
-        <mxCell id="c45" value="" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=14;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" parent="1" source="c7" target="c11"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="c46" value="1" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;fontSize=10;" vertex="1" connectable="0" parent="c45"><mxGeometry x="0.75" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry></mxCell>
-        <mxCell id="c47" value="" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=14;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" parent="1" source="c7" target="c15"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="c48" value="1" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;fontSize=10;" vertex="1" connectable="0" parent="c47"><mxGeometry x="0.75" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry></mxCell>
-        <mxCell id="c49" value="" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=14;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" parent="1" source="c7" target="c19"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="c50" value="1" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;fontSize=10;" vertex="1" connectable="0" parent="c49"><mxGeometry x="0.75" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry></mxCell>
-        <mxCell id="c51" value="" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=14;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" parent="1" source="c7" target="c23"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="c52" value="0..1" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;fontSize=10;" vertex="1" connectable="0" parent="c51"><mxGeometry x="0.75" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry></mxCell>
-        <mxCell id="c53" value="agent" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=14;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" parent="1" source="c15" target="c27"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="c54" value="1" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;fontSize=10;" vertex="1" connectable="0" parent="c53"><mxGeometry x="0.75" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry></mxCell>
-        <mxCell id="c55" value="&amp;laquo;create&amp;raquo;" style="endArrow=open;endFill=0;endSize=10;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" parent="1" source="c11" target="c31"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="c56" value="&amp;laquo;use&amp;raquo;" style="endArrow=open;endFill=0;endSize=10;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.25;entryX=0.5;entryY=1;fontSize=10;" edge="1" parent="1" source="c19" target="c31"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="c57" value="&amp;laquo;create&amp;raquo;" style="endArrow=open;endFill=0;endSize=10;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" parent="1" source="c19" target="c35"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="c58" value="&amp;laquo;return&amp;raquo;" style="endArrow=open;endFill=0;endSize=10;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" parent="1" source="c23" target="c39"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c_cfg" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;rounded=1;arcSize=6;fillColor=#FFFBEB;strokeColor=#B45309;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&amp;laquo;config / factory&amp;raquo;&lt;br&gt;&lt;b&gt;InteractionConfig&lt;/b&gt;" vertex="1">
+          <mxGeometry height="156" width="275" x="20" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cfg_a" parent="c_cfg" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ imgsz: int = 320&lt;br&gt;+ role_weights: dict[str, float]&lt;br&gt;+ employee_score_threshold: float = 0.45&lt;br&gt;+ min_interaction_seconds: float = 2.0&lt;br&gt;+ facing_angle_degrees: float = 60.0" vertex="1">
+          <mxGeometry height="82" width="275" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cfg_s" parent="c_cfg" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=0;spacingRight=0;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#B45309;" value="" vertex="1">
+          <mxGeometry height="8" width="275" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cfg_m" parent="c_cfg" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="&lt;u&gt;+ from_json(path, **overrides): InteractionConfig&lt;/u&gt;" vertex="1">
+          <mxGeometry height="28" width="275" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="c_pipe" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;rounded=1;arcSize=6;fillColor=#F3EEFF;strokeColor=#6335D4;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&amp;laquo;facade&amp;raquo;&lt;br&gt;&lt;b&gt;InteractionPipeline&lt;/b&gt;" vertex="1">
+          <mxGeometry height="172" width="275" x="20" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="c_pipe_a" parent="c_pipe" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ config: InteractionConfig&lt;br&gt;+ tracker: ByteTrackPersonTracker&lt;br&gt;+ classifier: RoleClassifier&lt;br&gt;+ engagement: EngagementDetector&lt;br&gt;+ judge: PoseJudge | None" vertex="1">
+          <mxGeometry height="82" width="275" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="c_pipe_s" parent="c_pipe" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=0;spacingRight=0;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#6335D4;" value="" vertex="1">
+          <mxGeometry height="8" width="275" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c_pipe_m" parent="c_pipe" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ process_frame(frame, ts): dict&lt;br&gt;+ verdict(event): str" vertex="1">
+          <mxGeometry height="44" width="275" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="c_trk" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;rounded=1;arcSize=6;fillColor=#EBF8FB;strokeColor=#007F9E;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&amp;laquo;adapter&amp;raquo;&lt;br&gt;&lt;b&gt;ByteTrackPersonTracker&lt;/b&gt;" vertex="1">
+          <mxGeometry height="124" width="290" x="355" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="c_trk_a" parent="c_trk" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ model: YOLO&lt;br&gt;+ config: InteractionConfig" vertex="1">
+          <mxGeometry height="34" width="290" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="c_trk_s" parent="c_trk" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=0;spacingRight=0;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#007F9E;" value="" vertex="1">
+          <mxGeometry height="8" width="290" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c_trk_m" parent="c_trk" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ detect_and_track(frame, ts): list[dict]&lt;br&gt;- _relink(frame, people, ts): list[dict]" vertex="1">
+          <mxGeometry height="44" width="290" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c_rol" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;rounded=1;arcSize=6;fillColor=#EBF8FB;strokeColor=#007F9E;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&lt;b&gt;RoleClassifier&lt;/b&gt;" vertex="1">
+          <mxGeometry height="113" width="290" x="355" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="c_rol_a" parent="c_rol" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ agent: CustEmpClassifier&lt;br&gt;- config: InteractionConfig" vertex="1">
+          <mxGeometry height="35" width="290" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c_rol_s" parent="c_rol" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=0;spacingRight=0;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#007F9E;" value="" vertex="1">
+          <mxGeometry height="8" width="290" y="61" as="geometry" />
+        </mxCell>
+        <mxCell id="c_rol_m" parent="c_rol" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ classify(frame, bbox, id, ts): tuple&lt;br&gt;+ appearance(track_id): list[float] | None" vertex="1">
+          <mxGeometry height="44" width="290" y="69" as="geometry" />
+        </mxCell>
+        <mxCell id="c_eng" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;rounded=1;arcSize=6;fillColor=#EBF8FB;strokeColor=#007F9E;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&lt;b&gt;EngagementDetector&lt;/b&gt;" vertex="1">
+          <mxGeometry height="90" width="290" x="355" y="293" as="geometry" />
+        </mxCell>
+        <mxCell id="c_eng_a" parent="c_eng" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ config: InteractionConfig" vertex="1">
+          <mxGeometry height="28" width="290" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c_eng_s" parent="c_eng" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=0;spacingRight=0;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#007F9E;" value="" vertex="1">
+          <mxGeometry height="8" width="290" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c_eng_m" parent="c_eng" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ update(people, ts, frame_h): list[InteractionEvent]" vertex="1">
+          <mxGeometry height="28" width="290" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c_jdg" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;rounded=1;arcSize=6;fillColor=#F3EEFF;strokeColor=#6335D4;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&amp;laquo;strategy&amp;raquo;&lt;br&gt;&lt;b&gt;PoseJudge&lt;/b&gt;" vertex="1">
+          <mxGeometry height="124" width="290" x="355" y="401" as="geometry" />
+        </mxCell>
+        <mxCell id="c_jdg_a" parent="c_jdg" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ device: str = &quot;cpu&quot;&lt;br&gt;+ max_angle_degrees: float = 60&lt;br&gt;+ min_facing_fraction: float = 0.5" vertex="1">
+          <mxGeometry height="50" width="290" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="c_jdg_s" parent="c_jdg" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=0;spacingRight=0;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#6335D4;" value="" vertex="1">
+          <mxGeometry height="8" width="290" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="c_jdg_m" parent="c_jdg" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ classify_interaction(frames, boxes): JudgeResult" vertex="1">
+          <mxGeometry height="28" width="290" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="c_tp" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;rounded=1;arcSize=6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&amp;laquo;dataclass&amp;raquo;&lt;br&gt;&lt;b&gt;TrackedPerson&lt;/b&gt;" vertex="1">
+          <mxGeometry height="156" width="260" x="710" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="c_tp_a" parent="c_tp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ track_id: int&lt;br&gt;+ bbox: tuple[int, int, int, int]&lt;br&gt;+ role: Role&lt;br&gt;+ role_confidence: float" vertex="1">
+          <mxGeometry height="66" width="260" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="c_tp_s" parent="c_tp" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=0;spacingRight=0;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#059669;" value="" vertex="1">
+          <mxGeometry height="8" width="260" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="c_tp_m" parent="c_tp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="&amp;laquo;property&amp;raquo; + center: tuple&lt;br&gt;+ to_dict(): dict" vertex="1">
+          <mxGeometry height="44" width="260" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cec" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;rounded=1;arcSize=6;fillColor=#F3EEFF;strokeColor=#6335D4;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&amp;laquo;strategy&amp;raquo;&lt;br&gt;&lt;b&gt;CustEmpClassifier&lt;/b&gt;" vertex="1">
+          <mxGeometry height="124" width="260" x="710" y="183" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cec_a" parent="c_cec" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ weights: dict[str, float]&lt;br&gt;+ threshold: float = 0.45" vertex="1">
+          <mxGeometry height="34" width="260" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cec_s" parent="c_cec" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=0;spacingRight=0;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#6335D4;" value="" vertex="1">
+          <mxGeometry height="8" width="260" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cec_m" parent="c_cec" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ decide(factors): tuple&lt;br&gt;+ classify_person(frames): dict" vertex="1">
+          <mxGeometry height="44" width="260" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ie" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;rounded=1;arcSize=6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&amp;laquo;dataclass&amp;raquo;&lt;br&gt;&lt;b&gt;InteractionEvent&lt;/b&gt;" vertex="1">
+          <mxGeometry height="140" width="260" x="710" y="341" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ie_a" parent="c_ie" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ employee_track_id: int&lt;br&gt;+ customer_track_id: int&lt;br&gt;+ started_at, last_seen_at: float&lt;br&gt;+ distance_body_heights: float" vertex="1">
+          <mxGeometry height="66" width="260" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ie_s" parent="c_ie" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=0;spacingRight=0;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#059669;" value="" vertex="1">
+          <mxGeometry height="8" width="260" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ie_m" parent="c_ie" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="&amp;laquo;property&amp;raquo; + duration_seconds: float" vertex="1">
+          <mxGeometry height="28" width="260" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c_jr" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;rounded=1;arcSize=6;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontSize=12;fontColor=#101B46;" value="&amp;laquo;dataclass&amp;raquo;&lt;br&gt;&lt;b&gt;JudgeResult&lt;/b&gt;" vertex="1">
+          <mxGeometry height="88" width="260" x="710" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="c_jr_a" parent="c_jr" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#101B46;" value="+ label: str&lt;br&gt;+ confidence: float&lt;br&gt;+ evidence: dict" vertex="1">
+          <mxGeometry height="50" width="260" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="c_e1" edge="1" parent="1" source="c_pipe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#101B46;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="c_cfg" value="configured by">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_e2" edge="1" parent="1" source="c_pipe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#101B46;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=diamondThin;startFill=1;startSize=12;" target="c_trk_a" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="322" y="249" />
+              <mxPoint x="322" y="71" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_e2_m" connectable="0" parent="c_e2" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.7731" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_e3" edge="1" parent="1" source="c_pipe_a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#101B46;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=diamondThin;startFill=1;startSize=12;" target="c_rol_m" value="">
+          <mxGeometry relative="1" x="0.3846" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="293" />
+              <mxPoint x="330" y="264" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_e3_m" connectable="0" parent="c_e3" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.9219" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_e4" edge="1" parent="1" source="c_pipe_a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#101B46;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=diamondThin;startFill=1;startSize=12;" target="c_eng_a" value="">
+          <mxGeometry relative="1" x="-0.0182" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="337" />
+              <mxPoint x="330" y="344" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_e4_m" connectable="0" parent="c_e4" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.7818" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_e5" edge="1" parent="1" source="c_pipe_m" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#101B46;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=diamondThin;startFill=1;startSize=12;" target="c_jdg_a" value="">
+          <mxGeometry relative="1" x="-0.0784" as="geometry">
+            <Array as="points">
+              <mxPoint x="322" y="385" />
+              <mxPoint x="322" y="472" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_e5_m" connectable="0" parent="c_e5" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="0.7157" as="geometry">
+            <mxPoint x="21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_e6" edge="1" parent="1" source="c_trk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#101B46;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c_tp" value="«create»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_e7" edge="1" parent="1" source="c_rol" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#101B46;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=diamondThin;startFill=1;startSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c_cec" value="agent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_e7_m" connectable="0" parent="c_e7" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;fontSize=9.5;fontColor=#334155;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.72" as="geometry">
+            <mxPoint x="7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_e8" edge="1" parent="1" source="c_eng" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#101B46;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;" target="c_tp_a" value="«use»">
+          <mxGeometry relative="1" x="-0.0612" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="992" y="328" />
+              <mxPoint x="992" y="85" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_e9" edge="1" parent="1" source="c_eng" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#101B46;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;exitX=1;exitY=0.65;entryX=0;entryY=0.5;" target="c_ie" value="«create»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_e10" edge="1" parent="1" source="c_jdg" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#101B46;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=9;dashed=1;dashPattern=5 3;exitX=1;exitY=0.6;entryX=0;entryY=0.5;" target="c_jr" value="«return»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

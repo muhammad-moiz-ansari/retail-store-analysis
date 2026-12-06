@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="deployment-diagram" name="Deployment Diagram">
+    <mxGraphModel dx="1100" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="982" pageHeight="440" background="#FFFFFF" math="0" shadow="0" adaptiveColors="none">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c_nd_browser" parent="1" style="shape=cube;size=10;boundedLbl=1;backgroundOutline=1;darkOpacity=0.06;darkOpacity2=0.14;html=1;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.6;verticalAlign=top;align=center;spacingTop=3;spacingLeft=10;fontSize=13;fontColor=#101B46;" value="&lt;font style=&quot;font-size:11px;font-weight:normal&quot;&gt;&amp;laquo;device&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;Browser (Client PC / Mobile)&lt;/b&gt;" vertex="1">
+          <mxGeometry x="16" y="14" width="232" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="c_art_spa" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.2;align=center;verticalAlign=middle;fontSize=12;fontColor=#101B46;spacing=3;" value="&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;&amp;laquo;artifact&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;RetailPulse Web SPA&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;React 19 UI, SSE listener&lt;/font&gt;" vertex="1">
+          <mxGeometry x="33" y="66" width="200" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c_nd_vercel" parent="1" style="shape=cube;size=10;boundedLbl=1;backgroundOutline=1;darkOpacity=0.06;darkOpacity2=0.14;html=1;whiteSpace=wrap;fillColor=#EEF4FF;strokeColor=#2B54A7;strokeWidth=1.6;verticalAlign=top;align=center;spacingTop=3;spacingLeft=10;fontSize=13;fontColor=#101B46;" value="&lt;font style=&quot;font-size:11px;font-weight:normal&quot;&gt;&amp;laquo;executionEnvironment&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;Vercel Cloud&lt;/b&gt;" vertex="1">
+          <mxGeometry x="334" y="14" width="266" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="c_art_next" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.2;align=center;verticalAlign=middle;fontSize=12;fontColor=#101B46;spacing=3;" value="&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;&amp;laquo;artifact&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;Next.js 15 App&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;Session Auth, Role &amp;amp; API Proxy&lt;/font&gt;" vertex="1">
+          <mxGeometry x="352" y="66" width="234" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c_nd_ext" parent="1" style="shape=cube;size=10;boundedLbl=1;backgroundOutline=1;darkOpacity=0.06;darkOpacity2=0.14;html=1;whiteSpace=wrap;fillColor=#F3EEFF;strokeColor=#6335D4;strokeWidth=1.6;verticalAlign=top;align=center;spacingTop=3;spacingLeft=10;fontSize=13;fontColor=#101B46;" value="&lt;font style=&quot;font-size:11px;font-weight:normal&quot;&gt;&amp;laquo;cloud&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;External AI Services (Optional)&lt;/b&gt;" vertex="1">
+          <mxGeometry x="698" y="14" width="268" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c_art_hf" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.2;align=center;verticalAlign=middle;fontSize=12;fontColor=#101B46;spacing=3;" value="&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;&amp;laquo;service&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;Hugging Face Router&lt;/b&gt; &lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;(LLM)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="716" y="65" width="234" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c_art_el" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.2;align=center;verticalAlign=middle;fontSize=12;fontColor=#101B46;spacing=3;" value="&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;&amp;laquo;service&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;ElevenLabs API&lt;/b&gt; &lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;(Voice TTS)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="716" y="113" width="234" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c_nd_cam" parent="1" style="shape=cube;size=10;boundedLbl=1;backgroundOutline=1;darkOpacity=0.06;darkOpacity2=0.14;html=1;whiteSpace=wrap;fillColor=#FFFBEB;strokeColor=#B45309;strokeWidth=1.6;verticalAlign=top;align=center;spacingTop=3;spacingLeft=10;fontSize=13;fontColor=#101B46;" value="&lt;font style=&quot;font-size:11px;font-weight:normal&quot;&gt;&amp;laquo;device&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;CCTV Cameras / Storage&lt;/b&gt;" vertex="1">
+          <mxGeometry x="16" y="250" width="232" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c_art_cam" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.2;align=center;verticalAlign=middle;fontSize=12;fontColor=#101B46;spacing=3;" value="&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;&amp;laquo;artifact&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;Live Streams / Video Clips&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;RTSP / MP4 video sources&lt;/font&gt;" vertex="1">
+          <mxGeometry x="33" y="302" width="200" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c_nd_host" parent="1" style="shape=cube;size=10;boundedLbl=1;backgroundOutline=1;darkOpacity=0.06;darkOpacity2=0.14;html=1;whiteSpace=wrap;fillColor=#EBF8FB;strokeColor=#007F9E;strokeWidth=1.6;verticalAlign=top;align=center;spacingTop=3;spacingLeft=10;fontSize=13;fontColor=#101B46;" value="&lt;font style=&quot;font-size:11px;font-weight:normal&quot;&gt;&amp;laquo;device&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;Store Application Host (CPU Only)&lt;/b&gt;" vertex="1">
+          <mxGeometry x="334" y="212" width="266" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="c_art_api" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.2;align=center;verticalAlign=middle;fontSize=12;fontColor=#101B46;spacing=3;" value="&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;&amp;laquo;artifact&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;FastAPI Backend (Uvicorn)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;REST + SSE, LangGraph Agents,&lt;br&gt;SignalPolicy &amp;amp; Dispatch&lt;/font&gt;" vertex="1">
+          <mxGeometry x="352" y="264" width="234" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c_art_cv" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.2;align=center;verticalAlign=middle;fontSize=12;fontColor=#101B46;spacing=3;" value="&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;&amp;laquo;artifact&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;Vision Pipeline Jobs&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;YOLOv8n, best_320 OpenVINO, Pose&lt;/font&gt;" vertex="1">
+          <mxGeometry x="352" y="344" width="234" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="c_nd_neon" parent="1" style="shape=cube;size=10;boundedLbl=1;backgroundOutline=1;darkOpacity=0.06;darkOpacity2=0.14;html=1;whiteSpace=wrap;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;verticalAlign=top;align=center;spacingTop=3;spacingLeft=10;fontSize=13;fontColor=#101B46;" value="&lt;font style=&quot;font-size:11px;font-weight:normal&quot;&gt;&amp;laquo;executionEnvironment&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;Neon Cloud&lt;/b&gt;" vertex="1">
+          <mxGeometry x="698" y="252" width="268" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="c_art_pg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.2;align=center;verticalAlign=middle;fontSize=12;fontColor=#101B46;spacing=3;" value="&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;&amp;laquo;database&amp;raquo;&lt;/font&gt;&lt;br&gt;&lt;b&gt;PostgreSQL 17&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10.5px;color:#475569&quot;&gt;App, Vision, Alert &amp;amp; Task tables&lt;/font&gt;" vertex="1">
+          <mxGeometry x="716" y="306" width="234" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c_dp1" edge="1" parent="1" source="c_nd_browser" target="c_nd_vercel" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#334155;endArrow=none;startArrow=none;fontSize=10.5;fontColor=#101B46;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="«HTTPS»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_dp2" edge="1" parent="1" source="c_nd_vercel" target="c_nd_host" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#334155;endArrow=none;startArrow=none;fontSize=10.5;fontColor=#101B46;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="«HTTPS»&lt;br&gt;internal secret, actor headers, SSE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_dp3" edge="1" parent="1" source="c_nd_cam" target="c_nd_host" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#334155;endArrow=none;startArrow=none;fontSize=10.5;fontColor=#101B46;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.46;" value="«RTSP»&lt;br&gt;local files">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="292" y="310" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="c_dp4" edge="1" parent="1" source="c_nd_host" target="c_nd_neon" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#334155;endArrow=none;startArrow=none;fontSize=10.5;fontColor=#101B46;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.49;entryX=0;entryY=0.5;" value="«TLS»&lt;br&gt;sslmode=require">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_dp5" edge="1" parent="1" source="c_nd_host" target="c_nd_ext" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#334155;endArrow=none;startArrow=none;fontSize=10.5;fontColor=#101B46;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.2;entryX=0.5;entryY=1;" value="«HTTPS» (optional)">
+          <mxGeometry x="0.15" relative="1" as="geometry"><Array as="points"><mxPoint x="646" y="255" /><mxPoint x="646" y="192" /><mxPoint x="832" y="192" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

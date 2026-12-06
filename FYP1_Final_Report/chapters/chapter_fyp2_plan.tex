@@ -2,53 +2,47 @@
 \label{ch:fyp2plan}
 
 \section{Remaining Scope}
-The FYP-1 system works end to end on recorded and synthetic data. FYP-2 must show that it works in a store: on real footage, with the store's map, on a deployed backend, and with results checked by people rather than only by the team's tests. No new features are added to the scope; the items listed as out of scope in Section~\ref{sec:scope} remain future work.
+FYP-1 (Mid-1 and Final-1) completed the computer-vision pipeline, footfall counting, Customer--Employee Interaction Agent, Employee Activity tracking, model fine-tuning, PostgreSQL event data feeds, and prototype Manager/Employee web interfaces. FYP-2 follows the team's Mid-2 and Final-2 milestones: connecting live dashboard analytics, completing LangGraph agent orchestration and Customer Behavior analytics, integrating staffing and task assignment dispatch, refining the web interfaces, deploying the backend, and validating the integrated system through QA and client acceptance testing on real store footage. Out-of-scope items in Section~\ref{sec:scope} remain outside the project.
 
 \section{Remaining Modules and Features}
-\begin{longtable}{P{0.27\textwidth}P{0.45\textwidth}P{0.2\textwidth}}
-\caption{FYP-2 work plan}\label{tab:fyp2}\\
+\begin{longtable}{P{0.14\textwidth}P{0.31\textwidth}P{0.31\textwidth}P{0.16\textwidth}}
+\caption{FYP-2 work plan (Mid-2 and Final-2)}\label{tab:fyp2}\\
 \toprule
-Work & Done when & Owner\\
+Milestone & Work & Done when & Owner\\
 \midrule
 \endfirsthead
 \toprule
-Work & Done when & Owner\\
+Milestone & Work & Done when & Owner\\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-Real-footage acceptance & A1--A10 pass on recorded store footage through the integrated system & Ruhab (lead), all\\
-Store map and calibration & Floor plan and camera points supplied and registered; A2 runs; map view shows real cells & Saqib, Moiz\\
-Backend deployment & Backend reachable from the deployed web tier with production secrets; S1 checked in the deployment & Saqib\\
-Automatic ingestion & A run started from the web page is stored without a manual command & Saqib\\
-Second annotator and blind re-check & Tuning labels second-reviewed; IMG\_8838 part~2 and IMG\_8830 re-checked & Labeller, Ruhab\\
-Dispatch agreement & Human rater's blind choices compared with the system on all 20 scenarios & Ruhab\\
-Clip review on real events & Two reviewers; precision and Cohen's kappa reported (A10) & Ruhab, Saqib\\
-Task transitions & Backend rejects out-of-order task states & Saqib\\
-Camera handoff & Labelled crossings collected and the handoff evaluator scored & Saqib\\
-Branch protection & CI required before merging to the main branch & Moiz\\
-Model and agent freeze & Weights and configuration frozen and recorded before the final demonstration & All\\
+Mid-2 & Dashboard analytics, data visualisation and LangGraph agent orchestration & Live backend dashboard metrics, Ask route, grounding and repair checks verified & Moiz Ansari\\
+Mid-2 & Staffing and task assignment agent integration & Signal policy, duplicate-safe dispatch and task delivery connected to event feeds & Saqib Atif\\
+Mid-2 & Manager dashboard and employee UI refinement; Customer Behavior Agent; documentation & Floor-plan map view, traffic/dwell customer agent and UI refinements completed & Ruhab Ahmad\\
+Final-2 & Full system integration (front-end) and agent-output-to-UI integration testing & Manager and employee UIs verified end to end against real backend and agent outputs & Moiz Ansari\\
+Final-2 & Full system integration (backend/AI) and deployment & Python backend and vision host deployed with production secrets and automatic ingestion & Saqib Atif\\
+Final-2 & QA, documentation, client acceptance testing and agent output validation & A1--A10 acceptance scenarios pass on real store footage with validated agent outputs & Ruhab Ahmad\\
 \end{longtable}
 
 \section{Remaining Iterations}
-The team's 16-week plan began on 3 November 2026 and continues into FYP-2. Its checkpoints divide the remaining work into three iterations. The dates are the plan's tentative dates and have not been confirmed as supervisor deadlines.
+FYP-2 is divided into two milestones matching the team work distribution (Mid-2 and Final-2).
 
 \begin{table}[H]
 \centering
-\caption{Planned FYP-2 iterations}\label{tab:fyp2-iterations}
-\begin{tabular}{P{0.13\textwidth}P{0.2\textwidth}P{0.57\textwidth}}
+\caption{Planned FYP-2 milestones}\label{tab:fyp2-iterations}
+\begin{tabular}{P{0.15\textwidth}P{0.77\textwidth}}
 \toprule
-Iteration & Ends (plan week) & Focus and exit condition\\
+Milestone & Focus and exit condition\\
 \midrule
-3 & Week 10 (5--11 Jan 2027) & Real camera, map and agent flow with direct assignment of an eligible employee; backend deployed; automatic ingestion\\
-4 & Week 13 (26 Jan -- 1 Feb 2027) & Measured results on real footage: vision benchmarks, golden questions, dispatch agreement, clip review; real-data dashboard pages\\
-5 & Week 15 (9--15 Feb 2027) & Model freeze by week~14 and agent freeze by week~15; rehearsed demonstration; no open high-priority defects\\
+Mid-2 & Live dashboard analytics and data visualisation, LangGraph orchestration, Customer Behavior Agent, staffing and task assignment integration, and UI refinement over stored camera feeds and registered store map\\
+Final-2 & Full front-end and backend/AI integration, production backend deployment, agent-output-to-UI integration testing, agent output validation, QA, model/agent freeze, and client acceptance testing on real store footage\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Implementation Plan}
-Work starts with the inputs that block everything else: real camera runs stored as events and the store's floor plan with calibration points. With those in place, the map view, automatic ingestion and the deployed backend can be verified on real data, and only then are the evaluation runs below performed, so that every reported figure comes from the integrated system. The open defects of Chapter~\ref{ch:testing} (task transitions, per-process Ask limit, branch protection) are fixed alongside.
+Mid-2 begins by registering the store floor plan and connecting real camera event feeds to the analytics dashboard, LangGraph orchestrator, Customer Behavior Agent, and staffing/dispatch integration. Final-2 then completes front-end and backend/AI integration, deploys the Python backend near the cameras, enforces task-state transition rules and branch protection, and conducts full agent-output-to-UI integration testing, QA, and client acceptance testing before the final demonstration.
 
 \section{Testing and Evaluation Plan}
 \label{sec:fyp2-eval}

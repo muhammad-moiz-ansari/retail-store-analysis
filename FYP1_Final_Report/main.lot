@@ -1,0 +1,71 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Project modules and status against the FYP-1 and FYP-2 plan}}{5}{table.1.1}%
+\contentsline {table}{\numberline {1.2}{\ignorespaces Stakeholders and user classes}}{5}{table.1.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Existing products compared with RetailPulse}}{9}{table.2.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{Actions arising from the proposal defence and the mid evaluation}}{12}{table.3.1}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Evaluation milestones}}{14}{table.3.2}%
+\contentsline {table}{\numberline {3.3}{FYP-1 iteration plan (Mid-1 and Final-1) against delivery}}{15}{table.3.3}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces User classes}}{18}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Agents used by each use case}}{20}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{UC-01 Process store video}}{21}{table.4.3}%
+\contentsline {table}{\numberline {4.4}{UC-02 View dashboard analytics}}{22}{table.4.4}%
+\contentsline {table}{\numberline {4.5}{UC-03 Ask an analytics question}}{22}{table.4.5}%
+\contentsline {table}{\numberline {4.6}{UC-04 Review and resolve alerts}}{23}{table.4.6}%
+\contentsline {table}{\numberline {4.7}{UC-05 Configure store}}{23}{table.4.7}%
+\contentsline {table}{\numberline {4.8}{UC-06 View system status}}{24}{table.4.8}%
+\contentsline {table}{\numberline {4.9}{UC-07 Generate store digest}}{24}{table.4.9}%
+\contentsline {table}{\numberline {4.10}{UC-08 View live occupancy}}{24}{table.4.10}%
+\contentsline {table}{\numberline {4.11}{UC-09 View own tasks and shift}}{25}{table.4.11}%
+\contentsline {table}{\numberline {4.12}{UC-10 Update task status}}{25}{table.4.12}%
+\contentsline {table}{\numberline {4.13}{UC-11 Dispatch staffing task}}{25}{table.4.13}%
+\contentsline {table}{\numberline {4.14}{UC-12 Investigate an alert}}{26}{table.4.14}%
+\contentsline {table}{\numberline {4.15}{UC-13 Review next-day staffing}}{26}{table.4.15}%
+\contentsline {table}{\numberline {4.16}{Functional requirements}}{27}{table.4.16}%
+\contentsline {table}{\numberline {4.17}{Non-functional requirements}}{31}{table.4.17}%
+\contentsline {table}{\numberline {4.18}{Traceability of functional requirements}}{33}{table.4.18}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Architectural components and responsibilities}}{36}{table.5.1}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Agent responsibilities and their realisation}}{37}{table.5.2}%
+\contentsline {table}{\numberline {5.3}{Main design decisions and their reasons}}{39}{table.5.3}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Design at the mid evaluation and now}}{40}{table.5.4}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Event tables (common columns: event\_id, run\_id, store\_id, camera\_id, zone\_id, ts\_start, ts\_end)}}{45}{table.5.5}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Features completed in Iteration~1}}{51}{table.6.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {7.1}{\ignorespaces Technology stack}}{53}{table.7.1}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Security review findings and fixes}}{57}{table.7.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {8.1}{Vision pipeline results (fitted role weights unless stated)}}{63}{table.8.1}%
+\contentsline {table}{\numberline {8.2}{\ignorespaces Hand-set against fitted role weights, leave-one-clip-out}}{65}{table.8.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {9.1}{\ignorespaces Automated test suites}}{69}{table.9.1}%
+\contentsline {table}{\numberline {9.2}{Representative test cases}}{70}{table.9.2}%
+\contentsline {table}{\numberline {9.3}{Acceptance scenarios and synthetic rehearsal (17 November 2026)}}{72}{table.9.3}%
+\contentsline {table}{\numberline {9.4}{Verification of non-functional requirements}}{73}{table.9.4}%
+\contentsline {table}{\numberline {9.5}{\ignorespaces Defects found during Iteration~2 and how they were fixed}}{75}{table.9.5}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {10.1}{Milestones}}{76}{table.10.1}%
+\contentsline {table}{\numberline {10.2}{\ignorespaces Ownership of components}}{77}{table.10.2}%
+\contentsline {table}{\numberline {10.3}{Risks and responses}}{78}{table.10.3}%
+\contentsline {table}{\numberline {10.4}{\ignorespaces Generative-AI use and how it was checked}}{79}{table.10.4}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {11.1}{FYP-2 work plan (Mid-2 and Final-2)}}{80}{table.11.1}%
+\contentsline {table}{\numberline {11.2}{\ignorespaces Planned FYP-2 milestones}}{81}{table.11.2}%
+\contentsline {table}{\numberline {11.3}{FYP-2 evaluation plan}}{82}{table.11.3}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{Mid-report figures and their replacements}}{86}{table.A.1}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Responses to the proposal-defence feedback}}{88}{table.A.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{Mid-report functional requirements and their replacements}}{91}{table.B.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {C.1}{Test files and what they check}}{93}{table.C.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {D.1}{Environment variables}}{97}{table.D.1}%
+\contentsline {table}{\numberline {D.2}{Commands that reproduce the reported results}}{98}{table.D.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {E.1}{Meetings and evaluations}}{101}{table.E.1}%

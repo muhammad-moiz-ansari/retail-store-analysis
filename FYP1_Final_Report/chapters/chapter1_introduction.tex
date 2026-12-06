@@ -68,18 +68,18 @@ Table~\ref{tab:modules} lists the modules and the iteration in which each was bu
 
 \begin{table}[H]
 \centering
-\caption{Project modules and their status at the end of FYP-1}\label{tab:modules}
+\caption{Project modules and status against the FYP-1 and FYP-2 plan}\label{tab:modules}
 \begin{tabular}{P{0.24\textwidth}P{0.46\textwidth}P{0.22\textwidth}}
 \toprule
 Module & Responsibility & Status\\
 \midrule
-Vision pipeline & Detect and track people, classify customer or employee, nominate and confirm interactions & Iteration~1; consolidated in Iteration~2\\
-Event store & Store each run as typed events with camera health in PostgreSQL & Iteration~2\\
-Analytics tools and orchestrator & Five read-only tools; route, ground and repair answers to manager questions & Iteration~2\\
-Business agents & Customer Behavior and Employee Activity specialists; store digest & Iteration~2\\
-Signal policy and dispatch & Raise unattended-customer and unstaffed-zone events; assign an eligible employee & Iteration~2\\
-Live occupancy & Four categories per map cell, map registration & Iteration~2; real map pending\\
-Web application & Manager and employee workspaces, session proxy & Iteration~1; connected to the backend in Iteration~2\\
+Vision pipeline and Interaction Agent & Detect and track people, count footfall, fine-tune role model and confirm interactions with pose judge & FYP-1 (Mid-1 / Final-1)\\
+Event store and data feeds & Backend pipeline integration and typed event feeds in PostgreSQL & FYP-1 (Final-1)\\
+Employee Activity Agent & Employee tracking, coverage and activity tracking logic & FYP-1 (Final-1)\\
+Web application foundation & Manager and employee interface prototypes and role-based sign-in & FYP-1 (Mid-1)\\
+Dashboard analytics and orchestration & Live dashboard visualisation, LangGraph agent orchestration and Customer Behavior Agent & Planned for FYP-2 (Mid-2)\\
+Staffing and task assignment & Signal policy and direct dispatch integration & Planned for FYP-2 (Mid-2)\\
+System integration, deployment and QA & Full UI/backend integration, production deployment, agent-to-UI testing and client acceptance & Planned for FYP-2 (Final-2)\\
 \bottomrule
 \end{tabular}
 \end{table}

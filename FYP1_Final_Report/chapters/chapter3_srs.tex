@@ -9,23 +9,9 @@ RetailPulse analyses footage from a store's existing cameras to detect customers
 \section{Product Perspective}
 RetailPulse is a self-contained system that uses the store's cameras as input. Figure~\ref{fig:context} shows its context: two human actors, the camera system, and two optional external services. The event store is part of the system, not an external actor.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[node distance=1.2cm]
-\node[box, minimum width=4.6cm, minimum height=2.2cm, very thick, fill=gray!8] (sys) {\textbf{RetailPulse}\\[2pt]vision pipeline, event store,\\agents, dispatch, web application};
-\node[box, left=3.0cm of sys, yshift=1.1cm] (mgr) {Store manager};
-\node[box, left=3.0cm of sys, yshift=-1.1cm] (emp) {Employee};
-\node[box, above=1.3cm of sys] (cam) {CCTV cameras /\\recorded video};
-\node[box, right=3.0cm of sys, yshift=1.1cm, dashed] (llm) {Language-model\\provider (optional)};
-\node[box, right=3.0cm of sys, yshift=-1.1cm, dashed] (tts) {Text-to-speech\\provider (optional)};
-\draw[flow] (cam) -- node[lbl, right] {video frames} (sys);
-\draw[flow] ([yshift=2mm]mgr.east) -- node[lbl, above] {questions, settings} ([yshift=1.3cm]sys.west);
-\draw[flow] ([yshift=0.9cm]sys.west) -- node[lbl, below] {analytics, alerts} ([yshift=-2mm]mgr.east);
-\draw[flow] ([yshift=-0.9cm]sys.west) -- node[lbl, above] {tasks} ([yshift=2mm]emp.east);
-\draw[flow] ([yshift=-2mm]emp.east) -- node[lbl, below] {task status} ([yshift=-1.3cm]sys.west);
-\draw[flow, dashed] ([yshift=1.1cm]sys.east) -- node[lbl, above] {question text only} (llm.west);
-\draw[flow, dashed] ([yshift=-1.1cm]sys.east) -- node[lbl, above] {task instruction} (tts.west);
-\end{tikzpicture}
+\includegraphics[width=0.95\textwidth, height=0.55\textheight, keepaspectratio]{diagrams/images/system_context.drawio.png}
 \caption{System context: actors and external services}
 \label{fig:context}
 \end{figure}
@@ -71,7 +57,7 @@ Employee & Works on the floor; uses a phone or shared screen. & Own shift, own t
 \label{sec:uc-model}
 Figure~\ref{fig:uc-diagram} shows the thirteen use cases. The manager is the primary actor for most of them. The employee is primary for viewing and updating their tasks, and secondary for dispatch, where they receive the task. The camera system is the primary actor of the dispatch use case because a closed observation window, not a person, triggers it. Authentication and role enforcement (FR-01--FR-03) act as a system-wide precondition rather than a standalone user-goal use case. \emph{Generate store digest} always runs analytics questions, so it includes UC-03; updating a task's status is an optional extension of viewing one's tasks, and investigating an alert is an optional extension of reviewing alerts.
 
-The agents are parts of the system, not actors, so they do not appear as actors in the diagram. Table~\ref{tab:uc-agents} lists the agent or component that carries out each use case, as implemented in \path{backend/agents/}. Every agent reads store data only through the scoped read-only tools (constraint C4). The only agent output written to the database is the manager's approve or reject decision on a staffing proposal.
+The agents are parts of the system, not actors, so they do not appear as actors in the diagram. Table~\ref{tab:uc-agents} lists the agent or component designed for each use case across FYP-1 (vision pipeline, data feeds, and employee activity) and the planned Mid-2/Final-2 milestones (LangGraph orchestration, customer behavior, dispatch integration, and advisory modules). Every agent reads store data only through the scoped read-only tools (constraint C4). The only agent output written to the database is the manager's approve or reject decision on a staffing proposal.
 
 \begin{table}[H]
 \centering
@@ -92,54 +78,9 @@ UC-13 Review next-day staffing & Staffing Planning Agent (advisory) & \path{staf
 \end{tabular}
 \end{table}
 
-\begin{figure}[p]
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=0.84, transform shape,
-  uc/.style={ellipse, draw, align=center, font=\footnotesize, inner xsep=2pt, inner ysep=0pt, minimum width=4.7cm, minimum height=1.0cm},
-  assoc/.style={thin},
-  dep/.style={->, dashed, thin}]
-% system boundary
-\draw[rounded corners=3pt, thick] (2.9,0.95) rectangle (15.0,-13.2);
-\node[font=\bfseries] at (8.95,0.6) {RetailPulse};
-% manager use cases (left column)
-\node[uc] (u02) at (5.9,-0.20) {UC-02\\View dashboard analytics};
-\node[uc] (u03) at (5.9,-1.55) {UC-03\\Ask an analytics question};
-\node[uc] (u07) at (5.9,-2.90) {UC-07\\Generate store digest};
-\node[uc] (u08) at (5.9,-4.25) {UC-08\\View live occupancy};
-\node[uc] (u04) at (5.9,-5.60) {UC-04\\Review and resolve alerts};
-\node[uc] (u05) at (5.9,-6.95) {UC-05\\Configure store};
-\node[uc] (u06) at (5.9,-8.30) {UC-06\\View system status};
-\node[uc] (u13) at (5.9,-9.65) {UC-13\\Review next-day staffing};
-\node[uc] (u01) at (5.9,-11.00) {UC-01\\Process store video};
-\node[uc] (u11) at (5.9,-12.35) {UC-11\\Dispatch staffing task};
-% extension of alerts (middle)
-\node[uc] (u12) at (11.6,-4.25) {UC-12\\Investigate an alert};
-% employee use cases (right column)
-\node[uc] (u09) at (12.0,-7.60) {UC-09\\View own tasks and shift};
-\node[uc] (u10) at (12.0,-9.45) {UC-10\\Update task status};
-% actors
-\foreach \name/\x/\y/\txt in {mgr/0.5/-5.6/Manager, cam/0.5/-12.0/{Camera system\\\scriptsize\guillemotleft system\guillemotright}, emp/17.0/-9.0/Employee} {
-  \begin{scope}[shift={(\x,\y)}]
-    \draw (0,0.95) circle (0.17);
-    \draw (0,0.78) -- (0,0.25) (-0.3,0.6) -- (0.3,0.6) (0,0.25) -- (-0.25,-0.15) (0,0.25) -- (0.25,-0.15);
-    \node[align=center, font=\footnotesize, below] at (0,-0.15) {\txt};
-    \coordinate (\name) at (0,0.5);
-  \end{scope}
-}
-% manager associations
-\foreach \u in {u02,u03,u07,u08,u04,u05,u06,u13,u01} { \draw[assoc] (mgr) -- (\u.west); }
-% camera associations
-\draw[assoc] (cam) -- (u01.west);
-\draw[assoc] (cam) -- (u11.west);
-% employee associations
-\draw[assoc] (emp) -- (u09.east);
-\draw[assoc] (emp) -- (u10.east);
-\draw[assoc] (emp) -- (u11.east);
-% include / extend
-\draw[dep] (u07.east) to[out=0, in=0, looseness=1.7] node[right, font=\scriptsize] {\guillemotleft include\guillemotright} (u03.east);
-\draw[dep] (u10) -- node[right, font=\scriptsize] {\guillemotleft extend\guillemotright} (u09);
-\draw[dep] (u12.south west) -- node[below right, font=\scriptsize] {\guillemotleft extend\guillemotright} (u04.east);
-\end{tikzpicture}
+\includegraphics[width=0.88\textwidth, height=0.62\textheight, keepaspectratio]{diagrams/images/use_case_diagram.drawio.png}
 \caption{Use case diagram of RetailPulse}
 \label{fig:uc-diagram}
 \end{figure}
@@ -372,7 +313,7 @@ NFR-13 & Configurability & A store shall be able to change every waiting, staffi
 \textbf{Communication interfaces.} Browsers use HTTPS to the web tier. The web tier calls the Python backend over HTTP with an internal service secret and the authenticated actor's identity; the browser never sees the secret. New tasks reach the employee's page through a server-sent event stream.
 
 \section{Requirements Traceability}
-Table~\ref{tab:trace} links each functional requirement to its use case, the design element that realises it (Chapter~\ref{ch:design}) and the test evidence (Chapter~\ref{ch:testing}).
+Table~\ref{tab:trace} links each functional requirement across the full two-semester specification to its use case, target design element (Chapter~\ref{ch:design}), and planned or current verification evidence (Mid-1/Final-1 CV and event-feed requirements are verified in FYP-1; Mid-2/Final-2 orchestration, dashboard analytics, and dispatch integration complete end-to-end validation in FYP-2).
 
 \begin{longtable}{P{0.15\textwidth}P{0.14\textwidth}P{0.33\textwidth}P{0.3\textwidth}}
 \caption{Traceability of functional requirements}\label{tab:trace}\\

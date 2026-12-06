@@ -1,0 +1,148 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Students' Submission}{i}{chapter*.1}%
+\contentsline {chapter}{Anti-Plagiarism Statement}{ii}{chapter*.2}%
+\contentsline {chapter}{Authors' Declaration}{iii}{chapter*.3}%
+\contentsline {chapter}{Abstract}{iv}{chapter*.4}%
+\contentsline {chapter}{Acknowledgments}{v}{chapter*.5}%
+\contentsline {chapter}{Executive Summary}{vi}{chapter*.6}%
+\contentsline {chapter}{List of Abbreviations}{xiv}{chapter*.7}%
+\contentsline {chapter}{\numberline {1}Introduction and Project Vision}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Project Overview}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Problem Statement}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Project Vision}{2}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Business Opportunity}{2}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Motivation}{2}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Objectives}{3}{section.1.6}%
+\contentsline {section}{\numberline {1.7}Scope}{3}{section.1.7}%
+\contentsline {section}{\numberline {1.8}Project Modules}{4}{section.1.8}%
+\contentsline {section}{\numberline {1.9}Stakeholders and User Classes}{5}{section.1.9}%
+\contentsline {section}{\numberline {1.10}Success Criteria}{6}{section.1.10}%
+\contentsline {section}{\numberline {1.11}Constraints and Assumptions}{6}{section.1.11}%
+\contentsline {section}{\numberline {1.12}Ethical, Legal and DEI Considerations}{7}{section.1.12}%
+\contentsline {section}{\numberline {1.13}Report Organisation}{7}{section.1.13}%
+\contentsline {chapter}{\numberline {2}Research and Existing Solutions}{8}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Method}{8}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Existing Products}{8}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Computer-Vision Building Blocks}{9}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Language-Model Agents and Grounding}{10}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Gap Addressed}{10}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Complex Computing Problem}{10}{section.2.6}%
+\contentsline {chapter}{\numberline {3}Evaluation Feedback and Iteration Plan}{12}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Feedback Summary}{12}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Action Register}{12}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Iteration Strategy}{13}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Iteration 1 Plan (Mid-1)}{14}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Iteration 2 Plan (Final-1)}{14}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Work Breakdown and Responsibilities}{15}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Progress Against Plan}{15}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Delays, Deviations and Recovery Plan}{16}{section.3.8}%
+\contentsline {chapter}{\numberline {4}Software Requirements Specification}{17}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Purpose and Product Scope}{17}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Product Perspective}{17}{section.4.2}%
+\contentsline {section}{\numberline {4.3}User Classes and Characteristics}{18}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Operating Environment}{18}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Design and Implementation Constraints}{19}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Use Case Diagram}{19}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Use Case Descriptions}{21}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Functional Requirements}{27}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Non-Functional Requirements}{30}{section.4.9}%
+\contentsline {section}{\numberline {4.10}External Interface Requirements}{32}{section.4.10}%
+\contentsline {section}{\numberline {4.11}Requirements Traceability}{32}{section.4.11}%
+\contentsline {chapter}{\numberline {5}System Design}{34}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Architecture}{34}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Agents in the Architecture}{36}{subsection.5.1.1}%
+\contentsline {section}{\numberline {5.2}Vision Pipeline Design}{37}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Question Answering and Grounding}{38}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Architecture Decisions and Rationale}{39}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Design Evolution}{40}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Domain Model}{41}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Class Diagrams}{43}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Data Design}{44}{section.5.8}%
+\contentsline {section}{\numberline {5.9}Interaction Design}{45}{section.5.9}%
+\contentsline {subsection}{\numberline {5.9.1}Staffing Dispatch}{45}{subsection.5.9.1}%
+\contentsline {subsection}{\numberline {5.9.2}Manager Question}{46}{subsection.5.9.2}%
+\contentsline {subsection}{\numberline {5.9.3}Task Lifecycle}{47}{subsection.5.9.3}%
+\contentsline {section}{\numberline {5.10}Deployment}{47}{section.5.10}%
+\contentsline {chapter}{\numberline {6}Iteration 1: Design and Implementation}{49}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Iteration Objectives}{49}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Selected Use Cases / Features}{49}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Design}{49}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Implementation}{50}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Completed Features}{51}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Iteration Outcome}{51}{section.6.6}%
+\contentsline {chapter}{\numberline {7}Iteration 2: Design and Implementation}{52}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Iteration Objectives}{52}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Selected Use Cases / Features}{52}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Technology Stack}{53}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Implementation}{53}{section.7.4}%
+\contentsline {subsection}{\numberline {7.4.1}Model Consolidation}{53}{subsection.7.4.1}%
+\contentsline {subsection}{\numberline {7.4.2}Labelling and Evaluation Tooling}{54}{subsection.7.4.2}%
+\contentsline {subsection}{\numberline {7.4.3}Event Store and PostgreSQL}{54}{subsection.7.4.3}%
+\contentsline {subsection}{\numberline {7.4.4}Agent Layer}{54}{subsection.7.4.4}%
+\contentsline {subsection}{\numberline {7.4.5}Occupancy Categories and Map Registration}{55}{subsection.7.4.5}%
+\contentsline {subsection}{\numberline {7.4.6}Signal Policy and Dispatch}{55}{subsection.7.4.6}%
+\contentsline {subsection}{\numberline {7.4.7}Dashboard and Web Application}{56}{subsection.7.4.7}%
+\contentsline {subsection}{\numberline {7.4.8}Aisle Relay Demonstration}{56}{subsection.7.4.8}%
+\contentsline {subsection}{\numberline {7.4.9}Security Hardening}{56}{subsection.7.4.9}%
+\contentsline {subsection}{\numberline {7.4.10}Continuous Integration}{57}{subsection.7.4.10}%
+\contentsline {section}{\numberline {7.5}User Interface}{57}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Reproducible Execution}{58}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Iteration Outcome}{58}{section.7.7}%
+\contentsline {chapter}{\numberline {8}Evaluation of the Vision Pipeline}{62}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Evaluation Method}{62}{section.8.1}%
+\contentsline {subsection}{\numberline {8.1.1}Data}{62}{subsection.8.1.1}%
+\contentsline {subsection}{\numberline {8.1.2}Metrics}{63}{subsection.8.1.2}%
+\contentsline {section}{\numberline {8.2}Results}{63}{section.8.2}%
+\contentsline {paragraph}{The pose check.}{64}{table.8.1}%
+\contentsline {paragraph}{Tuning set against held-out set.}{64}{table.8.1}%
+\contentsline {paragraph}{Speed.}{64}{table.8.1}%
+\contentsline {section}{\numberline {8.3}Role Weights}{64}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Error Analysis}{66}{section.8.4}%
+\contentsline {section}{\numberline {8.5}Limitations}{66}{section.8.5}%
+\contentsline {chapter}{\numberline {9}Testing and Early Validation}{68}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Test Levels and Techniques}{68}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Automated Test Results}{69}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Test Cases}{69}{section.9.3}%
+\contentsline {section}{\numberline {9.4}Acceptance Scenarios}{72}{section.9.4}%
+\contentsline {section}{\numberline {9.5}Non-Functional Requirement Verification}{73}{section.9.5}%
+\contentsline {section}{\numberline {9.6}Edge and Failure Cases}{74}{section.9.6}%
+\contentsline {section}{\numberline {9.7}Defects Found and Corrective Actions}{75}{section.9.7}%
+\contentsline {section}{\numberline {9.8}Known Defects and Open Issues}{75}{section.9.8}%
+\contentsline {chapter}{\numberline {10}Project Management and Development Evidence}{76}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Development Approach}{76}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Timeline and Milestones}{76}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Team Responsibilities}{77}{section.10.3}%
+\contentsline {section}{\numberline {10.4}Version Control Evidence}{78}{section.10.4}%
+\contentsline {section}{\numberline {10.5}Risk Management}{78}{section.10.5}%
+\contentsline {section}{\numberline {10.6}Tools and Generative-AI Use}{79}{section.10.6}%
+\contentsline {chapter}{\numberline {11}Remaining FYP Plan}{80}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Remaining Scope}{80}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Remaining Modules and Features}{80}{section.11.2}%
+\contentsline {section}{\numberline {11.3}Remaining Iterations}{81}{section.11.3}%
+\contentsline {section}{\numberline {11.4}Implementation Plan}{82}{section.11.4}%
+\contentsline {section}{\numberline {11.5}Testing and Evaluation Plan}{82}{section.11.5}%
+\contentsline {section}{\numberline {11.6}Deployment Plan}{83}{section.11.6}%
+\contentsline {section}{\numberline {11.7}Expected Final Deliverables}{83}{section.11.7}%
+\contentsline {section}{\numberline {11.8}Future Work Beyond FYP-2}{83}{section.11.8}%
+\contentsline {chapter}{\numberline {12}Conclusion}{84}{chapter.12}%
+\contentsline {chapter}{\numberline {A}Evaluation Feedback and Responses}{86}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Mid Evaluation (21 October 2026)}{86}{appendix.A.1}%
+\contentsline {subsection}{\numberline {A.1.1}Figures}{86}{subsection.A.1.1}%
+\contentsline {subsection}{\numberline {A.1.2}Software Requirements Specification}{87}{subsection.A.1.2}%
+\contentsline {section}{\numberline {A.2}Proposal Defence (11 September 2026)}{87}{appendix.A.2}%
+\contentsline {paragraph}{Response to the generalisability concern.}{88}{table.A.2}%
+\contentsline {chapter}{\numberline {B}Changes to the Requirements Specification}{90}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Structural Changes}{90}{appendix.B.1}%
+\contentsline {section}{\numberline {B.2}Mapping of Mid-Report Requirements}{91}{appendix.B.2}%
+\contentsline {chapter}{\numberline {C}Test Inventory}{93}{appendix.C}%
+\contentsline {chapter}{\numberline {D}Setup and User Manual}{96}{appendix.D}%
+\contentsline {section}{\numberline {D.1}Requirements}{96}{appendix.D.1}%
+\contentsline {section}{\numberline {D.2}Installation}{96}{appendix.D.2}%
+\contentsline {section}{\numberline {D.3}Database Initialisation}{97}{appendix.D.3}%
+\contentsline {section}{\numberline {D.4}Running the System}{98}{appendix.D.4}%
+\contentsline {section}{\numberline {D.5}Processing Video and Storing Events}{98}{appendix.D.5}%
+\contentsline {section}{\numberline {D.6}Evaluation and Test Commands}{98}{appendix.D.6}%
+\contentsline {section}{\numberline {D.7}User Manual}{99}{appendix.D.7}%
+\contentsline {subsection}{\numberline {D.7.1}Manager}{99}{subsection.D.7.1}%
+\contentsline {subsection}{\numberline {D.7.2}Employee}{100}{subsection.D.7.2}%
+\contentsline {chapter}{\numberline {E}Meeting Record}{101}{appendix.E}%

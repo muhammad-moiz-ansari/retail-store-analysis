@@ -49,26 +49,24 @@ Final evaluation window (end of Iteration~2) & 23 November -- 4 December 2026\\
 \end{tabular}
 \end{table}
 
-\section{Iteration 1 Plan}
-\textbf{Objective.} Build the web application and its secure access, and demonstrate person detection, customer/employee classification and interaction detection on the team's own footage.
+\section{Iteration 1 Plan (Mid-1)}
+\textbf{Objective.} Build the Manager and Employee front-end interfaces, start the Footfall Agent and backend CV pipeline (detection, tracking, depth estimation), and prepare documentation and presentation.
 
-\textbf{Selected use cases.} UC-01 (process store video, as a command-line tool), sign-in and role access (FR-01 to FR-03), and the manager and employee pages of UC-02 and UC-09 with prototype data.
+\textbf{Selected use cases.} Prototype Manager and Employee pages (UC-02 and UC-09 with prototype data), sign-in and role access (FR-01 to FR-03), and standalone CV person detection, tracking, and footfall prototypes (UC-01).
 
-\textbf{Outcome.} Delivered as planned, except that the calibrated floor-distance prototype was descoped (Chapter~\ref{ch:iter1}).
+\textbf{Outcome.} Delivered as planned, except that the calibrated floor-distance depth prototype was descoped after moving-camera footage yielded too few valid floor projections (Chapter~\ref{ch:iter1}).
 
-\section{Iteration 2 Plan}
-\textbf{Objective.} Turn the prototype into a connected system: one shared database, an event store, agents that answer from it, direct dispatch of staffing tasks, and a dashboard that shows real backend output. Fix the report's figures and requirements as required by the mid evaluation.
+\section{Iteration 2 Plan (Final-1)}
+\textbf{Objective.} Complete the FYP-1 scope from the team work distribution: Customer--Employee Interaction Agent (body-height proximity plus pose judge), backend pipeline integration and agent data feeds (PostgreSQL event store), Employee Activity Agent, model fine-tuning on labelled footage, and rebuilt SRS and design figures for the full two-semester system.
 
-\textbf{Selected use cases.} All thirteen use cases of Chapter~\ref{ch:srs}, with the evaluation of the vision pipeline on labelled clips.
-
-\textbf{Schedule.} From 3 November 2026 the team followed a 16-week plan that spans the end of FYP-1 and FYP-2. Its first checkpoints were the event-store schema and tool signatures in week~2 and labelled clips with benchmarks by week~6.
+\textbf{Selected deliverables.} Mid-1 + Final-1 modules: interaction detection and pose judge on held-out clips, role model fine-tuning (\path{best.pt}), PostgreSQL event schema and ingestion feeds, Employee Activity tracking/coverage logic, prototype web workspaces, and full-system SRS and design architecture (Chapters~\ref{ch:srs} and~\ref{ch:design}). Modules scheduled for \textbf{Mid-2} (dashboard analytics binding, LangGraph agent orchestration, Customer Behavior Agent, staffing and task assignment integration, UI refinement) and \textbf{Final-2} (full system integration, backend deployment, agent-output-to-UI testing, QA, client acceptance testing, and agent output validation) belong to the FYP-2 plan (Chapter~\ref{ch:fyp2plan}).
 
 \section{Work Breakdown and Responsibilities}
-Work was split into owned work items, for example B1 (labels), C3 (dispatch) and M-UI-P3 (dashboard connection). Each member owns a set of components and their tests; Table~\ref{tab:ownership} lists the ownership and Section~\ref{sec:vc-evidence} the commit evidence.
+Work follows the team milestone distribution across FYP-1 (Mid-1 and Final-1) and FYP-2 (Mid-2 and Final-2). Table~\ref{tab:ownership} records member ownership and Section~\ref{sec:vc-evidence} gives the repository evidence.
 
 \section{Progress Against Plan}
 \begin{longtable}{P{0.36\textwidth}P{0.2\textwidth}P{0.36\textwidth}}
-\caption{Iteration~2 plan against delivery}\label{tab:progress}\\
+\caption{FYP-1 iteration plan (Mid-1 and Final-1) against delivery}\label{tab:progress}\\
 \toprule
 Planned item & Status & Evidence or remaining step\\
 \midrule
@@ -79,27 +77,23 @@ Planned item & Status & Evidence or remaining step\\
 \endhead
 \bottomrule
 \endfoot
-Model consolidation & Done & Section~\ref{sec:model-consolidation}\\
-Labelled clips and benchmarks & Done & 25 clips; Chapter~\ref{ch:cveval}\\
-Event store and PostgreSQL & Done & Section~\ref{sec:event-store}\\
-Read-only tools, orchestrator and business agents & Done & Section~\ref{sec:agent-layer}; 51 golden questions\\
-Signal policy and direct dispatch & Done & Section~\ref{sec:dispatch-impl}; 20 dispatch scenarios\\
-Four occupancy categories & Done & Tested on synthetic data\\
-Map registration & Partial & Tested on synthetic geometry; store floor plan not yet supplied\\
-Dashboard connected to the backend & Done & Section~\ref{sec:ui}\\
-Security review and fixes & Done & Table~\ref{tab:security}\\
-Continuous integration & Done & Branch protection not yet enabled\\
-Corrected figures and SRS & Done & Chapters~\ref{ch:srs} and~\ref{ch:design}\\
-Acceptance scenarios A1--A10 & Partial & Synthetic rehearsal passes 8 of 10; real footage in FYP-2\\
-Backend deployment & Not started & Moved to FYP-2\\
-Automatic ingestion after a web-started run & Not started & Moved to FYP-2\\
+Manager and Employee front-end interfaces (Mid-1) & Done & Auth and prototype workspaces (Chapter~\ref{ch:iter1})\\
+Backend CV pipeline: detection, tracking, depth estimation (Mid-1) & Done (depth descoped) & Body-height interaction distance replaces metric depth\\
+Footfall Agent (Mid-1) & Done & Directional entrance crossing logic\\
+Customer--Employee Interaction Agent (Final-1) & Done & Proximity nomination + pose judge; Chapter~\ref{ch:cveval}\\
+Backend pipeline integration and agent data feeds (Final-1) & Done & PostgreSQL event schema and ingestion pipeline\\
+Employee Activity Agent and model fine-tuning (Final-1) & Done & Fine-tuned \path{best.pt} / fitted role weights; Chapter~\ref{ch:cveval}\\
+Corrected SRS, design figures and documentation (Final-1) & Done & Chapters~\ref{ch:srs} and~\ref{ch:design}\\
+Dashboard analytics, data visualisation and UI refinement (Mid-2) & Moved to FYP-2 & Chapter~\ref{ch:fyp2plan} (Mid-2)\\
+LangGraph agent orchestration (Mid-2) & Moved to FYP-2 & Target architecture in Chapter~\ref{ch:design}; delivery in Mid-2\\
+Customer Behavior Agent (Mid-2) & Moved to FYP-2 & Chapter~\ref{ch:fyp2plan} (Mid-2)\\
+Staffing and task assignment agent integration (Mid-2) & Moved to FYP-2 & Chapter~\ref{ch:fyp2plan} (Mid-2)\\
+Full integration, deployment, UI-to-agent testing, QA and acceptance (Final-2) & Moved to FYP-2 & Chapter~\ref{ch:fyp2plan} (Final-2)\\
 \end{longtable}
 
 \section{Delays, Deviations and Recovery Plan}
 \begin{itemize}
-\item \textbf{Floor-distance prototype descoped (Iteration~1).} Moving-camera footage gave almost no valid floor projections, so distance is measured in body heights instead.
-\item \textbf{Rework of the report.} Rebuilding the figures and the specification after the mid evaluation took part of Iteration~2.
-\item \textbf{Store map not supplied.} Map-cell occupancy and acceptance scenario A2 wait for the floor plan and camera calibration points.
-\item \textbf{Deployment and real-footage acceptance moved to FYP-2.} The backend has only run on team laptops, and acceptance was rehearsed on synthetic data.
+\item \textbf{Floor-distance prototype descoped (Mid-1).} Moving-camera footage gave almost no valid floor projections, so distance is measured in body heights instead.
+\item \textbf{Rework of the report (Final-1).} Rebuilding the design figures and the SRS after the mid evaluation took part of Iteration~2.
+\item \textbf{Store map and deployment deferred to FYP-2.} Floor plan calibration, live map occupancy, full Mid-2 agent orchestration/dispatch integration, and Final-2 backend deployment and client acceptance testing are scheduled cleanly in the FYP-2 plan (Chapter~\ref{ch:fyp2plan}).
 \end{itemize}
-Each deviation has an owner and a completion condition in the FYP-2 plan (Chapter~\ref{ch:fyp2plan}).
