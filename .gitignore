@@ -95,3 +95,17 @@ dummydataset/creds.txt
 
 # Report
 /FYP1_Final_Report/signatures/
+
+# LaTeX build artifacts
+/FYP1_Final_Report/*.aux
+/FYP1_Final_Report/*.bbl
+/FYP1_Final_Report/*.blg
+/FYP1_Final_Report/*.fdb_latexmk
+/FYP1_Final_Report/*.fls
+/FYP1_Final_Report/*.lof
+/FYP1_Final_Report/*.log
+/FYP1_Final_Report/*.lot
+/FYP1_Final_Report/*.out
+/FYP1_Final_Report/*.synctex.gz
+/FYP1_Final_Report/*.toc
+/FYP1_Final_Report/main.pdf

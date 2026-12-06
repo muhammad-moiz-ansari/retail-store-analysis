@@ -1,3 +1,4 @@
 !ThesisFigs/*.jpg
 !ThesisFigs/*.png
+!diagrams/images/*.png
 docs/extra-docs/
