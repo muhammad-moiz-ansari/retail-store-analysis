@@ -51,6 +51,25 @@ The logic behind A3–A9 has been run on labelled fixtures only, by `backend/age
 
 Found and fixed by this rehearsal: the offline router refused A4's own question "Where are the staffing gaps?" (`routing.py` did not route *staffing*/*gaps*), and `verify_narrative` counted the digits in zone IDs such as `z3` as figures (`narration.py`). Both have regression tests. The coverage caveat now names the blind interval (16 Nov), and the 17 Nov rerun passes A9: 8 rehearsal passes, A2 and A10 not runnable.
 
+### Real-footage run on one dummydataset clip (8 December 2026)
+
+`python -m backend.acceptance_real` ingests the real CV output of one static-camera `dummydataset` clip (`Copy of IMG_8880_part1_sq640.MOV`, 48.5 s, `camera c2` → `zone z2`, produced by the interaction CLI) into its own schema (`acceptance_real`) and runs A1–A10 against those stored events. Every row is `real`. Report: `docs/fyp2-plan/evidence/acceptance_real_footage.json`. This is one short, staffed clip, so several scenarios cannot be exercised yet; the check-level status below is `pass` / `skip` (condition absent from the clip) / `not_runnable` (structurally blocked).
+
+| ID | Real footage | What ran | Notes |
+|---|---|---|---|
+| A1 | pass | Real CV inference → `ingest --camera`; `validate()` = `[]`; rows in all 9 event tables with run/store/camera IDs; health covers the clip | Genuine real-footage pass on this clip |
+| A2 | not runnable | `CellObservation` contract only (map_version required, unmapped masked) | No floor plan or camera calibration points configured (MAP-2) |
+| A3 | partial | z2 as one cell from stored dwell → `OccupancyTracker`; `customer_employee` published | `customer → no_one` transition skipped (z2 staffed for the whole 48.5 s, no customer-only window); no blocked lens in the clip |
+| A4 | pass | Both questions via `business_specialists()` on real events | `development_stub=false`; every claim equals its tool metric; caveats shown |
+| A5 | not runnable | Policy → adapter → real `dispatch` handler path wired, but no episode to drive it | Clip's only unattended episode is `waited_s=3.5`, `helped=1`; needs an unhelped wait ≥ `min_wait_s` (180 s) |
+| A6 | not runnable | — | Needs an A5 episode first, then all rosters unavailable |
+| A7 | not runnable | — | Needs an A5 episode to replay its `idempotencyKey` |
+| A8 | not runnable | — | Needs an A5 wait overlapping a dark/frozen stretch; the clip has no blocked lens |
+| A9 | pass | Digest from the A4 runs + z2 decisions | Provenance `real`; figures verified against claims |
+| A10 | not runnable | Blind Clip Review items from stored interactions | Only 2 interactions; precision/kappa need two human reviewers and the run→recording map |
+
+A1, A4 and A9 pass on real footage. A3 is partial and A5–A8, A10 need footage that contains the triggering conditions (an unhelped wait, a blind stretch, more interactions); A2 still needs MAP-2 calibration. The status column in the scenario table above is left for Ruhab to promote once the team accepts this evidence.
+
 ## Threshold review sheet
 
 These are Ruhab's proposed defaults. They are **not tuned on real store data**. The team should agree on them, or change them, before A5–A8. They are configured per store, so a different store can override them without code changes. That answers the generalisability question raised at the proposal defence.

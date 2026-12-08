@@ -1,0 +1,541 @@
+{
+  "kind": "acceptance_real_footage",
+  "synthetic": false,
+  "source": "real",
+  "generated_at": "2026-12-08T12:58:55+00:00",
+  "derive_seconds": 2.0,
+  "demo_min_wait_s": null,
+  "policy": {
+    "min_wait_s": 180,
+    "high_wait_s": 360,
+    "high_episode_count": 3,
+    "min_staffed_ratio": 0.25,
+    "max_unknown_share": 0.2,
+    "version": "ruhab-signal-policy-v1"
+  },
+  "missing_run_ids": [],
+  "combined": {
+    "A1": {
+      "a1_real_run1": "pass"
+    },
+    "A2": {
+      "a1_real_run1": "not_runnable"
+    },
+    "A3": {
+      "a1_real_run1": "partial"
+    },
+    "A4": {
+      "a1_real_run1": "pass"
+    },
+    "A5": {
+      "a1_real_run1": "partial"
+    },
+    "A6": {
+      "a1_real_run1": "not_runnable"
+    },
+    "A7": {
+      "a1_real_run1": "not_runnable"
+    },
+    "A8": {
+      "a1_real_run1": "not_runnable"
+    },
+    "A9": {
+      "a1_real_run1": "pass"
+    },
+    "A10": {
+      "a1_real_run1": "not_runnable"
+    }
+  },
+  "clips": [
+    {
+      "run_id": "a1_real_run1",
+      "clip": "interaction.people",
+      "camera": "c2",
+      "zone": "z2",
+      "clip_seconds": 48.5,
+      "window": [
+        "2026-12-08T10:00:00+00:00",
+        "2026-12-08T10:00:48.500000+00:00"
+      ],
+      "summary": {
+        "A1": "pass",
+        "A2": "not_runnable",
+        "A3": "partial",
+        "A4": "pass",
+        "A5": "partial",
+        "A6": "not_runnable",
+        "A7": "not_runnable",
+        "A8": "not_runnable",
+        "A9": "pass",
+        "A10": "not_runnable"
+      },
+      "scenarios": [
+        {
+          "id": "A1",
+          "scenario": "Recorded clip to events",
+          "status": "pass",
+          "source": "real",
+          "checks": [
+            {
+              "check": "validate() returns []",
+              "state": "pass",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "check": "core event tables populated",
+              "state": "pass",
+              "passed": true,
+              "detail": {
+                "tracks": 4,
+                "role_decisions": 4,
+                "interactions": 2,
+                "zone_dwell": 4,
+                "heatmaps": 1
+              }
+            },
+            {
+              "check": "all nine event tables populated",
+              "state": "pass",
+              "passed": true,
+              "detail": "all populated"
+            },
+            {
+              "check": "rows carry the run, store and camera IDs",
+              "state": "pass",
+              "passed": true,
+              "detail": "0 track rows with wrong store/no camera"
+            },
+            {
+              "check": "health rows cover the clip",
+              "state": "pass",
+              "passed": true,
+              "detail": {
+                "c2": "1 minute(s)"
+              }
+            }
+          ],
+          "evidence": {
+            "generated": {
+              "tracks": 4,
+              "role_decisions": 4,
+              "interactions": 2,
+              "zone_dwell": 4,
+              "footfall": 6,
+              "queue_samples": 25,
+              "heatmaps": 1,
+              "unattended_episodes": 1
+            },
+            "rows_by_table": {
+              "tracks": 4,
+              "role_decisions": 4,
+              "interactions": 2,
+              "zone_dwell": 4,
+              "footfall": 6,
+              "queue_samples": 25,
+              "unattended_episodes": 1,
+              "pipeline_health": 1,
+              "heatmaps": 1
+            },
+            "clip_seconds": 48.5,
+            "derive_seconds": 2.0
+          },
+          "note": "Real CV inference on a dummydataset clip, ingested with --camera via the interaction CLI."
+        },
+        {
+          "id": "A2",
+          "scenario": "Events to map",
+          "status": "not_runnable",
+          "source": "real",
+          "checks": [
+            {
+              "check": "an observation without map_version is rejected",
+              "state": "pass",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "check": "an unmapped cell is masked as 'unmapped'",
+              "state": "pass",
+              "passed": true,
+              "detail": [
+                null,
+                "unmapped"
+              ]
+            }
+          ],
+          "evidence": {},
+          "note": "Blocked: no store floor plan or camera calibration points are configured (MAP-2). Only the CellObservation contract is checked."
+        },
+        {
+          "id": "A3",
+          "scenario": "Live categories",
+          "status": "partial",
+          "source": "real",
+          "checks": [
+            {
+              "check": "staff plus a customer shows customer_employee",
+              "state": "pass",
+              "passed": true,
+              "detail": {
+                "windows": 5,
+                "first": [
+                  "2026-12-08T10:00:24+00:00",
+                  "2026-12-08T10:00:30+00:00",
+                  "2026-12-08T10:00:36+00:00"
+                ]
+              }
+            },
+            {
+              "check": "customer -> no_one (after hold) was observed",
+              "state": "skip",
+              "passed": false,
+              "detail": "clip never shows a customer-only window; transition not exercisable"
+            },
+            {
+              "check": "a blocked lens gives insufficient_coverage, never no_one",
+              "state": "skip",
+              "passed": false,
+              "detail": "no dark/frozen frames in this clip"
+            }
+          ],
+          "evidence": {
+            "published_windows": {
+              "customer": 0,
+              "employee": 4,
+              "customer_employee": 5,
+              "no_one": 0,
+              "None": 0
+            },
+            "window_s": 6.0
+          },
+          "note": "Zone as one cell from stored dwell + camera health, standing in for MAP-2 projected cells."
+        },
+        {
+          "id": "A4",
+          "scenario": "Manager question",
+          "status": "pass",
+          "source": "real",
+          "checks": [
+            {
+              "check": "\"Summarise customers today\": development_stub=false",
+              "state": "pass",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "check": "\"Summarise customers today\": answered from tools (status ok/partial)",
+              "state": "pass",
+              "passed": true,
+              "detail": "partial"
+            },
+            {
+              "check": "\"Summarise customers today\": every number matches a tool metric",
+              "state": "pass",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "check": "\"Summarise customers today\": caveats shown",
+              "state": "pass",
+              "passed": true,
+              "detail": "4 limitations"
+            },
+            {
+              "check": "\"Where are the staffing gaps?\": development_stub=false",
+              "state": "pass",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "check": "\"Where are the staffing gaps?\": answered from tools (status ok/partial)",
+              "state": "pass",
+              "passed": true,
+              "detail": "ok"
+            },
+            {
+              "check": "\"Where are the staffing gaps?\": every number matches a tool metric",
+              "state": "pass",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "check": "\"Where are the staffing gaps?\": caveats shown",
+              "state": "pass",
+              "passed": true,
+              "detail": "1 limitations"
+            }
+          ],
+          "evidence": {
+            "Summarise customers today": {
+              "status": "partial",
+              "development_stub": false,
+              "claims": 8,
+              "tools": [
+                "get_footfall",
+                "get_interactions",
+                "get_unattended"
+              ],
+              "limitations": [
+                "Footfall is stored net per-track crossing, not every entrance crossing; runs are not person-deduplicated",
+                "Approach reference is camera_first_seen, not store or zone entry",
+                "Stored unattended derivation may predate verdict filtering",
+                "Helped may include unverified interactions"
+              ]
+            },
+            "Where are the staffing gaps?": {
+              "status": "ok",
+              "development_stub": false,
+              "claims": 2,
+              "tools": [
+                "get_coverage"
+              ],
+              "limitations": [
+                "Coverage is healthy observed employee-presence union, not roster availability or employee-seconds"
+              ]
+            }
+          },
+          "note": "Both questions through business_specialists() over the real ingested events."
+        },
+        {
+          "id": "A5",
+          "scenario": "Unattended to eligible employee",
+          "status": "partial",
+          "source": "real",
+          "checks": [
+            {
+              "check": "a window with an unhelped wait >= min_wait_s exists (min_wait=180s)",
+              "state": "skip",
+              "passed": false,
+              "detail": null
+            },
+            {
+              "check": "evaluate_zone emits and the adapter calls the real handler",
+              "state": "skip",
+              "passed": false,
+              "detail": []
+            },
+            {
+              "check": "an eligible employee gets a task",
+              "state": "skip",
+              "passed": false,
+              "detail": null
+            },
+            {
+              "check": "the manager view shows it (alert + task rows)",
+              "state": "skip",
+              "passed": false,
+              "detail": []
+            }
+          ],
+          "evidence": {
+            "window": null,
+            "rows_before": {
+              "orchestration_events": 0,
+              "dispatch_decisions": 0,
+              "alerts": 1,
+              "tasks": 0
+            },
+            "rows_after": {
+              "orchestration_events": 0,
+              "dispatch_decisions": 0,
+              "alerts": 1,
+              "tasks": 0
+            },
+            "suppressed": []
+          },
+          "note": "Needs an unhelped wait >= min_wait_s. Short demo clips use --demo-min-wait; the store value is 180 s. A clip where every customer is served cannot demonstrate A5."
+        },
+        {
+          "id": "A6",
+          "scenario": "No eligible employee",
+          "status": "not_runnable",
+          "source": "real",
+          "checks": [
+            {
+              "check": "outcome no_eligible_employee",
+              "state": "skip",
+              "passed": false,
+              "detail": []
+            },
+            {
+              "check": "no task created",
+              "state": "pass",
+              "passed": true,
+              "detail": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            {
+              "check": "the manager is told (alert raised)",
+              "state": "skip",
+              "passed": false,
+              "detail": {
+                "before": 1,
+                "after": 1
+              }
+            }
+          ],
+          "evidence": {},
+          "note": "Needs a second emitted window with every roster unavailable."
+        },
+        {
+          "id": "A7",
+          "scenario": "Duplicate event",
+          "status": "not_runnable",
+          "source": "real",
+          "checks": [
+            {
+              "check": "same idempotencyKey",
+              "state": "skip",
+              "passed": false,
+              "detail": ""
+            },
+            {
+              "check": "outcome duplicate",
+              "state": "skip",
+              "passed": false,
+              "detail": []
+            },
+            {
+              "check": "still one task",
+              "state": "pass",
+              "passed": true,
+              "detail": {
+                "tasks_before": 0,
+                "tasks_after": 0
+              }
+            }
+          ],
+          "evidence": {},
+          "note": "Replays the A5 window; needs A5 to have emitted."
+        },
+        {
+          "id": "A8",
+          "scenario": "Blind camera",
+          "status": "not_runnable",
+          "source": "real",
+          "checks": [
+            {
+              "check": "a wait overlaps a blocked lens",
+              "state": "skip",
+              "passed": false,
+              "detail": "no dark/frozen frames in this clip"
+            },
+            {
+              "check": "policy suppresses with unknown_observation_too_high",
+              "state": "skip",
+              "passed": false,
+              "detail": []
+            },
+            {
+              "check": "no task",
+              "state": "pass",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "evidence": {},
+          "note": "Needs an unhelped wait overlapping a dark/frozen stretch; guarded footage has none."
+        },
+        {
+          "id": "A9",
+          "scenario": "Digest",
+          "status": "pass",
+          "source": "real",
+          "checks": [
+            {
+              "check": "digest built from the A4 runs",
+              "state": "pass",
+              "passed": true,
+              "detail": [
+                "Traffic",
+                "Assistance",
+                "Waiting customers",
+                "Staff coverage"
+              ]
+            },
+            {
+              "check": "all figures match the claims (verify_narrative)",
+              "state": "pass",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "check": "provenance is 'real' (no synthetic/mixed)",
+              "state": "pass",
+              "passed": true,
+              "detail": "real"
+            }
+          ],
+          "evidence": {
+            "status": "partial",
+            "citations": 8,
+            "text": [
+              "Real-clip digest a1_real_run1",
+              "Window: 2026-12-08 10:00\u201310:00 UTC",
+              "",
+              "Traffic",
+              "- 2 entries (2026-12-08 10:00\u201310:00 UTC)",
+              "- 4 exits (2026-12-08 10:00\u201310:00 UTC)",
+              "",
+              "Assistance",
+              "- Confirmed interactions: 2",
+              "- Unverified interactions (not counted as assistance): 0",
+              "- Average confirmed interaction length: 12 s",
+              "- Average time to first approach (from first seen on camera): 1.8 s",
+              "- Customers in the approach-time sample: 2",
+              "",
+              "Waiting customers",
+              "- Stored unattended episodes: 0",
+              "",
+              "Staff coverage",
+              "- Staffed share of open time: 99% (zone z2)",
+              "- Observed staffed time: 48 s (zone z2)",
+              "",
+              "Caveats",
+              "- Footfall is stored net per-track crossing, not every entrance crossing; runs are not person-deduplicated",
+              "- Approach reference is camera_first_seen, not store or zone entry",
+              "- Stored unattended derivation may predate verdict filtering",
+              "- Helped may include unverified interactions",
+              "- Coverage is healthy observed employee-presence union, not roster availability or employee-seconds"
+            ]
+          },
+          "note": "On real ingested events the digest provenance must be 'real'."
+        },
+        {
+          "id": "A10",
+          "scenario": "Clip Review precision",
+          "status": "not_runnable",
+          "source": "real",
+          "checks": [
+            {
+              "check": "at least 30 confirmed interactions to sample",
+              "state": "skip",
+              "passed": false,
+              "detail": 2
+            },
+            {
+              "check": "review items are blind",
+              "state": "pass",
+              "passed": true,
+              "detail": 2
+            },
+            {
+              "check": "every item carries an explicit unavailability reason",
+              "state": "pass",
+              "passed": true,
+              "detail": 2
+            }
+          ],
+          "evidence": {
+            "candidates": 2,
+            "sampled": 2
+          },
+          "note": "Blocked: precision and Cohen's kappa need two human reviewers and the run->recording map."
+        }
+      ]
+    }
+  ]
+}
