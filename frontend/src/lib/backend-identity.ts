@@ -16,7 +16,7 @@ export function backendHeaders(incoming: Headers, session: {
 /** First path segments the FastAPI backend serves (app.py routes, the /agents, /analytics and /aisle-relay routers, the /camera mount). */
 export const FORWARDABLE_ROOTS = new Set([
   "accounts", "agents", "aisle-relay", "alerts", "analytics", "analyze-frame", "auth", "camera", "compare-people",
-  "interaction", "jobs", "orchestrator", "settings", "system-status", "tasks", "voice-agent",
+  "footfall", "interaction", "jobs", "orchestrator", "settings", "system-status", "tasks", "voice-agent",
 ]);
 
 /** "bad" for dot or separator segments (path traversal), "unknown" for a root the backend doesn't serve. */

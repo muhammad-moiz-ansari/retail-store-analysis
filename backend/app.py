@@ -177,6 +177,56 @@ async def start_interaction_run(body: dict) -> dict[str, str]:
     return started
 
 
+_footfall_runs: dict[str, Any] = {}  # job id -> output video, for playback
+
+
+@app.post("/footfall/runs", dependencies=[Depends(require_manager)])
+async def start_footfall_run(body: dict) -> dict[str, str]:
+    """Count directional crossings of a vertical line in a recording and render the annotated clip."""
+    video = resolve_video(body.get("video"), "video")
+    try:
+        line = float(body.get("line", 0.5))
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail="line must be a number") from exc
+    if not 0.05 <= line <= 0.95:
+        raise HTTPException(status_code=400, detail="line must be between 0.05 and 0.95 of the frame width")
+    direction = body.get("in_direction", "right")
+    if direction not in {"left", "right"}:
+        raise HTTPException(status_code=400, detail="in_direction must be 'left' or 'right'")
+    output = OUTPUT_DIR / "footfall-runs" / uuid.uuid4().hex / "footfall.mp4"
+    args = [str(REPO_ROOT / "scripts" / "footfall_overlay.py"), "--video", str(video), "--line", str(line),
+            "--in-direction", direction, "--out", str(output),
+            "--note", "ILLUSTRATION: line placed by hand. Counts are NOT validated store footfall."]
+    started = start_job(args, lambda: {"video": str(video.relative_to(REPO_ROOT)), **json.loads(output.with_suffix(".json").read_text(encoding="utf-8"))})
+    _footfall_runs[started["id"]] = output
+    return started
+
+
+@app.get("/footfall/runs/{job_id}/video", dependencies=[Depends(require_manager)])
+def footfall_video(job_id: str) -> FileResponse:
+    output = _footfall_runs.get(job_id)
+    if output is None or not output.exists():
+        raise HTTPException(status_code=404, detail="No footfall video for this run")
+    return FileResponse(output, media_type="video/mp4", headers={"Cache-Control": "private, no-store"})
+
+
+@app.get("/footfall/frame", dependencies=[Depends(require_manager)], response_class=FileResponse)
+def footfall_frame(video: str, line: float = 0.5):
+    """First frame of a project video with the counting line drawn, so the manager can place it."""
+    import cv2
+    from fastapi.responses import Response
+
+    path = resolve_video(video, "video")
+    cap = cv2.VideoCapture(str(path))
+    ok, frame = cap.read()
+    cap.release()
+    if not ok:
+        raise HTTPException(status_code=400, detail="Could not read a frame from that video")
+    x = int(min(max(line, 0.0), 1.0) * frame.shape[1])
+    cv2.line(frame, (x, 0), (x, frame.shape[0]), (255, 255, 255), 3)
+    return Response(cv2.imencode(".jpg", frame)[1].tobytes(), media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+
+
 def uniform_args(output) -> list[str]:
     """--config for the CLI carrying the manager's uniform colour, if one is set; otherwise CV keeps its default colour."""
     with connect() as conn:
