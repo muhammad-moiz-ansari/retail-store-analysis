@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import path from "node:path";
 
 const nextConfig: NextConfig = {
+  // The one-command demo builds into its own folder so it never disturbs a running `next dev`.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   async redirects() {
     return [
       { source: "/dashboard", destination: "/manager/home", permanent: false },

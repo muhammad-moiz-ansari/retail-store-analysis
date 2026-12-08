@@ -89,3 +89,6 @@ dummydataset/creds.txt
 
 # Windows download metadata created when copying files into WSL
 *:Zone.Identifier
+
+# one-command demo build
+/frontend/.next-demo/
