@@ -51,24 +51,21 @@ The logic behind A3–A9 has been run on labelled fixtures only, by `backend/age
 
 Found and fixed by this rehearsal: the offline router refused A4's own question "Where are the staffing gaps?" (`routing.py` did not route *staffing*/*gaps*), and `verify_narrative` counted the digits in zone IDs such as `z3` as figures (`narration.py`). Both have regression tests. The coverage caveat now names the blind interval (16 Nov), and the 17 Nov rerun passes A9: 8 rehearsal passes, A2 and A10 not runnable.
 
-### Real-footage run on one dummydataset clip (8 December 2026)
+### Real-footage run on all 11 dummydataset clips (8 December 2026)
 
-`python -m backend.acceptance_real` ingests the real CV output of one static-camera `dummydataset` clip (`Copy of IMG_8880_part1_sq640.MOV`, 48.5 s, `camera c2` → `zone z2`, produced by the interaction CLI) into its own schema (`acceptance_real`) and runs A1–A10 against those stored events. Every row is `real`. Report: `docs/fyp2-plan/evidence/acceptance_real_footage.json`. This is one short, staffed clip, so several scenarios cannot be exercised yet; the check-level status below is `pass` / `skip` (condition absent from the clip) / `not_runnable` (structurally blocked).
+`python -m backend.acceptance_real` ingests the real CV output of each static-camera `dummydataset` clip (11 clips, 11.6 min, `camera c2` → `zone z2`, produced by the interaction CLI with `--every 15 --track-every 3`) into its own schema on a **local** PostgreSQL database and runs A1–A10 against those stored events. Every row is `real`. Report: `docs/fyp2-plan/evidence/acceptance_real_footage.json`. Status per clip is `pass` / `partial` (a check was skipped because the footage lacks the condition) / `not_runnable` (structurally blocked); no clip has a failing check.
 
-| ID | Real footage | What ran | Notes |
+| ID | Real footage (11 clips) | What ran | Notes |
 |---|---|---|---|
-| A1 | pass | Real CV inference → `ingest --camera`; `validate()` = `[]`; rows in all 9 event tables with run/store/camera IDs; health covers the clip | Genuine real-footage pass on this clip |
-| A2 | not runnable | `CellObservation` contract only (map_version required, unmapped masked) | No floor plan or camera calibration points configured (MAP-2) |
-| A3 | partial | z2 as one cell from stored dwell → `OccupancyTracker`; `customer_employee` published | `customer → no_one` transition skipped (z2 staffed for the whole 48.5 s, no customer-only window); no blocked lens in the clip |
-| A4 | pass | Both questions via `business_specialists()` on real events | `development_stub=false`; every claim equals its tool metric; caveats shown |
-| A5 | not runnable | Policy → adapter → real `dispatch` handler path wired, but no episode to drive it | Clip's only unattended episode is `waited_s=3.5`, `helped=1`; needs an unhelped wait ≥ `min_wait_s` (180 s) |
-| A6 | not runnable | — | Needs an A5 episode first, then all rosters unavailable |
-| A7 | not runnable | — | Needs an A5 episode to replay its `idempotencyKey` |
-| A8 | not runnable | — | Needs an A5 wait overlapping a dark/frozen stretch; the clip has no blocked lens |
-| A9 | pass | Digest from the A4 runs + z2 decisions | Provenance `real`; figures verified against claims |
-| A10 | not runnable | Blind Clip Review items from stored interactions | Only 2 interactions; precision/kappa need two human reviewers and the run→recording map |
+| A1 | 9 pass, 2 partial | Real CV inference → ingest; `validate()` = `[]`; core tables populated with run/store/camera IDs | Partial = a quiet clip with no interaction, or other content-dependent tables empty |
+| A2 | not runnable | `CellObservation` contract only | No floor plan or camera calibration points (MAP-2) |
+| A3 | 11 partial | z2 as one cell from stored dwell → `OccupancyTracker`; `customer_employee` published | `customer → no_one` is skipped when the zone never stays empty for the 2-window hold after a customer-only window; no blocked lens in any clip |
+| A4 | 11 pass | Both questions via `business_specialists()` on real events | `development_stub=false`; every claim equals its tool metric |
+| A5–A8 | not runnable | Path wired | Need an unhelped wait of at least `min_wait_s` (180 s) and a dark/frozen stretch; no clip contains either |
+| A9 | 11 pass | Digest from the A4 runs + z2 decisions | Provenance `real`; figures verified against claims |
+| A10 | not runnable | Blind Clip Review items | Review sheets and scoring exist (`backend/agents/business/review_sheet.py`) but no human labels have been entered |
 
-A1, A4 and A9 pass on real footage. A3 is partial and A5–A8, A10 need footage that contains the triggering conditions (an unhelped wait, a blind stretch, more interactions); A2 still needs MAP-2 calibration. The status column in the scenario table above is left for Ruhab to promote once the team accepts this evidence.
+Two harness checks were corrected after the first full run reported failures that were not pipeline defects: an empty `interactions` table no longer fails A1 (a clip with no interaction is not a failed ingest), and A3's `customer → no_one` check fails only when the zone really sat empty for the hold after a customer-only window, otherwise it skips. A1, A4 and A9 are real-footage passes. A3 is partial and A5–A8, A10 need footage that contains the triggering conditions; A2 still needs MAP-2 calibration. The status column in the scenario table above is left for Ruhab to promote once the team accepts this evidence.
 
 ## Threshold review sheet
 

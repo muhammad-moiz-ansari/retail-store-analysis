@@ -63,7 +63,8 @@ DEFAULT_OUTPUT = ROOT / "docs" / "fyp2-plan" / "evidence" / "acceptance_real_foo
 START = datetime(2026, 12, 8, 10, 0, 0, tzinfo=timezone.utc)
 STORE = "store-1"
 SOURCES = ("footfall", "zone_dwell", "interactions", "unattended_episodes")
-CORE_TABLES = ("tracks", "role_decisions", "interactions", "zone_dwell", "heatmaps")
+# A quiet clip legitimately has no interactions; that is covered by the "all nine tables" check (skip), not a failed ingest.
+CORE_TABLES = ("tracks", "role_decisions", "zone_dwell", "heatmaps")
 CONTENT_TABLES = ("footfall", "queue_samples", "unattended_episodes")
 LAYOUT = {"entrance_line": 0.5, "entrance_in_direction": "right",
           "queue_zone": [[0.0, 0.45], [1.0, 0.45], [1.0, 1.0], [0.0, 1.0]], "queue_sample_seconds": 2.0}
@@ -198,11 +199,14 @@ def a3(dsn, c: Clip):
             "SELECT ts_start FROM pipeline_health WHERE run_id=%s AND camera_id=%s AND frozen_or_dark=1", (c.run_id, c.camera))}
     by_role = {role: [(r["ts_start"], r["ts_end"]) for r in dwell if r["role"] == role] for role in ("customer", "employee")}
     tracker, states, win_s = OccupancyTracker(), [], 6.0
+    raw_empty = []  # observed window with nobody in it, before the tracker's hold
     total = c.seconds
     t = 0.0
     while t < total:
         w = window(c, t, min(t + win_s, total))
         observed = 0.0 if w.start in dark else (w.end - w.start).total_seconds()
+        raw_empty.append(bool(observed) and not union_seconds(by_role["customer"], w.start, w.end)
+                         and not union_seconds(by_role["employee"], w.start, w.end))
         states.append(tracker.update(CellObservation(
             cell_id=f"{c.zone}-whole-zone", window=w, observed_s=observed, map_version="real-zone-as-cell-v0",
             customer_s=union_seconds(by_role["customer"], w.start, w.end) if observed else 0.0,
@@ -226,7 +230,13 @@ def a3(dsn, c: Clip):
         held_c = check("customer -> no_one (after hold) was observed", "skip",
                        "clip never shows a customer-only window; transition not exercisable")
     else:
-        held_c = check("customer -> no_one (after hold) was observed", "fail", {"published": cats})
+        hold = tracker.policy.hold_windows
+        # Only a failure if the zone really sat empty for the hold after a customer-only window; otherwise the clip
+        # never contained the condition and the transition cannot be exercised.
+        exercisable = any(states[i].category == "customer" and all(raw_empty[i + 1:i + 1 + hold]) and len(raw_empty[i + 1:i + 1 + hold]) == hold
+                          for i in range(len(states)))
+        held_c = check("customer -> no_one (after hold) was observed", "fail" if exercisable else "skip",
+                       {"published": cats} if exercisable else "the zone never stayed empty for the hold after a customer-only window; transition not exercisable")
     if not blind:
         blind_c = check("a blocked lens gives insufficient_coverage, never no_one", "skip", "no dark/frozen frames in this clip")
     else:
