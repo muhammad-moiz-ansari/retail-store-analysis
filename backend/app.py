@@ -203,25 +203,12 @@ def event_args(body: dict) -> list[str]:
 def interaction_result(output, source: str) -> dict[str, Any]:
     people = json.loads(output.with_suffix(".people.json").read_text(encoding="utf-8"))
     return {
-        "view": view_state(output),
         "playback": web_video(output) is not None,
         "video": source,
         "output": str(output.relative_to(REPO_ROOT)),
         "interactions": json.loads(output.with_suffix(".interactions.json").read_text(encoding="utf-8")),
         "people": people["people"],
     }
-
-
-def view_state(output) -> dict[str, Any] | None:
-    """What kind of zone the camera view is right now: hot, gray, green or inactive (events.live_zones), from the run's view file.
-    None before the first processed frame or when the camera config turns live zones off."""
-    try:
-        zones = json.loads(output.with_suffix(".view.json").read_text(encoding="utf-8"))
-    except (FileNotFoundError, json.JSONDecodeError):  # no frame yet, or replaced mid-read
-        return None
-    return {"view": zones["view"], "hot_ratio": zones.get("hot_ratio", 1.0), "served_seconds": zones.get("served_seconds"),
-            "all_customers_attended": zones.get("all_customers_attended", False), "employees": zones["employees"], "customers": zones["customers"],
-            "view_seconds": zones["view_seconds"], "timestamp": zones["timestamp"], "timeline": zones.get("timeline", [])}
 
 
 def web_video(output):
@@ -300,12 +287,6 @@ def run_video(job_id: str) -> FileResponse:
     if not video.exists():
         raise HTTPException(status_code=404, detail="No playable video for this run")
     return FileResponse(video, media_type="video/mp4", headers={"Cache-Control": "private, no-store"})
-
-
-@app.get("/interaction/live/{job_id}/view", dependencies=[Depends(require_manager)])
-def live_view(job_id: str) -> dict[str, Any]:
-    """The live run's current view state: {"view": "hot" | "gray" | "green" | "inactive" | "starting", ...} or {"view": None}."""
-    return view_state(live_output(job_id)) or {"view": None}
 
 
 @app.get("/interaction/live/{job_id}/stream", dependencies=[Depends(require_manager)])

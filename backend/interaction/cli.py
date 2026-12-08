@@ -126,15 +126,6 @@ def frame_check(frame, timestamp: float, reference: dict, config: InteractionCon
     return bool(small.mean() < config.dark_brightness or timestamp - reference["since"] >= config.frozen_seconds)
 
 
-def live_zones(config: InteractionConfig):
-    """The whole-view zone tracker for one run, or None when the camera config turns live_zones off."""
-    if not config.live_zones:
-        return None
-    from ..events.live_zones import LiveZone
-
-    return LiveZone(config.view_hold_seconds, hot_ratio=config.zone_hot_ratio, served_s=config.zone_served_seconds)
-
-
 def analyse(cap, fps: float, pipeline: InteractionPipeline, every: int = 1, track_every: int = 1, on_result=None, clock=None) -> dict:
     """Run the pipeline over a video; returns one record per interaction (its last snapshot) and per-frame latencies.
     Live feeds pass a wall-clock `clock`, since a camera's nominal FPS is not its delivered rate."""
@@ -238,8 +229,6 @@ def main() -> None:
     pipeline = InteractionPipeline(InteractionConfig.from_json(args.config, **({"role_model": args.roles} if args.roles else {}),
                                                                device=args.device, interaction_judge=args.judge, judge_device=args.judge_device))
     tracks, detections, reference = {}, [], {}
-    zones, view_file = live_zones(pipeline.config), args.output.with_suffix(".view.json")
-    timeline: list[dict] = []  # the view state over the run, as {"view", "from", "to"} spans in video seconds
 
     def record(frame_number, frame, result):
         bad = frame_check(frame, result["timestamp"], reference, pipeline.config)
@@ -255,18 +244,6 @@ def main() -> None:
                 segments[-1]["frames"] += 1
             else:
                 segments.append({"role": person["role"], "from": result["timestamp"], "to": result["timestamp"], "frames": 1})
-        if zones:  # live only: drawn on the output and the preview, not written to any file or the event store
-            result["zones"] = zones.update(result["people"], result["timestamp"], not bad, result["interactions"])
-            now = round(result["timestamp"], 2)
-            if timeline and timeline[-1]["view"] == result["zones"]["view"]:
-                timeline[-1]["to"] = now
-            else:
-                if timeline:
-                    timeline[-1]["to"] = now
-                timeline.append({"view": result["zones"]["view"], "from": now, "to": now})
-            # The current view state for the web page: one small file, overwritten every frame (write, then rename).
-            view_file.with_suffix(".tmp").write_text(json.dumps({**result["zones"], "timestamp": now, "timeline": timeline}), encoding="utf-8")
-            os.replace(view_file.with_suffix(".tmp"), view_file)
         latest_result["result"] = result
         annotated = draw_result(frame, result)
         if args.preview and not args.live:

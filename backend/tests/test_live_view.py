@@ -1,30 +1,7 @@
-"""The live run's zone state of the view served to the Interactions page."""
-
-import json
+"""The browser-playable copy of a processed run."""
 
 import pytest
-from fastapi import HTTPException
-
 from backend import app as app_module
-from backend.events.live_zones import LiveZone
-
-
-def test_view_state_reads_the_runs_view_file_and_tolerates_its_absence(tmp_path, monkeypatch):
-    output = tmp_path / "live.mp4"
-    monkeypatch.setattr(app_module, "_live_runs", {"job1": output})
-    assert app_module.live_view("job1") == {"view": None}  # no processed frame yet
-    zone = LiveZone(hold_s=1.0)
-    for t in range(4):
-        state = zone.update([{"role": "customer"}, {"role": "employee"}], float(t))
-    output.with_suffix(".view.json").write_text(json.dumps({**state, "timestamp": 3.0, "timeline": [{"view": "gray", "from": 1.0, "to": 3.0}]}), encoding="utf-8")
-    assert app_module.live_view("job1") == {"view": "gray", "hot_ratio": 1.0, "served_seconds": 30.0, "all_customers_attended": False, "employees": 1, "customers": 1, "timestamp": 3.0,
-                                            "view_seconds": {"hot": 0.0, "gray": 3.0, "green": 0.0, "inactive": 0.0},
-                                            "timeline": [{"view": "gray", "from": 1.0, "to": 3.0}]}
-    output.with_suffix(".view.json").write_text("{", encoding="utf-8")  # caught mid-replace
-    assert app_module.live_view("job1") == {"view": None}
-    with pytest.raises(HTTPException) as missing:
-        app_module.live_view("nope")
-    assert missing.value.status_code == 404
 
 
 def test_web_video_makes_a_browser_playable_copy_at_the_same_length(tmp_path):

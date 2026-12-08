@@ -17,56 +17,13 @@ type Interaction = {
 
 type Person = { track_id: number; role: "employee" | "customer" | "unknown"; first_seen: number; last_seen: number; frames_observed: number; employee_score: number };
 
-// What kind of zone the whole camera view is, by the ratio of customers to employees in it (backend/events/live_zones.py).
-type ZoneKind = "hot" | "gray" | "green" | "inactive" | "starting";
-type ViewState = {
-  view: ZoneKind | null;
-  employees?: number;
-  customers?: number;
-  all_customers_attended?: boolean;
-  view_seconds?: { hot: number; gray: number; green: number; inactive: number };
-  timeline?: { view: ZoneKind; from: number; to: number }[];
-};
+type Result = { video: string; output: string; interactions: Interaction[]; people: Person[]; playback?: boolean };
 
-type Result = { video: string; output: string; interactions: Interaction[]; people: Person[]; view?: ViewState | null; playback?: boolean };
-
-const viewLabels = {
-  hot: { title: "Hot zone", tone: "border-danger text-danger", bar: "bg-danger", detail: "There are more customers than employees here, and not all of them have been attended." },
-  gray: { title: "Gray zone", tone: "border-text-muted text-text-muted", bar: "bg-text-muted", detail: "Customers are here with at least as many employees, or an employee has attended every customer in view." },
-  green: { title: "Green zone", tone: "border-success text-success", bar: "bg-success", detail: "An employee is here and no customer." },
-  inactive: { title: "Not active", tone: "border-border-soft text-text", bar: "bg-surface-alt", detail: "Nobody is in view." },
-  starting: { title: "Starting", tone: "border-border-soft text-text-muted", bar: "bg-border-soft", detail: "Waiting for the first steady reading." },
-} as const;
-
-function ViewBadge({ state }: { state: ViewState | null }) {
-  if (!state?.view) return <p role="status" className="mb-3 text-sm text-text-muted">Zone: waiting for the first analysed frame.</p>;
-  const label = viewLabels[state.view];
-  return <div role="status" aria-live="polite" className={`mb-3 rounded-lg border-2 bg-surface p-3 ${label.tone}`}>
-    <p className="font-heading text-lg font-bold">Zone: {label.title}</p>
-    <p className="text-sm text-text">{label.detail}</p>
-    {state.employees !== undefined && <p className="mt-1 font-mono text-xs text-text-muted">{state.employees} employees and {state.customers ?? 0} customers in view{state.all_customers_attended ? "; every customer has been attended" : ""}.</p>}
-  </div>;
-}
-
-// The processed video with the view state at the moment being played, and a strip showing where it was hot or gray.
-function Playback({ runId, view }: { runId: string; view: ViewState | null | undefined }) {
-  const [time, setTime] = useState(0);
-  const timeline = view?.timeline ?? [];
-  const end = timeline.length ? timeline[timeline.length - 1].to : 0;
-  const current = timeline.find((span) => time >= span.from && time < span.to) ?? timeline[timeline.length - 1];
+// The processed video of a finished run.
+function Playback({ runId }: { runId: string }) {
   return <ManagerPanel title="Processed Video">
-    {current && <ViewBadge state={{ view: current.view }} />}
     <video controls preload="metadata" src={`/api/backend/interaction/runs/${runId}/video`}
-      onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)} className="mx-auto block max-h-[70vh] w-full max-w-2xl border border-border-soft bg-black" />
-    {end > 0 && <>
-      <div className="mt-3 flex h-3 w-full overflow-hidden rounded border border-border-soft" role="img"
-        aria-label={`Zone over the video: ${timeline.map((span) => `${viewLabels[span.view].title} from ${span.from.toFixed(0)} to ${span.to.toFixed(0)} seconds`).join(", ")}`}>
-        {timeline.map((span) => <div key={span.from} className={viewLabels[span.view].bar} style={{ width: `${((span.to - span.from) / end) * 100}%` }} />)}
-      </div>
-      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-muted">
-        {(["hot", "gray", "green", "inactive"] as const).map((key) => <span key={key} className="flex items-center gap-1"><span className={`inline-block h-2 w-4 rounded-sm border border-border-soft ${viewLabels[key].bar}`} />{viewLabels[key].title}</span>)}
-      </p>
-    </>}
+      className="mx-auto block max-h-[70vh] w-full max-w-2xl border border-border-soft bg-black" />
   </ManagerPanel>;
 }
 
@@ -88,7 +45,6 @@ export default function InteractionsPage() {
   const [playId, setPlayId] = useState("");  // the finished run whose video can be played
   const [previewReady, setPreviewReady] = useState(false);
   const [stopping, setStopping] = useState(false);
-  const [view, setView] = useState<ViewState | null>(null);
 
   async function checkFrame(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -115,7 +71,7 @@ export default function InteractionsPage() {
 
   async function run(event: FormEvent) {
     event.preventDefault();
-    setBusy(true); setError(""); setLogs(""); setResult(null); setLiveId(""); setPlayId(""); setPreviewReady(false); setStopping(false); setView(null);
+    setBusy(true); setError(""); setLogs(""); setResult(null); setLiveId(""); setPlayId(""); setPreviewReady(false); setStopping(false);
     try {
       const job = source === "live"
         ? await runBackendJob<Result>("interaction/live", "jobs",
@@ -139,21 +95,6 @@ export default function InteractionsPage() {
     return () => { window.removeEventListener("pagehide", stop); stop(); };
   }, [liveId, source]);
 
-  // The live run's hot/gray state, refreshed every second while it runs.
-  useEffect(() => {
-    if (!liveId) return;
-    let active = true;
-    const refresh = async () => {
-      try {
-        const response = await fetch(`/api/backend/interaction/live/${liveId}/view`, { cache: "no-store" });
-        if (response.ok && active) setView(await response.json());
-      } catch { /* keep the last state; the next tick retries */ }
-    };
-    refresh();
-    const timer = window.setInterval(refresh, 1000);
-    return () => { active = false; window.clearInterval(timer); };
-  }, [liveId]);
-
   async function stopLive() {
     setStopping(true);
     const response = await fetch(`/api/backend/interaction/live/${liveId}/stop`, { method: "POST" });
@@ -163,7 +104,6 @@ export default function InteractionsPage() {
   const people = result?.people ?? [];
   const interactions = result?.interactions ?? [];
   const count = (role: Person["role"]) => people.filter((person) => person.role === role).length;
-  const viewTime = result?.view?.view_seconds;
 
   return <ManagerPage>
     <ManagerHeader title="Interactions"><p>Detect, track and classify people in a recording or a live DroidCam feed, then find employee-customer interactions confirmed by the pose judge.</p></ManagerHeader>
@@ -221,24 +161,17 @@ export default function InteractionsPage() {
         <div className="grid grid-cols-3 gap-2 text-center">
           {([["employees", count("employee")], ["customers", count("customer")], ["interactions", interactions.length]] as const).map(([label, value]) => <div key={label} className="min-w-0 rounded-lg bg-surface-alt p-2 [overflow-wrap:anywhere] sm:p-3"><p className="font-heading text-3xl font-bold tabular-nums text-text">{value}</p><p className="text-xs text-text-muted">{label}</p></div>)}
         </div>
-        {viewTime && <dl className="mt-4 grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
-          {(["hot", "gray", "green", "inactive"] as const).map((key) => <div key={key} className={`rounded-lg border-2 p-2 ${viewLabels[key].tone}`}>
-            <dd className="font-heading text-xl font-bold tabular-nums text-text">{viewTime[key].toFixed(0)}s</dd>
-            <dt className="text-xs">{viewLabels[key].title}</dt>
-          </div>)}
-        </dl>}
         {result && <p className="mt-4 break-all text-xs text-text-muted">Annotated video written to {result.output}</p>}
         {error && <p role="alert" className="mt-4 rounded-lg border border-danger bg-surface-alt p-3 text-sm text-danger">{error}</p>}
       </ManagerPanel>
     </div>
     {liveId && <ManagerPanel title={source === "live" ? "Live Preview" : "Processing Live"}>
-      <ViewBadge state={view} />
       {/* eslint-disable-next-line @next/next/no-img-element -- live MJPEG stream from the backend, not a static asset */}
       <img src={`/api/backend/interaction/live/${liveId}/stream`} alt={source === "live" ? "Live annotated DroidCam feed" : "The recording as it is being analysed"} onLoad={() => setPreviewReady(true)} className="mx-auto block max-h-[70vh] w-auto max-w-full border border-border-soft" />
       {!previewReady && <p className="text-sm text-text-muted">{source === "live" ? "Connecting to the phone and loading models..." : "Loading models..."}</p>}
       <p className="mt-2 text-xs text-text-muted">{source === "live" ? "Results (people and interactions) appear after you press Stop." : "Results and the playable video appear when the recording has been processed."}</p>
     </ManagerPanel>}
-    {playId && result && <Playback runId={playId} view={result.view} />}
+    {playId && result && <Playback runId={playId} />}
     <ManagerPanel title="Single Frame Check">
       <label className="flex flex-col gap-2 text-sm font-medium text-text">
         Upload a still image for a quick person count and staffing check
