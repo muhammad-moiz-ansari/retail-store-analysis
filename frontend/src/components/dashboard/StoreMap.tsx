@@ -71,7 +71,7 @@ export function StoreMap({ snapshot, stale }: { snapshot?: AnalyticsSnapshot; st
   const map = parseMap(snapshot);
   if (!map) return (
     <ManagerPanel title="Store map and heatmaps">
-      <p className="text-sm text-text-muted">Map analytics are unavailable for this selection.</p>
+      <p className="text-sm text-text-muted">Map analytics are unavailable for this selection: the store floor plan has not been registered yet (planned for FYP-2). Live role occupancy needs that map.</p>
     </ManagerPanel>
   );
   const max = mode === "category" ? 0 : Math.max(0, ...map.cells.map((cell) => cell.values[mode] ?? 0));
